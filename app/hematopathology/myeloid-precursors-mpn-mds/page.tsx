@@ -1359,6 +1359,169 @@ const dysplasiaRows = [
   ],
 ];
 
+type GeneticReferenceRow = {
+  entity: string;
+  cytogenetics: string;
+  fish: string;
+  molecular: string;
+  significance: string;
+};
+
+const geneticReferenceRows: GeneticReferenceRow[] = [
+  {
+    entity: "MDS with low blasts and 5q deletion (MDS-5q)",
+    cytogenetics:
+      "del(5q) as the sole abnormality or with one additional abnormality; −7/del(7q) is exclusionary. Usually a relatively simple karyotype.",
+    fish: "5q31/5q33 deletion probe (commonly paired with a chromosome 5 control). FISH is useful when metaphases are inadequate or to clarify a suspected 5q deletion.",
+    molecular:
+      "TP53 sequencing is important; determine allelic state if mutated. SF3B1 or a single-hit TP53 mutation does not by itself supersede MDS-5q.",
+    significance:
+      "Defining lesion: del(5q). Biallelic TP53 inactivation or excess blasts may change classification. Correlate with characteristic hypolobated megakaryocytes.",
+  },
+  {
+    entity: "MDS with low blasts and SF3B1 mutation (MDS-SF3B1)",
+    cytogenetics:
+      "Often normal karyotype or a single-chromosome abnormality. 5q deletion, −7/del(7q), and complex karyotype are exclusionary in the WHO-defined entity.",
+    fish: "No disease-specific FISH signature. Targeted FISH may be used to exclude del(5q) or chromosome 7 abnormalities when karyotype is unavailable or equivocal.",
+    molecular:
+      "SF3B1 mutation is defining (common hotspot K700E; also H662Q, K666R and others). WHO source notes VAF <5% does not qualify. Co-mutations may include DNMT3A, TET2, ASXL1; TP53, RUNX1, EZH2 and selected others may adversely affect outcome.",
+    significance:
+      "Defining molecular lesion: SF3B1. Ring sideroblasts support the phenotype; if molecular testing is unavailable, ≥15% ring sideroblasts may be used as the accepted surrogate terminology.",
+  },
+  {
+    entity: "MDS with biallelic TP53 inactivation (MDS-biTP53)",
+    cytogenetics:
+      "Complex karyotype and multiple copy-number abnormalities are frequent; del(17p)/loss of TP53 locus may be present.",
+    fish: "TP53/17p13.1 deletion FISH can detect copy loss, but cannot alone establish biallelic status or copy-neutral LOH.",
+    molecular:
+      "Two or more TP53 mutations, or one TP53 mutation plus TP53 copy loss or copy-neutral LOH. Use NGS with allele-specific copy-number/LOH assessment where available.",
+    significance:
+      "Defining status is biallelic (multi-hit) TP53 inactivation—not TP53 mutation alone and not p53 IHC alone. This category supersedes MDS-5q or MDS-SF3B1 when its criteria are met.",
+  },
+  {
+    entity:
+      "Morphologically defined MDS (including MDS-LB, MDS-IB, hypoplastic MDS)",
+    cytogenetics:
+      "Common clonal findings include −7/del(7q), +8, del(20q), del(5q), −Y and complex karyotype; interpret in the context of the specific subtype and current criteria.",
+    fish: "A practical targeted panel may include del(5q), −7/del(7q), +8, del(20q), and TP53/17p loss. Add probes according to morphology, karyotype, and clinical question.",
+    molecular:
+      "Common mutations: TET2, DNMT3A, ASXL1; spliceosome genes SF3B1, SRSF2, U2AF1, ZRSR2; also RUNX1, EZH2, BCOR, STAG2, IDH1/2, NRAS/KRAS and TP53. No single mutation alone establishes morphologic MDS.",
+    significance:
+      "Integrate morphology, blast count, karyotype/FISH and NGS. Mutations may establish clonality or inform risk, but CHIP/CCUS and secondary causes must be excluded.",
+  },
+  {
+    entity: "Chronic myeloid leukemia (CML)",
+    cytogenetics:
+      "t(9;22)(q34;q11.2), Philadelphia chromosome; variant or cryptic rearrangements occur. Additional abnormalities may accompany clonal evolution (e.g. +8, +19, i(17q), −7, MECOM rearrangement, complex karyotype).",
+    fish: "BCR::ABL1 dual-fusion FISH (or validated break-apart strategy) detects typical, variant and cryptic rearrangements.",
+    molecular:
+      "BCR::ABL1 transcript by RT-qPCR establishes and monitors disease; define transcript type at baseline. ABL1 kinase-domain mutation testing is useful with resistance or inadequate response.",
+    significance:
+      "BCR::ABL1 is defining. A negative conventional karyotype does not exclude CML; use FISH and/or RT-PCR when suspicion remains.",
+  },
+  {
+    entity: "Polycythemia vera (PV)",
+    cytogenetics:
+      "No single defining karyotypic abnormality. Cytogenetic abnormalities may emerge with progression; 9p copy-neutral LOH is a common mechanism of JAK2 V617F homozygosity but is not a routine FISH diagnosis.",
+    fish: "No routine diagnostic FISH assay for classic PV. FISH is reserved for a specific differential or suspected additional clonal abnormality.",
+    molecular:
+      "JAK2 V617F in >95%; most V617F-negative cases have JAK2 exon 12 mutations. Broader NGS may identify TET2, ASXL1, DNMT3A and other co-mutations.",
+    significance:
+      "JAK2 mutation supports the diagnosis but must be integrated with erythrocytosis, serum EPO and marrow panmyelosis; exclude secondary erythrocytosis.",
+  },
+  {
+    entity: "Essential thrombocythemia (ET)",
+    cytogenetics:
+      "No defining recurrent cytogenetic abnormality; conventional karyotype is often normal.",
+    fish: "No routine diagnostic FISH panel for ET. Exclude BCR::ABL1-positive CML when clinically or morphologically indicated.",
+    molecular:
+      "JAK2 V617F (~50–60%), CALR (~25–35%; type 1/type 2), or MPL (~5–10%). Triple-negative cases require careful evaluation for other clonal markers and reactive causes.",
+    significance:
+      "Driver mutations are mutually informative but do not distinguish ET from PV or PMF by themselves; marrow morphology and blood-count phenotype are essential.",
+  },
+  {
+    entity: "Primary myelofibrosis (pre-PMF / overt PMF)",
+    cytogenetics:
+      "Abnormal karyotype in up to ~45% of overt PMF and ~18% of pre-PMF. Recurrent findings: del(20q), del(13q), +8, +9. Adverse findings include complex karyotype, −5/del(5q), −7/del(7q), inv(3), del(12p), 11q23 rearrangement and i(17q).",
+    fish: "No single PMF-specific FISH assay. Targeted FISH may clarify suspected chromosome 5/7 losses, 20q deletion, or other abnormalities suggested by karyotype.",
+    molecular:
+      "JAK2 (~60%), CALR (~25–35%; type 1 more common in PMF), MPL (~5–10%). Additional mutations: TET2, ASXL1, DNMT3A, SRSF2, SF3B1, U2AF1, EZH2, IDH1/2, CBL, RAS-pathway genes, STAG2 and TP53.",
+    significance:
+      "JAK2/CALR/MPL support clonality; morphology distinguishes pre-PMF from ET. ASXL1, SRSF2, EZH2, IDH1/2 and TP53 may carry adverse prognostic significance.",
+  },
+  {
+    entity: "Chronic neutrophilic leukemia (CNL)",
+    cytogenetics:
+      "No specific recurrent cytogenetic abnormality; karyotype may be normal or show nonspecific clonal changes.",
+    fish: "Exclude BCR::ABL1 and relevant tyrosine-kinase fusions when clinically indicated; FISH is selected according to the differential rather than used as a CNL-defining test.",
+    molecular:
+      "Activating CSF3R mutation, especially T618I, is characteristic. SETBP1 and ASXL1 may co-occur but are not independently defining.",
+    significance:
+      "CSF3R strongly supports CNL in the appropriate phenotype. Exclude reactive neutrophilia and MDS/MPN with neutrophilia.",
+  },
+  {
+    entity:
+      "Chronic eosinophilic leukemia (CEL) / eosinophilic myeloid neoplasms",
+    cytogenetics:
+      "Look for rearrangements involving PDGFRA, PDGFRB, FGFR1, JAK2, FLT3 or ABL1; karyotype may reveal visible rearrangements but cryptic events occur.",
+    fish: "Use targeted break-apart or fusion FISH for PDGFRA, PDGFRB, FGFR1, JAK2, ABL1 and other suspected kinase genes; select probes based on the clinical/morphologic context.",
+    molecular:
+      "RNA-based fusion testing or validated DNA/RNA NGS is useful for cryptic fusions. CEL may show other clonal myeloid mutations, but these are not individually specific.",
+    significance:
+      "Exclude kinase-fusion-defined myeloid/lymphoid neoplasms before diagnosing CEL. A negative limited FISH panel does not exclude an untested fusion.",
+  },
+  {
+    entity: "Juvenile myelomonocytic leukemia (JMML)",
+    cytogenetics:
+      "Monosomy 7 or other chromosome 7 abnormalities may occur; karyotype is part of the evaluation but is not sufficient for diagnosis.",
+    fish: "Chromosome 7 FISH may clarify suspected −7/del(7q), especially when metaphases are limited. No single FISH result defines JMML.",
+    molecular:
+      "RAS/MAPK pathway alterations: PTPN11, KRAS, NRAS, NF1 and CBL. Distinguish somatic from germline variants and evaluate associated predisposition syndromes.",
+    significance:
+      "A RAS-pathway lesion in the appropriate pediatric clinical and hematologic setting is central. Integrate age, monocytosis, splenomegaly and blast percentage.",
+  },
+  {
+    entity: "Chronic myelomonocytic leukemia (CMML)",
+    cytogenetics:
+      "About 70% have a normal karyotype. Clonal abnormalities occur in ~23–34%; common findings include +8, −7/del(7q), −Y and +21. Complex karyotype is less common; no disease-specific cytogenetic lesion.",
+    fish: "No CMML-specific FISH signature. Targeted FISH can investigate chromosome 7 loss, +8 or other abnormalities suggested by morphology/karyotype; FISH does not replace conventional karyotyping.",
+    molecular:
+      "TET2, SRSF2 and ASXL1 are common; also DNMT3A, EZH2, SF3B1, U2AF1, ZRSR2, NRAS, KRAS, CBL, PTPN11, JAK2, SETBP1 and RUNX1. NPM1 mutation should prompt careful reassessment for AML with NPM1 mutation.",
+    significance:
+      "Mutations support clonality but are not CMML-specific. ASXL1, RUNX1, NRAS and SETBP1 may inform risk. No disease-defining recurrent cytogenetic abnormality exists.",
+  },
+  {
+    entity: "MDS/MPN with neutrophilia (formerly aCML)",
+    cytogenetics:
+      "Abnormal karyotype in about half of cases; reported abnormalities include +8, −7/del(7q), del(20q), monosomal/complex karyotype and i(17q). No specific defining cytogenetic lesion.",
+    fish: "Use targeted FISH to clarify chromosome 7/20 abnormalities or investigate a specific differential. Exclude BCR::ABL1 and relevant kinase fusions.",
+    molecular:
+      "SETBP1 and/or ETNK1 support the diagnosis. Frequent co-mutations include ASXL1, TET2, DNMT3A, SRSF2, U2AF1, SF3B1, ZRSR2, CBL, JAK2, NF1, NRAS, RUNX1 and TP53. CSF3R is more common in CNL.",
+    significance:
+      "No single mutation is defining. Morphology—especially dysgranulopoiesis and ≥10% immature granulocytes—remains critical.",
+  },
+  {
+    entity: "MDS/MPN with SF3B1 mutation and thrombocytosis (MDS/MPN-SF3B1-T)",
+    cytogenetics:
+      "Cytogenetic abnormalities are reported in ~15%; no characteristic recurrent karyotype.",
+    fish: "No disease-specific FISH signature. Use targeted FISH to exclude del(5q), chromosome 7 abnormalities or a relevant fusion when indicated.",
+    molecular:
+      "SF3B1 is the defining mutation (common hotspots K700E, H662Q, K666R). JAK2 V617F occurs in ~50%; other mutations include TET2, ASXL1, DNMT3A, SETBP1, SRSF2, U2AF1, ZRSR2, EZH2, IDH2, RUNX1, CBL, CALR and MPL.",
+    significance:
+      "Requires the overlap phenotype with anemia, ring sideroblasts and thrombocytosis. Distinguish from MDS-SF3B1 and ET; JAK2/CALR/MPL are supportive co-mutations, not substitutes for SF3B1 and morphology.",
+  },
+  {
+    entity: "MDS/MPN-NOS",
+    cytogenetics:
+      "Abnormal karyotype in ~50%; reported findings include +8, −7/del(7q), del(20q), monosomal/complex karyotype and occasionally i(17q). No specific defining lesion.",
+    fish: "Targeted FISH based on karyotype and differential; no diagnostic MDS/MPN-NOS-specific FISH panel.",
+    molecular:
+      "TET2, NRAS, RUNX1, CBL, SETBP1 and ASXL1 are reported. TP53 mutations occur in a subset. Profiles may resemble CMML, MDS/MPN with neutrophilia or MDS/MPN-SF3B1-T.",
+    significance:
+      "A diagnosis of exclusion. Molecular findings support clonality and may suggest a phenotypic subgroup but do not independently define MDS/MPN-NOS.",
+  },
+];
+
 export default function MyeloidPrecursorsMPNMDSPage() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("All");
@@ -1423,6 +1586,92 @@ export default function MyeloidPrecursorsMPNMDSPage() {
           molecular results.
         </p>
       </header>
+
+      <section className="mb-8 rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm sm:p-5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-[.18em] text-indigo-700">
+              Quick Reference · Cytogenetics · FISH · NGS
+            </div>
+            <h2 className="mt-1 text-xl font-bold text-slate-950">
+              Genetic Aberrations & Molecular Diagnostic Reference
+            </h2>
+            <p className="mt-2 max-w-5xl text-sm leading-6 text-slate-600">
+              Side-by-side summary of characteristic karyotypic findings,
+              practical FISH targets, and recurrent molecular alterations in
+              MDS, MPN and CMML. Distinguish defining abnormalities from
+              supportive or prognostic findings.
+            </p>
+          </div>
+          <span className="w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
+            WHO-oriented reference
+          </span>
+        </div>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full min-w-[1180px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="bg-slate-900 text-white">
+                <th className="sticky left-0 z-10 min-w-[220px] border border-slate-700 bg-slate-900 p-3">
+                  Entity
+                </th>
+                <th className="min-w-[260px] border border-slate-700 p-3">
+                  Karyotype / Cytogenetics
+                </th>
+                <th className="min-w-[250px] border border-slate-700 p-3">
+                  FISH (practical targets)
+                </th>
+                <th className="min-w-[340px] border border-slate-700 p-3">
+                  Molecular / NGS
+                </th>
+                <th className="min-w-[300px] border border-slate-700 p-3">
+                  Diagnostic significance
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {geneticReferenceRows.map((r, i) => (
+                <tr
+                  key={r.entity}
+                  className={
+                    i % 2 === 0 ? "bg-white align-top" : "bg-slate-50 align-top"
+                  }
+                >
+                  <th className="sticky left-0 z-[1] border border-slate-200 bg-inherit p-3 text-left font-semibold text-slate-900">
+                    {r.entity}
+                  </th>
+                  <td className="border border-slate-200 p-3 leading-6 text-slate-700">
+                    {r.cytogenetics}
+                  </td>
+                  <td className="border border-slate-200 p-3 leading-6 text-slate-700">
+                    {r.fish}
+                  </td>
+                  <td className="border border-slate-200 p-3 leading-6 text-slate-700">
+                    {r.molecular}
+                  </td>
+                  <td className="border border-slate-200 p-3 leading-6 text-slate-700">
+                    {r.significance}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-950">
+            <strong>FISH is targeted, not comprehensive.</strong> FISH detects
+            only the loci included in the probe set. A normal FISH result does
+            not exclude an untested abnormality, cryptic fusion, or mutation.
+            Conventional karyotyping and appropriately selected DNA/RNA
+            sequencing remain complementary.
+          </div>
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-6 text-slate-700">
+            <strong>Interpretation principle:</strong> A mutation may support
+            clonality or provide prognostic information without being
+            disease-defining. Integrate CBC trends, marrow morphology, blast
+            count, cytogenetics, FISH, molecular findings and clinical context.
+          </div>
+        </div>
+      </section>
 
       <section className="mb-8 rounded-2xl border border-teal-200 bg-teal-50/70 p-5">
         <h2 className="text-lg font-bold text-teal-950">

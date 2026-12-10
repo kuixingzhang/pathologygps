@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import PathologySearch from "@/components/PathologySearch";
 
 const specialties = [
@@ -36,6 +36,26 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-10 pt-9 md:px-8 md:pb-14 md:pt-11">
+        <Link
+          href="/ai-assistant"
+          className="mb-8 flex flex-col gap-3 rounded-2xl border border-[#B9C9DB] bg-white p-5 shadow-sm transition hover:border-[#819BB8] hover:bg-[#F0F4F9] md:flex-row md:items-center md:justify-between md:p-6"
+        >
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#647A95]">
+              PathologyGPS AI
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#172B4D]">
+              Diagnosis Assistant and Quantitative Tools
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-[#526780]">
+              Morphologic analysis, diagnostic support, and image-based quantification.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center rounded-lg bg-[#172B4D] px-4 py-2.5 text-sm font-semibold text-white">
+            Open AI Workspace <span aria-hidden="true" className="ml-2">→</span>
+          </span>
+        </Link>
+
         <div className="mb-5">
           <h2 className="text-xl font-bold tracking-tight text-[#172B4D] md:text-2xl">
             Browse by Organ System
