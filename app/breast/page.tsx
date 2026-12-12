@@ -5,53 +5,53 @@ export default function BreastDirectoryPage() {
     <DirectoryPage
       title="Breast"
       subtitle="Breast Pathology"
-      intro="Organ-based directory of breast epithelial, fibroepithelial, mesenchymal, nipple, and hereditary topics."
+      intro="Organ-based directory of epithelial tumors, biphasic and mesenchymal tumors, nipple lesions, and hereditary topics."
       groups={[
         {
           title: "Epithelial Tumors",
           items: [
             {
-              title: "Non-invasive Neoplasia",
-              href: "/breast/epithelial/non-invasive-neoplasia",
+              title: "Non-invasive Lesions",
+              href: "/breast/epithelial/non-invasive-lesions",
             },
             {
               title: "Papillary Lesions",
               href: "/breast/epithelial/papillary-lesions",
             },
-            { title: "Adenomas", href: "/breast/epithelial/adenomas" },
             {
-              title: "Precursor Lesions",
-              href: "/breast/epithelial/precursor-lesions",
-            },
-            {
-              title: "Common Invasive Carcinoma",
-              href: "/breast/epithelial/common-invasive-carcinoma",
-            },
-            {
-              title: "Rare Invasive Neoplasms",
-              href: "/breast/epithelial/rare-invasive-neoplasms",
-            },
-            {
-              title: "Epithelial-Myoepithelial Tumors",
-              href: "/breast/epithelial-myoepithelial-tumors",
+              title: "Invasive Carcinomas",
+              href: "/breast/epithelial/invasive-carcinomas",
             },
           ],
         },
         {
-          title: "Fibroepithelial and Mesenchymal Tumors",
+          title: "Biphasic and Mesenchymal Tumors",
           items: [
+            {
+              title: "Epithelial-Myoepithelial Tumors",
+              href: "/breast/epithelial-myoepithelial-tumors",
+            },
             {
               title: "Fibroepithelial Lesions",
               href: "/breast/fibroepithelial-lesions",
             },
-            { title: "Mesenchymal Tumors", href: "/breast/mesenchymal" },
+            {
+              title: "Mesenchymal Tumors",
+              href: "/breast/mesenchymal",
+            },
           ],
         },
         {
           title: "Other Breast Topics",
           items: [
-            { title: "Nipple Lesions", href: "/breast/nipple-lesions" },
-            { title: "Genetics", href: "/breast/genetics" },
+            {
+              title: "Nipple Lesions",
+              href: "/breast/nipple-lesions",
+            },
+            {
+              title: "Genetics",
+              href: "/breast/genetics",
+            },
           ],
         },
       ]}
