@@ -634,6 +634,112 @@ export default function PancreaticLesionsPage() {
         </div>
       </header>
       <div className="mx-auto max-w-7xl space-y-8 px-5 py-8">
+        <Panel title="PDAC versus chronic pancreatitis: high-stakes morphologic comparison">
+          <p className="mb-4 text-sm leading-6 text-slate-600">
+            This distinction is primarily morphologic. Fibrosis, duct
+            distortion, and reactive atypia occur in chronic pancreatitis and
+            are not sufficient for carcinoma. Seek destructive invasion and
+            cytologic atypia in the correct architectural context.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[900px] text-left text-sm">
+              <thead>
+                <tr className="border-b text-xs uppercase tracking-wide text-slate-500">
+                  <th className="py-3 pr-3">Feature</th>
+                  <th className="py-3 pr-3">PDAC</th>
+                  <th className="py-3">Chronic / obstructive pancreatitis</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {[
+                  [
+                    "Gland distribution",
+                    "Haphazard, irregular glands infiltrate parenchyma and fat; glands may be isolated or adjacent to muscular vessels.",
+                    "Lobular/acinar organization is generally preserved; distorted ducts follow native anatomy.",
+                  ],
+                  [
+                    "Stroma",
+                    "Desmoplastic, hypovascular collagen around infiltrating glands.",
+                    "Fibrosis may be extensive but lacks convincing tumor-associated desmoplasia around destructive atypical glands.",
+                  ],
+                  [
+                    "Cytology",
+                    "Nuclear enlargement, hyperchromasia, irregular membranes, loss of polarity, and anisonucleosis; 4:1 nuclear size variation within a gland supports PDAC.",
+                    "Small, round, uniform, polarized nuclei; no significant anisonucleosis or hyperchromasia.",
+                  ],
+                  [
+                    "Perineural invasion",
+                    "Common and highly tumor-specific in the appropriate context.",
+                    "Benign glandular inclusions in nerves are exceedingly rare but can occur in longstanding chronic pancreatitis.",
+                  ],
+                  [
+                    "Vascular invasion",
+                    "Lymphatic and venous invasion are common; tumor may replace endothelium and line vessel walls.",
+                    "Absent.",
+                  ],
+                  [
+                    "Ductal changes",
+                    "Cancerization of ducts may mimic high-grade PanIN; adjacent invasive carcinoma and abrupt transition are clues.",
+                    "Reactive atypia may occur, but orderly epithelium with preserved polarity is typical.",
+                  ],
+                  [
+                    "Background pancreas",
+                    "Obstruction may cause upstream acinar atrophy, fibrosis, and islet aggregation.",
+                    "Chronic inflammation, acinar loss, ductal distortion, protein plugs/calculi, and fibrosis may be diffuse.",
+                  ],
+                  [
+                    "IHC",
+                    "CK7/CK19 and mucin markers are usually positive; SMAD4 loss and aberrant p53 support carcinoma in subsets.",
+                    "Ductal markers may also be positive; retained SMAD4 does not exclude PDAC; no IHC marker alone resolves the differential.",
+                  ],
+                ].map((r, i) => (
+                  <tr key={i}>
+                    <td className="py-3 pr-3 align-top font-semibold">
+                      {r[0]}
+                    </td>
+                    <td className="py-3 pr-3 leading-6">{r[1]}</td>
+                    <td className="py-3 leading-6 text-slate-600">{r[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
+              <h4 className="mb-2 font-bold text-teal-950">
+                Features strongly favoring PDAC
+              </h4>
+              <Bullets
+                items={[
+                  "Unequivocal perineural invasion by atypical glands.",
+                  "Venous or lymphatic invasion.",
+                  "Haphazard glands in desmoplastic stroma, especially in peripancreatic fat or adjacent to muscular vessels.",
+                  "Marked nuclear atypia with loss of polarity and irregular nuclear membranes.",
+                  "Focal infiltrative mass with duct cutoff/obstruction on imaging.",
+                ]}
+              />
+            </div>
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <h4 className="mb-2 font-bold text-amber-950">
+                Features favoring chronic / autoimmune pancreatitis
+              </h4>
+              <Bullets
+                items={[
+                  "Lobulocentric chronic inflammation and acinar loss with preserved native architecture.",
+                  "Reactive ductal epithelium with small, uniform, polarized nuclei.",
+                  "Type 1 autoimmune pancreatitis: lymphoplasmacytic infiltrate, storiform fibrosis, obliterative phlebitis, and increased IgG4-positive plasma cells.",
+                  "No unequivocal destructive, perineural, or vascular invasion.",
+                ]}
+              />
+            </div>
+          </div>
+          <p className="mt-4 text-xs leading-5 text-slate-500">
+            IgG4-positive plasma cells and SMAD4/p53 immunostains are
+            supportive, not stand-alone tests. A negative or limited EUS-FNA
+            does not exclude PDAC when imaging suspicion remains high; core
+            tissue and clinicoradiologic correlation may be necessary.
+          </p>
+        </Panel>
         <Panel title="Benign epithelial tumors and precursors: classification at a glance">
           <p className="mb-4 text-sm leading-6 text-slate-600">
             The WHO classification emphasizes direction of differentiation and
@@ -744,6 +850,138 @@ export default function PancreaticLesionsPage() {
                 </tr>
               </tbody>
             </table>
+          </div>
+        </Panel>
+        <Panel title="PDAC: detailed histological patterns and diagnostic traps">
+          <p className="mb-4 text-sm leading-6 text-slate-600">
+            Conventional PDAC is morphologically heterogeneous. The patterns
+            below are patterns of conventional PDAC, not necessarily separate
+            histological subtypes. Their recognition is important because
+            several can look deceptively bland or mimic non-neoplastic ducts,
+            IPMN, or metastatic clear-cell carcinoma.
+          </p>
+          <div className="space-y-5">
+            <div className="rounded-xl border border-slate-200 p-4">
+              <h4 className="mb-2 font-bold text-slate-900">
+                1. Conventional infiltrative duct-forming pattern
+              </h4>
+              <Bullets
+                items={[
+                  "Irregular, angulated duct-like glands infiltrate pancreatic parenchyma in a haphazard, non-lobular distribution.",
+                  "Glands are embedded in dense, hypovascular desmoplastic stroma composed of collagen with fibroblasts/myofibroblasts and scattered inflammatory cells.",
+                  "Lumina may contain necrotic debris; some glands show incomplete luminal lining by neoplastic epithelium.",
+                  "Mucin can be demonstrated with Alcian blue, mucicarmine, or PAS; mucin production may be variable.",
+                  "Look for destructive infiltration, perineural invasion, venous/lymphatic invasion, or glands in peripancreatic fat to establish invasion.",
+                ]}
+              />
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
+                <h4 className="mb-2 font-bold text-amber-950">
+                  2. Large-duct pattern
+                </h4>
+                <Bullets
+                  items={[
+                    "Neoplastic glands are large, typically greater than 0.5 mm, and may appear deceptively bland.",
+                    "Can mimic the branching architecture of IPMN or benign large ducts.",
+                    "Key clue: glands are haphazardly arranged and do not conform to the normal branching duct anatomy.",
+                    "Carefully assess epithelial dysplasia, irregular distribution, desmoplastic response, and relationship to native ducts.",
+                    "Do not diagnose IPMN solely because large mucinous glands are present; establish true intraductal growth and duct-system architecture.",
+                  ]}
+                />
+              </div>
+              <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
+                <h4 className="mb-2 font-bold text-amber-950">
+                  3. Foamy-gland pattern
+                </h4>
+                <Bullets
+                  items={[
+                    "Neoplastic cells have lacy, microvesicular or foamy cytoplasm.",
+                    "Nuclei are basally located, hyperchromatic, and often raisinoid; the appearance may recall gastric foveolar epithelium.",
+                    "An apical brush-border-like condensation zone may be present at the luminal surface.",
+                    "Cells can look deceptively bland, especially in frozen sections and EUS-FNAB material.",
+                    "The diagnosis depends on recognizing the cytologic pattern in the context of infiltrative architecture and desmoplasia.",
+                  ]}
+                />
+              </div>
+              <div className="rounded-xl border border-slate-200 p-4">
+                <h4 className="mb-2 font-bold text-slate-900">
+                  4. Clear-cell pattern
+                </h4>
+                <Bullets
+                  items={[
+                    "A clear-cell subtype/pattern has been described and may resemble metastatic clear-cell renal cell carcinoma.",
+                    "Do not assume pancreatic origin from location alone; review history and imaging for a renal primary.",
+                    "Use a focused renal-lineage panel when appropriate and interpret it with the architecture and clinical history.",
+                    "The supplied source identifies the morphologic mimic but does not specify a definitive IHC panel for this pattern.",
+                  ]}
+                />
+              </div>
+              <div className="rounded-xl border border-slate-200 p-4">
+                <h4 className="mb-2 font-bold text-slate-900">
+                  5. Micropapillary pattern
+                </h4>
+                <Bullets
+                  items={[
+                    "Small, compact solid nests of tumor cells are suspended within stromal lacunae/retraction spaces.",
+                    "May be focal within an otherwise conventional PDAC.",
+                    "Often associated with prominent intraepithelial neutrophilia.",
+                    "The prognostic significance of a predominantly micropapillary pattern remains uncertain in the source.",
+                  ]}
+                />
+              </div>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4">
+              <h4 className="mb-2 font-bold text-slate-900">
+                6. Other architectural patterns in moderately differentiated
+                PDAC
+              </h4>
+              <Bullets
+                items={[
+                  "Cribriform: confluent glands with multiple punched-out lumina; assess for infiltrative growth and desmoplasia.",
+                  "Papillary: papillary formations may occur as part of intratumoral heterogeneity; distinguish from a true intraductal papillary neoplasm by evaluating the overall growth pattern and duct relationship.",
+                  "Gyriform: complex, folded glandular architecture may be present.",
+                  "Smaller, more irregular glands and occasional isolated pleomorphic cells may be found at the invasive leading edge.",
+                  "Neoplastic cells are usually cuboidal to columnar; cytoplasm ranges from basophilic to eosinophilic and may be foamy or clear.",
+                ]}
+              />
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4">
+              <h4 className="mb-2 font-bold text-slate-900">
+                7. Poorly differentiated / solid pattern
+              </h4>
+              <Bullets
+                items={[
+                  "Solid or cribriform sheets and individual pleomorphic cells are embedded in loosely arranged stroma.",
+                  "Cells lose polarity and may show marked pleomorphism, atypical mitoses, and little or no mucin production.",
+                  "Necrosis and hemorrhage may occur.",
+                  "Squamoid or spindle-cell differentiation can be encountered; if a defined histological subtype is suspected, evaluate its specific criteria.",
+                ]}
+              />
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4">
+              <h4 className="mb-2 font-bold text-slate-900">
+                8. Infiltration-related patterns and mimics
+              </h4>
+              <Bullets
+                items={[
+                  "Perineural invasion: highly tumor-specific in the appropriate context; benign glandular inclusions in nerves are exceedingly rare but may occur in longstanding chronic pancreatitis.",
+                  "Venous invasion: tumor may replace the vascular endothelium and reline the vessel wall, sometimes mimicking an intraductal lesion.",
+                  "Cancerization of ducts: PDAC may grow back into pre-existing ducts and mimic high-grade PanIN. Immediately adjacent invasive carcinoma with matching cytology and an abrupt transition to non-dysplastic duct epithelium supports cancerization.",
+                  "Glands adjacent to muscular vessels, isolated glands in fat, and invasion into duodenal wall/mucosa are important clues to destructive invasion.",
+                  "Obstructive upstream change may include duct dilatation, fibrotic acinar atrophy, and aggregation of residual islets; these secondary changes should not be mistaken for diffuse primary chronic pancreatitis.",
+                ]}
+              />
+            </div>
+            <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
+              <h4 className="mb-2 font-bold text-teal-950">Grading reminder</h4>
+              <p className="text-sm leading-6 text-slate-700">
+                Grade PDAC as well, moderately, or poorly differentiated using
+                the combined assessment of glandular differentiation, mucin
+                production, mitotic activity, and nuclear features. When there
+                is intratumoral heterogeneity, assign the higher grade.
+              </p>
+            </div>
           </div>
         </Panel>
         <section>
@@ -873,112 +1111,6 @@ export default function PancreaticLesionsPage() {
             )}
           </div>
         </section>
-        <Panel title="PDAC versus chronic pancreatitis: high-stakes morphologic comparison">
-          <p className="mb-4 text-sm leading-6 text-slate-600">
-            This distinction is primarily morphologic. Fibrosis, duct
-            distortion, and reactive atypia occur in chronic pancreatitis and
-            are not sufficient for carcinoma. Seek destructive invasion and
-            cytologic atypia in the correct architectural context.
-          </p>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-left text-sm">
-              <thead>
-                <tr className="border-b text-xs uppercase tracking-wide text-slate-500">
-                  <th className="py-3 pr-3">Feature</th>
-                  <th className="py-3 pr-3">PDAC</th>
-                  <th className="py-3">Chronic / obstructive pancreatitis</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {[
-                  [
-                    "Gland distribution",
-                    "Haphazard, irregular glands infiltrate parenchyma and fat; glands may be isolated or adjacent to muscular vessels.",
-                    "Lobular/acinar organization is generally preserved; distorted ducts follow native anatomy.",
-                  ],
-                  [
-                    "Stroma",
-                    "Desmoplastic, hypovascular collagen around infiltrating glands.",
-                    "Fibrosis may be extensive but lacks convincing tumor-associated desmoplasia around destructive atypical glands.",
-                  ],
-                  [
-                    "Cytology",
-                    "Nuclear enlargement, hyperchromasia, irregular membranes, loss of polarity, and anisonucleosis; 4:1 nuclear size variation within a gland supports PDAC.",
-                    "Small, round, uniform, polarized nuclei; no significant anisonucleosis or hyperchromasia.",
-                  ],
-                  [
-                    "Perineural invasion",
-                    "Common and highly tumor-specific in the appropriate context.",
-                    "Benign glandular inclusions in nerves are exceedingly rare but can occur in longstanding chronic pancreatitis.",
-                  ],
-                  [
-                    "Vascular invasion",
-                    "Lymphatic and venous invasion are common; tumor may replace endothelium and line vessel walls.",
-                    "Absent.",
-                  ],
-                  [
-                    "Ductal changes",
-                    "Cancerization of ducts may mimic high-grade PanIN; adjacent invasive carcinoma and abrupt transition are clues.",
-                    "Reactive atypia may occur, but orderly epithelium with preserved polarity is typical.",
-                  ],
-                  [
-                    "Background pancreas",
-                    "Obstruction may cause upstream acinar atrophy, fibrosis, and islet aggregation.",
-                    "Chronic inflammation, acinar loss, ductal distortion, protein plugs/calculi, and fibrosis may be diffuse.",
-                  ],
-                  [
-                    "IHC",
-                    "CK7/CK19 and mucin markers are usually positive; SMAD4 loss and aberrant p53 support carcinoma in subsets.",
-                    "Ductal markers may also be positive; retained SMAD4 does not exclude PDAC; no IHC marker alone resolves the differential.",
-                  ],
-                ].map((r, i) => (
-                  <tr key={i}>
-                    <td className="py-3 pr-3 align-top font-semibold">
-                      {r[0]}
-                    </td>
-                    <td className="py-3 pr-3 leading-6">{r[1]}</td>
-                    <td className="py-3 leading-6 text-slate-600">{r[2]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
-              <h4 className="mb-2 font-bold text-teal-950">
-                Features strongly favoring PDAC
-              </h4>
-              <Bullets
-                items={[
-                  "Unequivocal perineural invasion by atypical glands.",
-                  "Venous or lymphatic invasion.",
-                  "Haphazard glands in desmoplastic stroma, especially in peripancreatic fat or adjacent to muscular vessels.",
-                  "Marked nuclear atypia with loss of polarity and irregular nuclear membranes.",
-                  "Focal infiltrative mass with duct cutoff/obstruction on imaging.",
-                ]}
-              />
-            </div>
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-              <h4 className="mb-2 font-bold text-amber-950">
-                Features favoring chronic / autoimmune pancreatitis
-              </h4>
-              <Bullets
-                items={[
-                  "Lobulocentric chronic inflammation and acinar loss with preserved native architecture.",
-                  "Reactive ductal epithelium with small, uniform, polarized nuclei.",
-                  "Type 1 autoimmune pancreatitis: lymphoplasmacytic infiltrate, storiform fibrosis, obliterative phlebitis, and increased IgG4-positive plasma cells.",
-                  "No unequivocal destructive, perineural, or vascular invasion.",
-                ]}
-              />
-            </div>
-          </div>
-          <p className="mt-4 text-xs leading-5 text-slate-500">
-            IgG4-positive plasma cells and SMAD4/p53 immunostains are
-            supportive, not stand-alone tests. A negative or limited EUS-FNA
-            does not exclude PDAC when imaging suspicion remains high; core
-            tissue and clinicoradiologic correlation may be necessary.
-          </p>
-        </Panel>
         <Panel title="PDAC: practical approach to a limited biopsy / EUS-guided sample">
           <Bullets
             items={[
