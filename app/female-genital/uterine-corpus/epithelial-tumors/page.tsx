@@ -283,6 +283,29 @@ const molecular = [
   ],
 ];
 
+function OutlineText({
+  text,
+  compact = false,
+}: {
+  text: string;
+  compact?: boolean;
+}) {
+  const items = text
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9(])/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  return (
+    <ul
+      className={`${compact ? "space-y-1" : "space-y-2"} list-disc pl-5 text-sm ${compact ? "leading-5" : "leading-6"} text-slate-800`}
+    >
+      {items.map((item, index) => (
+        <li key={index}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
 function Badge({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 ring-1 ring-teal-100">
@@ -292,19 +315,10 @@ function Badge({ children }: { children: React.ReactNode }) {
 }
 
 export default function UterineCorpusEpithelialTumorsPage() {
-  const [activeGroup, setActiveGroup] = useState("All");
-  const [query, setQuery] = useState("");
-  const groups = ["All", "Precursor lesions", "Endometrial carcinomas"];
+  const [activeGroup, setActiveGroup] = useState("Precursor lesions");
   const filtered = useMemo(
-    () =>
-      entities.filter(
-        (e) =>
-          (activeGroup === "All" || e.group === activeGroup) &&
-          `${e.name} ${e.summary} ${e.sections.map((s) => s.text + " " + (s.ihc || "") + " " + (s.differential || []).join(" ")).join(" ")}`
-            .toLowerCase()
-            .includes(query.toLowerCase()),
-      ),
-    [activeGroup, query],
+    () => entities.filter((e) => e.group === activeGroup),
+    [activeGroup],
   );
   return (
     <main className="min-h-screen bg-slate-50 text-slate-800">
@@ -319,6 +333,24 @@ export default function UterineCorpusEpithelialTumorsPage() {
         </div>
       </header>
       <div className="mx-auto max-w-7xl px-5 py-10">
+        <div className="mb-8 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveGroup("Precursor lesions")}
+            aria-pressed={activeGroup === "Precursor lesions"}
+            className={`rounded-xl px-6 py-3 text-sm font-semibold transition ${activeGroup === "Precursor lesions" ? "bg-teal-700 text-white shadow-sm" : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-100"}`}
+          >
+            Precursor Lesions
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveGroup("Endometrial carcinomas")}
+            aria-pressed={activeGroup === "Endometrial carcinomas"}
+            className={`rounded-xl px-6 py-3 text-sm font-semibold transition ${activeGroup === "Endometrial carcinomas" ? "bg-teal-700 text-white shadow-sm" : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-100"}`}
+          >
+            Invasive Carcinomas
+          </button>
+        </div>
         <section className="rounded-2xl border border-teal-100 bg-teal-50/60 p-6 md:p-8">
           <h2 className="text-2xl font-bold text-slate-950">
             A practical morphology-first branching scheme
@@ -348,204 +380,206 @@ export default function UterineCorpusEpithelialTumorsPage() {
           </div>
         </section>
 
-        <section className="mt-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-950">
-                Endometrial Carcinoma: Histotype at a Glance
-              </h2>
-              <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600">
-                Compare the three major epithelial histotypes by architecture,
-                cytology, immunophenotype, and molecular profile. No single
-                stain replaces the H&E pattern.
-              </p>
-            </div>
-            <Badge>High-yield differential</Badge>
-          </div>
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full min-w-[1050px] text-left text-sm">
-              <thead className="bg-slate-100 text-slate-700">
-                <tr>
-                  <th className="w-40 p-4 font-bold">Feature</th>
-                  <th className="p-4 font-bold text-teal-800">
-                    Endometrioid carcinoma
-                  </th>
-                  <th className="p-4 font-bold text-teal-800">
-                    Serous carcinoma
-                  </th>
-                  <th className="p-4 font-bold text-teal-800">
-                    Clear cell carcinoma
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 align-top">
-                <tr>
-                  <th className="p-4 font-semibold">Histology</th>
-                  <td className="p-4 leading-6">
-                    Usually at least focal smooth-contoured glands lined by
-                    columnar cells with eosinophilic cytoplasm and
-                    pseudostratified nuclei. Low-grade tumors generally have
-                    mild–moderate atypia. Look for squamous/morular, mucinous,
-                    secretory, or tubal metaplasia. Invasion is supported by
-                    confluent/cribriform/labyrinthine glands, complex papillary
-                    growth, stromal exclusion, or destructive myometrial
-                    invasion.
-                  </td>
-                  <td className="p-4 leading-6">
-                    Complex papillary and/or irregular elongated glands with
-                    slit-like lumina; may also be rounded-glandular or solid.
-                    Marked pleomorphism, high N:C ratio, macronucleoli, and
-                    brisk mitoses are key. May show intraepithelial replacement
-                    of surface/glands, psammoma bodies, multinucleation, gaping
-                    glands, and LVSI.
-                  </td>
-                  <td className="p-4 leading-6">
-                    Mixed tubulocystic, short rounded papillary (often
-                    hyalinized cores), and solid patterns. Cuboidal, polygonal,
-                    hobnail, or flat cells; clear or eosinophilic cytoplasm.
-                    Focal moderate–severe atypia is typical. Extensive
-                    stratification, tufting, detached budding, and squamous
-                    differentiation are generally absent or focal; mitotic
-                    activity is often relatively low.
-                  </td>
-                </tr>
-                <tr>
-                  <th className="p-4 font-semibold">IHC</th>
-                  <td className="p-4 leading-6">
-                    Low-grade: PAX8+, CK7+, ER/PR diffuse+, p16
-                    patchy/non-block. High-grade may lose ER/PR and show block
-                    p16 or mutation-type p53. PTEN/ARID1A loss and dMMR support
-                    endometrioid differentiation in context, but are not
-                    specific. Napsin A and GATA3 usually negative.
-                  </td>
-                  <td className="p-4 leading-6">
-                    p53 mutation-type almost always; p16 usually diffuse/block
-                    and Ki-67 high. MMR usually retained. WT1 may be positive
-                    (up to ~1/3) but is not required. ER/PR variable. HER2
-                    overexpression/amplification in ~25–30%, sometimes
-                    heterogeneous.
-                  </td>
-                  <td className="p-4 leading-6">
-                    Napsin A+ in ~56–93%; AMACR/P504S+ in ~75–88%. ER/PR usually
-                    negative or only focal/minority. Neither napsin A nor AMACR
-                    is completely sensitive or independently diagnostic.
-                  </td>
-                </tr>
-                <tr>
-                  <th className="p-4 font-semibold">Molecular</th>
-                  <td className="p-4 leading-6">
-                    Apply the four-class classifier: POLEmut, dMMR, p53abn, or
-                    NSMP. Common alterations include PTEN, PIK3CA, ARID1A,
-                    PIK3R1, KRAS, and CTNNB1. POLEmut and dMMR may show marked
-                    heterogeneity; p53abn tumors can mimic serous carcinoma;
-                    most NSMP tumors are low-grade and ER-positive.
-                  </td>
-                  <td className="p-4 leading-6">
-                    Predominantly p53-abnormal / TCGA copy-number-high. TP53 is
-                    the dominant recurrent alteration; PIK3CA, PPP2R1A, and
-                    FBXW7 also occur. ERBB2/HER2 amplification in ~25–30% is an
-                    important therapeutic biomarker.
-                  </td>
-                  <td className="p-4 leading-6">
-                    Molecularly heterogeneous; all four molecular classes are
-                    represented. Reported recurrent alterations include TP53,
-                    PPP2R1A, PIK3CA, PIK3R1, KRAS, ARID1A, PTEN, and SPOP. Do
-                    not assume clear cell morphology automatically means p53abn.
-                  </td>
-                </tr>
-                <tr>
-                  <th className="p-4 font-semibold">Most useful clue</th>
-                  <td className="p-4 leading-6">
-                    Endometrioid-type glands/metaplasia plus architectural
-                    evidence of invasion; assess grade and molecular class.
-                  </td>
-                  <td className="p-4 leading-6">
-                    High-grade cytology out of proportion to architecture plus
-                    mutation-type p53; a polyp-confined or intraepithelial
-                    lesion is not necessarily biologically indolent.
-                  </td>
-                  <td className="p-4 leading-6">
-                    Characteristic mixed tubulocystic/papillary/solid
-                    architecture with hobnail or polygonal cells; use napsin
-                    A/AMACR and ER/PR as supportive markers.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-xs leading-5 text-slate-500">
-            Interpretive caution: p53-abnormal endometrioid carcinoma and
-            POLE-mutated high-grade endometrioid carcinoma can mimic serous
-            carcinoma. Clear cell carcinoma is a morphologic diagnosis
-            supported, not defined, by napsin A/AMACR. Molecular classification
-            is applicable across histotypes.
-          </p>
-        </section>
-
-        <section className="mt-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-950">
-                Molecular Classification: Apply Across Histotypes
-              </h2>
-              <p className="mt-1 text-slate-600">
-                The four-class ProMisE/TCGA-surrogate framework is not
-                restricted to endometrioid carcinoma.
-              </p>
-            </div>
-            <Badge>Risk stratification</Badge>
-          </div>
-          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {molecular.map(([n, m, d]) => (
-              <div
-                key={n}
-                className="rounded-xl border border-slate-200 bg-white p-5"
-              >
-                <h3 className="text-lg font-bold text-teal-800">{n}</h3>
-                <p className="mt-2 text-sm font-semibold text-slate-800">{m}</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{d}</p>
+        {activeGroup === "Endometrial carcinomas" && (
+          <>
+            <section className="mt-10">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-bold text-slate-950">
+                    Endometrial Carcinoma: Histotype at a Glance
+                  </h2>
+                  <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600">
+                    Compare the three major epithelial histotypes by
+                    architecture, cytology, immunophenotype, and molecular
+                    profile. No single stain replaces the H&E pattern.
+                  </p>
+                </div>
+                <Badge>High-yield differential</Badge>
               </div>
-            ))}
-          </div>
-          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-            <b>Interpretation caveats:</b> p53-abnormal IHC captures
-            approximately 85–90% of copy-number-high tumors, not all of them.
-            dMMR and MSI-high are not interchangeable. POLEmut tumors may show
-            secondary p53 and/or MMR abnormalities; these multiple-classifier
-            tumors require hierarchical interpretation. If molecular testing is
-            unavailable, histotype, grade, and anatomic stage remain essential.
-          </div>
-        </section>
+              <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <table className="w-full min-w-[1050px] text-left text-sm">
+                  <thead className="bg-slate-100 text-slate-700">
+                    <tr>
+                      <th className="w-40 p-4 font-bold">Feature</th>
+                      <th className="p-4 font-bold text-teal-800">
+                        Endometrioid carcinoma
+                      </th>
+                      <th className="p-4 font-bold text-teal-800">
+                        Serous carcinoma
+                      </th>
+                      <th className="p-4 font-bold text-teal-800">
+                        Clear cell carcinoma
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 align-top">
+                    <tr>
+                      <th className="p-4 font-semibold">Histology</th>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text="Usually at least focal smooth-contoured glands lined by columnar cells with eosinophilic cytoplasm and pseudostratified nuclei. Low-grade tumors generally have mild–moderate atypia. Look for squamous/morular, mucinous, secretory, or tubal metaplasia. Invasion is supported by confluent/cribriform/labyrinthine glands, complex papillary growth, stromal exclusion, or destructive myometrial invasion."
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text="Complex papillary and/or irregular elongated glands with slit-like lumina; may also be rounded-glandular or solid. Marked pleomorphism, high N:C ratio, macronucleoli, and brisk mitoses are key. May show intraepithelial replacement of surface/glands, psammoma bodies, multinucleation, gaping glands, and LVSI."
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text="Mixed tubulocystic, short rounded papillary (often hyalinized cores), and solid patterns. Cuboidal, polygonal, hobnail, or flat cells; clear or eosinophilic cytoplasm. Focal moderate–severe atypia is typical. Extensive stratification, tufting, detached budding, and squamous differentiation are generally absent or focal; mitotic activity is often relatively low."
+                        />
+                      </td>
+                    </tr>
+                    <tr>
+                      <th className="p-4 font-semibold">IHC</th>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "Low-grade: PAX8+, CK7+, ER/PR diffuse+, p16 patchy/non-block. High-grade may lose ER/PR and show block p16 or mutation-type p53. PTEN/ARID1A loss and dMMR support endometrioid differentiation in context, but are not specific. Napsin A and GATA3 usually negative."
+                          }
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "p53 mutation-type almost always; p16 usually diffuse/block and Ki-67 high. MMR usually retained. WT1 may be positive (up to ~1/3) but is not required. ER/PR variable. HER2 overexpression/amplification in ~25–30%, sometimes heterogeneous."
+                          }
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "Napsin A+ in ~56–93%; AMACR/P504S+ in ~75–88%. ER/PR usually negative or only focal/minority. Neither napsin A nor AMACR is completely sensitive or independently diagnostic."
+                          }
+                        />
+                      </td>
+                    </tr>
+                    <tr>
+                      <th className="p-4 font-semibold">Molecular</th>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "Apply the four-class classifier: POLEmut, dMMR, p53abn, or NSMP. Common alterations include PTEN, PIK3CA, ARID1A, PIK3R1, KRAS, and CTNNB1. POLEmut and dMMR may show marked heterogeneity; p53abn tumors can mimic serous carcinoma; most NSMP tumors are low-grade and ER-positive."
+                          }
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "Predominantly p53-abnormal / TCGA copy-number-high. TP53 is the dominant recurrent alteration; PIK3CA, PPP2R1A, and FBXW7 also occur. ERBB2/HER2 amplification in ~25–30% is an important therapeutic biomarker."
+                          }
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "Molecularly heterogeneous; all four molecular classes are represented. Reported recurrent alterations include TP53, PPP2R1A, PIK3CA, PIK3R1, KRAS, ARID1A, PTEN, and SPOP. Do not assume clear cell morphology automatically means p53abn."
+                          }
+                        />
+                      </td>
+                    </tr>
+                    <tr>
+                      <th className="p-4 font-semibold">Most useful clue</th>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "Endometrioid-type glands/metaplasia plus architectural evidence of invasion; assess grade and molecular class."
+                          }
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "High-grade cytology out of proportion to architecture plus mutation-type p53; a polyp-confined or intraepithelial lesion is not necessarily biologically indolent."
+                          }
+                        />
+                      </td>
+                      <td className="p-4">
+                        <OutlineText
+                          compact
+                          text={
+                            "Characteristic mixed tubulocystic/papillary/solid architecture with hobnail or polygonal cells; use napsin A/AMACR and ER/PR as supportive markers."
+                          }
+                        />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs leading-5 text-slate-500">
+                Interpretive caution: p53-abnormal endometrioid carcinoma and
+                POLE-mutated high-grade endometrioid carcinoma can mimic serous
+                carcinoma. Clear cell carcinoma is a morphologic diagnosis
+                supported, not defined, by napsin A/AMACR. Molecular
+                classification is applicable across histotypes.
+              </p>
+            </section>
+
+            <section className="mt-10">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-bold text-slate-950">
+                    Molecular Classification: Apply Across Histotypes
+                  </h2>
+                  <p className="mt-1 text-slate-600">
+                    The four-class ProMisE/TCGA-surrogate framework is not
+                    restricted to endometrioid carcinoma.
+                  </p>
+                </div>
+                <Badge>Risk stratification</Badge>
+              </div>
+              <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+                {molecular.map(([n, m, d]) => (
+                  <div
+                    key={n}
+                    className="rounded-xl border border-slate-200 bg-white p-5"
+                  >
+                    <h3 className="text-lg font-bold text-teal-800">{n}</h3>
+                    <p className="mt-2 text-sm font-semibold text-slate-800">
+                      {m}
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{d}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+                <b>Interpretation caveats:</b> p53-abnormal IHC captures
+                approximately 85–90% of copy-number-high tumors, not all of
+                them. dMMR and MSI-high are not interchangeable. POLEmut tumors
+                may show secondary p53 and/or MMR abnormalities; these
+                multiple-classifier tumors require hierarchical interpretation.
+                If molecular testing is unavailable, histotype, grade, and
+                anatomic stage remain essential.
+              </div>
+            </section>
+          </>
+        )}
 
         <section className="mt-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold text-slate-950">
-                Entity-Based Diagnostic Guide
+                {activeGroup === "Precursor lesions"
+                  ? "Precursor Lesions"
+                  : "Invasive Carcinomas"}
               </h2>
               <p className="mt-1 text-slate-600">
-                Select a category or search for a histologic feature, stain, or
-                entity.
+                {activeGroup === "Precursor lesions"
+                  ? "Diagnostic outline of endometrial precursor lesions."
+                  : "Diagnostic outline of invasive endometrial carcinomas."}
               </p>
-            </div>
-          </div>
-          <div className="mt-5 flex flex-col gap-3 md:flex-row">
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search: p53, napsin A, MELF, morules, GATA3…"
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
-            />
-            <div className="flex flex-wrap gap-2">
-              {groups.map((g) => (
-                <button
-                  key={g}
-                  onClick={() => setActiveGroup(g)}
-                  className={`rounded-xl px-4 py-2 text-sm font-semibold ${activeGroup === g ? "bg-teal-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-100"}`}
-                >
-                  {g}
-                </button>
-              ))}
             </div>
           </div>
           <div className="mt-5 space-y-6">
@@ -575,9 +609,9 @@ export default function UterineCorpusEpithelialTumorsPage() {
                           <h4 className="text-xs font-bold uppercase tracking-[.15em] text-rose-700">
                             {s.title}
                           </h4>
-                          <p className="mt-2 text-sm leading-7 text-slate-800">
-                            {s.text}
-                          </p>
+                          <div className="mt-2">
+                            <OutlineText text={s.text} />
+                          </div>
                         </div>
                       ))}
                   </div>
@@ -593,9 +627,9 @@ export default function UterineCorpusEpithelialTumorsPage() {
                             <h5 className="text-sm font-semibold text-slate-900">
                               {s.title}
                             </h5>
-                            <p className="mt-1 text-sm leading-7 text-slate-800">
-                              {s.text}
-                            </p>
+                            <div className="mt-2">
+                              <OutlineText text={s.text} />
+                            </div>
                           </div>
                         ))}
                       {!e.sections.some((s) =>
@@ -615,9 +649,9 @@ export default function UterineCorpusEpithelialTumorsPage() {
                           <h4 className="text-xs font-bold uppercase tracking-[.15em] text-emerald-700">
                             {s.title}
                           </h4>
-                          <p className="mt-2 text-sm leading-7 text-slate-800">
-                            {s.text}
-                          </p>
+                          <div className="mt-2">
+                            <OutlineText text={s.text} />
+                          </div>
                         </div>
                       ))}
                     {e.sections
