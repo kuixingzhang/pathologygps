@@ -96,11 +96,11 @@ const entities: Entity[] = [
     sections: [
       {
         title: "Histology: recognition and invasion",
-        text: "Usually retains at least focal glandular architecture. Glands have smooth luminal contours and are lined by columnar cells with eosinophilic cytoplasm and pseudostratified nuclei; atypia is usually mild-to-moderate in low-grade tumors. Squamous, morular, mucinous, secretory, and tubal/ciliated metaplasia support endometrioid differentiation. Well-differentiated carcinoma is distinguished from EIN by stromal invasion or its architectural equivalent: confluent, cribriform, labyrinthine, or complex papillary growth with loss of intervening endometrial stroma. Desmoplasia supports invasion in the appropriate setting.",
+        text: "Usually retains at least focal glandular architecture. Conventional glands have smooth luminal contours and are lined by columnar cells with eosinophilic cytoplasm and pseudostratified nuclei; low-grade tumors usually show mild-to-moderate atypia and inconspicuous nucleoli. Common architectural patterns include confluent glandular, cribriform, labyrinthine, and complex papillary growth, which represent stromal exclusion and/or the architectural equivalent of invasion. Additional patterns include papillary, villoglandular, small non-villous papillary, microglandular, trabecular, sex cord-like, spindled, and hyalinized/corded patterns, sometimes with osseous metaplasia. Metaplastic differentiation includes squamous and morular (often conspicuous), mucinous/endocervical-type, secretory, and tubal/ciliated changes. Progestin-treated tumors retain the underlying architecture but may show superimposed metaplasia and reduced nuclear atypia. Rare pilomatrix-like/high-grade examples form basaloid nests with marked atypia, comedo-type necrosis, abrupt keratinization, and ghost cells. POLEmut tumors may be strikingly heterogeneous, with serous-like high-grade areas, bizarre pleomorphic cells, abundant eosinophilic cytoplasm, and Crohn-like/peritumoral or intratumoral lymphocytes; dMMR tumors may also be heterogeneous and lymphocyte-rich. NSMP tumors are commonly low-grade with mixed glandular/solid architecture and morules; p53abn endometrioid carcinomas may be markedly pleomorphic and mimic serous carcinoma.",
       },
       {
         title: "Myometrial invasion patterns",
-        text: "Conventional invasion: irregular glands/nests with desmoplastic stroma. Pushing pattern: broad pushing front. Adenomyosis-like or adenoma-malignum-like pattern: haphazard glands within myometrium without an obvious desmoplastic response or accompanying endometrial stroma. MELF pattern: microcystic, elongated, and fragmented glands with fibromyxoid/inflammatory reaction disproportionate to the small invasive focus; cells may be eosinophilic or histiocytoid and can mimic vascular spaces.",
+        text: "Conventional pattern: irregular glands and nests infiltrate myometrium with desmoplastic stroma. Pushing pattern: broad, pushing interface rather than irregular destructive glands. Adenomyosis-like / adenoma-malignum-like pattern: deceptively bland or well-formed glands are haphazardly distributed in myometrium, without an obvious desmoplastic response or accompanying endometrial stroma; do not mistake this for benign adenomyosis. MELF (microcystic, elongated, and fragmented) pattern: tiny microcystic, elongated, angulated, or fragmented glands with eosinophilic/histiocytoid cells and a disproportionate fibromyxoid and inflammatory stromal response. MELF spaces may mimic endothelial-lined channels and retraction/displacement may mimic LVSI. Recognize all invasion patterns and carefully assess the myometrial interface.",
       },
       {
         title: "FIGO grade",
@@ -129,11 +129,11 @@ const entities: Entity[] = [
     sections: [
       {
         title: "Histology",
-        text: "Often arises in atrophic endometrium or an endometrial polyp. Complex papillary and/or glandular patterns are common; glands may be elongated and irregular with slit-like lumina. Less often, rounded glands or solid growth mimic endometrioid carcinoma. Tumor cells show high-grade cytology, marked pleomorphism, high N:C ratio, macronucleoli, and conspicuous mitoses. Multinucleation and psammoma bodies may occur. Intraepithelial replacement of native surface/glandular epithelium may be present. Myoinvasive tumors may show gaping glands and LVSI.",
+        text: "Often arises in atrophic endometrium or an endometrial polyp. The dominant patterns are complex papillary and glandular growth: papillae may be complex/branching, while glands are often elongated, irregular, and slit-like. Less common patterns include rounded, smooth-contoured glands (a major mimic of endometrioid carcinoma) and solid growth. High-grade cytology is the key discriminator: marked nuclear pleomorphism, high N:C ratio, macronucleoli, and conspicuous mitotic activity. Multinucleation and psammoma bodies may occur. An intraepithelial pattern may replace native surface and glandular epithelium, particularly in a polyp; this can be clinically consequential despite limited stromal invasion. Myoinvasive tumors may show gaping glands and frequent LVSI. No separate validated pattern-based grading system is provided; integrate architecture with the characteristic high-grade cytology and p53-abnormal phenotype.",
       },
       {
         title: "IHC / molecular",
-        text: "Almost invariably mutation-type p53 (overexpression, null, or cytoplasmic pattern); p16 is typically diffuse/block-type and Ki-67 high. MMR proteins are usually retained. WT1 is positive in up to approximately one third, so it is not required. ER/PR are variable. HER2 overexpression/amplification occurs in approximately 25–30%, sometimes heterogeneously.",
+        text: "IHC: almost invariably mutation-type p53 (diffuse overexpression, null, or cytoplasmic pattern); p16 is typically diffuse/block-type and Ki-67 high. MMR proteins are usually retained. WT1 is positive in up to approximately one third and is not required; ER/PR are variable. HER2 overexpression/amplification occurs in approximately 25–30% and may be heterogeneous. Molecular: TP53 alteration is characteristic; recurrent additional alterations include PIK3CA, PPP2R1A, and FBXW7. ERBB2/HER2 amplification is a clinically relevant subset. In TCGA, serous carcinomas fall within the copy-number-high group.",
       },
       {
         title: "Differential diagnosis",
@@ -176,11 +176,11 @@ const entities: Entity[] = [
     sections: [
       {
         title: "Histology",
-        text: "Architectural patterns are often mixed. Papillae are typically short and rounded, often with hyalinized stroma. Tubulocystic areas contain variably confluent glands and cysts. Cells may be cuboidal, polygonal, hobnail, or flat, with clear or eosinophilic cytoplasm. Clear cytoplasm and hobnail cells are not individually required. At least focal moderate-to-severe nuclear atypia is typically present. Tall columnar cells, extensive stratification, tufting, detached budding, and squamous differentiation are absent or only focal. Most tumors have relatively low mitotic activity.",
+        text: "The three major architectural patterns—tubulocystic, papillary, and solid—are frequently admixed. Tubulocystic areas show variably confluent glands and cysts. Papillae are usually short and rounded, often with hyalinized stromal cores. Solid areas may be present as sheets or nests. Cells are cuboidal, polygonal, hobnail, or flat, with clear-to-eosinophilic cytoplasm. Neither clear cytoplasm nor hobnail cells is individually required. At least focal moderate-to-severe nuclear atypia is usually present, although pleomorphism varies. Tall columnar cells, extensive stratification, intraglandular tufting, detached budding, and squamous differentiation are absent or only focal—features that help separate clear cell carcinoma from endometrioid carcinoma. Mitotic activity is variable, but most tumors have relatively low counts (<5 mitoses/2 mm²). Avoid diagnosing this histotype on cytoplasmic clearing or hobnail cells alone.",
       },
       {
         title: "IHC",
-        text: "Napsin A is positive in approximately 56–93% and AMACR/P504S in 75–88%, often in most tumor cells. ER and PR are usually negative or limited to a minority of cells. No single marker is definitive; interpret the panel with architecture and cytology.",
+        text: "IHC: napsin A is positive in approximately 56–93% and AMACR/P504S in 75–88%, often in most tumor cells. ER and PR are usually negative or limited to a minority of cells. No single marker is definitive; interpret the panel with architecture and cytology. Molecular: there is no known single histotype-specific molecular profile. Recurrent alterations reported include TP53, PPP2R1A, PIK3CA, PIK3R1, KRAS, ARID1A, PTEN, and SPOP. All four endometrial molecular classes occur: POLEmut is uncommon, dMMR and p53abn each comprise meaningful subsets, and NSMP is often the largest group. Molecular classification therefore remains relevant rather than assuming all clear cell carcinomas are p53abn.",
       },
       {
         title: "Differential diagnosis",
@@ -321,72 +321,165 @@ export default function UterineCorpusEpithelialTumorsPage() {
       <div className="mx-auto max-w-7xl px-5 py-10">
         <section className="rounded-2xl border border-teal-100 bg-teal-50/60 p-6 md:p-8">
           <h2 className="text-2xl font-bold text-slate-950">
-            Initial Diagnostic Approach
+            A practical morphology-first branching scheme
           </h2>
-          <p className="mt-2 max-w-4xl leading-7 text-slate-700">
-            Begin with architecture and cytology on H&E. Establish whether the
-            specimen shows a precursor lesion or invasive carcinoma, then
-            determine the dominant differentiation pattern. Use IHC to resolve a
-            focused differential—not as a substitute for morphology. Once
-            carcinoma is established, complete the molecular classifier when
-            indicated for prognostic and therapeutic stratification.
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {[
-              [
-                "1 · Is it neoplastic?",
-                "Assess gland density, cytologic distinction from background, lesion distribution, and whether crowding is focal or diffuse.",
-              ],
-              [
-                "2 · Is there invasion?",
-                "Look for confluent/cribriform glands, loss of intervening stroma, desmoplasia, destructive myometrial growth, and LVSI.",
-              ],
-              [
-                "3 · What is the histotype?",
-                "Endometrioid, serous, clear cell, mesonephric-like, mixed, or undifferentiated/dedifferentiated; recognize rare categories separately.",
-              ],
-              [
-                "4 · Which tests answer the question?",
-                "Use p53, MMR, ER/PR, PAX8, napsin A, GATA3/TTF1, and SWI/SNF markers according to morphology.",
-              ],
-            ].map(([h, t]) => (
-              <div
-                key={h}
-                className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200"
-              >
-                <h3 className="font-bold text-teal-800">{h}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{t}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 rounded-xl bg-white p-4 ring-1 ring-slate-200">
-            <h3 className="font-bold text-slate-900">
-              A practical morphology-first branching scheme
-            </h3>
-            <div className="mt-3 grid gap-2 text-sm md:grid-cols-3">
-              <div className="rounded-lg bg-slate-100 p-3">
-                <b>Glands remain separated by stroma</b>
-                <p className="mt-1 text-slate-600">
-                  Consider benign/proliferative endometrium, hyperplasia without
-                  atypia, or EIN according to cytology and distribution.
-                </p>
-              </div>
-              <div className="rounded-lg bg-slate-100 p-3">
-                <b>Complex glands / stromal exclusion</b>
-                <p className="mt-1 text-slate-600">
-                  Consider endometrioid carcinoma; assess grade and myometrial
-                  invasion pattern.
-                </p>
-              </div>
-              <div className="rounded-lg bg-slate-100 p-3">
-                <b>High-grade, non-endometrioid morphology</b>
-                <p className="mt-1 text-slate-600">
-                  Use targeted IHC to distinguish serous, clear cell,
-                  mesonephric-like, undifferentiated, and other rare carcinomas.
-                </p>
-              </div>
+          <div className="mt-3 grid gap-2 text-sm md:grid-cols-3">
+            <div className="rounded-lg bg-slate-100 p-3">
+              <b>Glands remain separated by stroma</b>
+              <p className="mt-1 text-slate-600">
+                Consider benign/proliferative endometrium, hyperplasia without
+                atypia, or EIN according to cytology and distribution.
+              </p>
+            </div>
+            <div className="rounded-lg bg-slate-100 p-3">
+              <b>Complex glands / stromal exclusion</b>
+              <p className="mt-1 text-slate-600">
+                Consider endometrioid carcinoma; assess grade and myometrial
+                invasion pattern.
+              </p>
+            </div>
+            <div className="rounded-lg bg-slate-100 p-3">
+              <b>High-grade, non-endometrioid morphology</b>
+              <p className="mt-1 text-slate-600">
+                Use targeted IHC to distinguish serous, clear cell,
+                mesonephric-like, undifferentiated, and other rare carcinomas.
+              </p>
             </div>
           </div>
+        </section>
+
+        <section className="mt-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-950">
+                Endometrial Carcinoma: Histotype at a Glance
+              </h2>
+              <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600">
+                Compare the three major epithelial histotypes by architecture,
+                cytology, immunophenotype, and molecular profile. No single
+                stain replaces the H&E pattern.
+              </p>
+            </div>
+            <Badge>High-yield differential</Badge>
+          </div>
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table className="w-full min-w-[1050px] text-left text-sm">
+              <thead className="bg-slate-100 text-slate-700">
+                <tr>
+                  <th className="w-40 p-4 font-bold">Feature</th>
+                  <th className="p-4 font-bold text-teal-800">
+                    Endometrioid carcinoma
+                  </th>
+                  <th className="p-4 font-bold text-teal-800">
+                    Serous carcinoma
+                  </th>
+                  <th className="p-4 font-bold text-teal-800">
+                    Clear cell carcinoma
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 align-top">
+                <tr>
+                  <th className="p-4 font-semibold">Histology</th>
+                  <td className="p-4 leading-6">
+                    Usually at least focal smooth-contoured glands lined by
+                    columnar cells with eosinophilic cytoplasm and
+                    pseudostratified nuclei. Low-grade tumors generally have
+                    mild–moderate atypia. Look for squamous/morular, mucinous,
+                    secretory, or tubal metaplasia. Invasion is supported by
+                    confluent/cribriform/labyrinthine glands, complex papillary
+                    growth, stromal exclusion, or destructive myometrial
+                    invasion.
+                  </td>
+                  <td className="p-4 leading-6">
+                    Complex papillary and/or irregular elongated glands with
+                    slit-like lumina; may also be rounded-glandular or solid.
+                    Marked pleomorphism, high N:C ratio, macronucleoli, and
+                    brisk mitoses are key. May show intraepithelial replacement
+                    of surface/glands, psammoma bodies, multinucleation, gaping
+                    glands, and LVSI.
+                  </td>
+                  <td className="p-4 leading-6">
+                    Mixed tubulocystic, short rounded papillary (often
+                    hyalinized cores), and solid patterns. Cuboidal, polygonal,
+                    hobnail, or flat cells; clear or eosinophilic cytoplasm.
+                    Focal moderate–severe atypia is typical. Extensive
+                    stratification, tufting, detached budding, and squamous
+                    differentiation are generally absent or focal; mitotic
+                    activity is often relatively low.
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-4 font-semibold">IHC</th>
+                  <td className="p-4 leading-6">
+                    Low-grade: PAX8+, CK7+, ER/PR diffuse+, p16
+                    patchy/non-block. High-grade may lose ER/PR and show block
+                    p16 or mutation-type p53. PTEN/ARID1A loss and dMMR support
+                    endometrioid differentiation in context, but are not
+                    specific. Napsin A and GATA3 usually negative.
+                  </td>
+                  <td className="p-4 leading-6">
+                    p53 mutation-type almost always; p16 usually diffuse/block
+                    and Ki-67 high. MMR usually retained. WT1 may be positive
+                    (up to ~1/3) but is not required. ER/PR variable. HER2
+                    overexpression/amplification in ~25–30%, sometimes
+                    heterogeneous.
+                  </td>
+                  <td className="p-4 leading-6">
+                    Napsin A+ in ~56–93%; AMACR/P504S+ in ~75–88%. ER/PR usually
+                    negative or only focal/minority. Neither napsin A nor AMACR
+                    is completely sensitive or independently diagnostic.
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-4 font-semibold">Molecular</th>
+                  <td className="p-4 leading-6">
+                    Apply the four-class classifier: POLEmut, dMMR, p53abn, or
+                    NSMP. Common alterations include PTEN, PIK3CA, ARID1A,
+                    PIK3R1, KRAS, and CTNNB1. POLEmut and dMMR may show marked
+                    heterogeneity; p53abn tumors can mimic serous carcinoma;
+                    most NSMP tumors are low-grade and ER-positive.
+                  </td>
+                  <td className="p-4 leading-6">
+                    Predominantly p53-abnormal / TCGA copy-number-high. TP53 is
+                    the dominant recurrent alteration; PIK3CA, PPP2R1A, and
+                    FBXW7 also occur. ERBB2/HER2 amplification in ~25–30% is an
+                    important therapeutic biomarker.
+                  </td>
+                  <td className="p-4 leading-6">
+                    Molecularly heterogeneous; all four molecular classes are
+                    represented. Reported recurrent alterations include TP53,
+                    PPP2R1A, PIK3CA, PIK3R1, KRAS, ARID1A, PTEN, and SPOP. Do
+                    not assume clear cell morphology automatically means p53abn.
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-4 font-semibold">Most useful clue</th>
+                  <td className="p-4 leading-6">
+                    Endometrioid-type glands/metaplasia plus architectural
+                    evidence of invasion; assess grade and molecular class.
+                  </td>
+                  <td className="p-4 leading-6">
+                    High-grade cytology out of proportion to architecture plus
+                    mutation-type p53; a polyp-confined or intraepithelial
+                    lesion is not necessarily biologically indolent.
+                  </td>
+                  <td className="p-4 leading-6">
+                    Characteristic mixed tubulocystic/papillary/solid
+                    architecture with hobnail or polygonal cells; use napsin
+                    A/AMACR and ER/PR as supportive markers.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-slate-500">
+            Interpretive caution: p53-abnormal endometrioid carcinoma and
+            POLE-mutated high-grade endometrioid carcinoma can mimic serous
+            carcinoma. Clear cell carcinoma is a morphologic diagnosis
+            supported, not defined, by napsin A/AMACR. Molecular classification
+            is applicable across histotypes.
+          </p>
         </section>
 
         <section className="mt-10">
