@@ -28,13 +28,6 @@ export default function RouteNavigation() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/ai-assistant"
-            aria-current={pathname.startsWith("/ai-assistant") ? "page" : undefined}
-            className="inline-flex items-center text-xs font-semibold text-white transition hover:text-[#D5DFEC] md:text-sm"
-          >
-            AI Assistant
-          </Link>
           {directoryHref && (
             <Link
               href={directoryHref}

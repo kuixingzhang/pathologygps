@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 /* ------------------------------------------------------------------------------------------
- * EDIT THIS LIST to change the sidebar. Each section has a heading and any number of links.
- * `match` decides when a link is highlighted (defaults to "pathname starts with href").
+ * EDIT NAV_LINKS (below) to change the sidebar: one line per link.
+ * `external: true` opens another website in a new tab. `match` decides when a link is highlighted (defaults to "pathname starts with href").
  * ---------------------------------------------------------------------------------------- */
 
 // Organ-system pages from the homepage grid; used so "Browse by Organ System" stays highlighted
@@ -31,71 +31,70 @@ const ORGAN_PATHS = [
 type NavLink = {
   label: string;
   href: string;
+  /** true = opens another website in a new tab */
+  external?: boolean;
   match?: (pathname: string) => boolean;
 };
 
-type NavSection = {
-  heading: string;
-  links: NavLink[];
-};
-
-const NAV_SECTIONS: NavSection[] = [
+const NAV_LINKS: NavLink[] = [
   {
-    heading: "Browse",
-    links: [
-      {
-        label: "Browse by Organ System",
-        href: "/#browse-by-organ",
-        match: (p) => p === "/" || ORGAN_PATHS.some((o) => p === o || p.startsWith(o + "/")),
-      },
-    ],
+    label: "Browse by Organ System",
+    href: "/#browse-by-organ",
+    match: (p) => p === "/" || ORGAN_PATHS.some((o) => p === o || p.startsWith(o + "/")),
   },
-  {
-    heading: "Quantitative Tools",
-    links: [{ label: "Ki-67 Index", href: "/ki67" }],
-  },
-  // Add more sections or links here, for example:
-  // { heading: "AI", links: [{ label: "Diagnosis Assistant", href: "/ai-assistant" }] },
+  { label: "Ki-67 Index", href: "https://www.ihcexpert.com", external: true },
+  // Add new links here, one line each. Example:
+  // { label: "New Page", href: "/new-page" },
 ];
 
 function isActive(link: NavLink, pathname: string) {
+  if (link.external) return false;
   if (link.match) return link.match(pathname);
   const base = link.href.split("#")[0] || "/";
   return pathname === base || pathname.startsWith(base + "/");
 }
 
+const LINK_BASE = "block rounded-lg border-l-4 px-3 py-2 text-sm transition ";
+const LINK_IDLE =
+  "border-transparent font-medium text-[#344B68] hover:bg-[#F0F4F9] hover:text-[#172B4D]";
+const LINK_ACTIVE = "border-[#172B4D] bg-[#E9EEF5] font-semibold text-[#172B4D]";
+
 function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
   return (
-    <nav aria-label="Site sections" className="space-y-6">
-      {NAV_SECTIONS.map((section) => (
-        <div key={section.heading}>
-          <p className="px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#647A95]">
-            {section.heading}
-          </p>
-          <ul className="mt-2 space-y-1">
-            {section.links.map((link) => {
-              const active = isActive(link, pathname);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={onNavigate}
-                    aria-current={active ? "page" : undefined}
-                    className={
-                      "block rounded-lg border-l-4 px-3 py-2 text-sm transition " +
-                      (active
-                        ? "border-[#172B4D] bg-[#E9EEF5] font-semibold text-[#172B4D]"
-                        : "border-transparent font-medium text-[#344B68] hover:bg-[#F0F4F9] hover:text-[#172B4D]")
-                    }
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+    <nav aria-label="Site sections">
+      <ul className="space-y-1">
+        {NAV_LINKS.map((link) => {
+          const active = isActive(link, pathname);
+          return (
+            <li key={link.href}>
+              {link.external ? (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onNavigate}
+                  className={LINK_BASE + LINK_IDLE + " flex items-center justify-between"}
+                >
+                  <span>{link.label}</span>
+                  <span aria-hidden="true" className="ml-2 text-xs text-[#647A95]">
+                    ↗
+                  </span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                <Link
+                  href={link.href}
+                  onClick={onNavigate}
+                  aria-current={active ? "page" : undefined}
+                  className={LINK_BASE + (active ? LINK_ACTIVE : LINK_IDLE)}
+                >
+                  {link.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }
