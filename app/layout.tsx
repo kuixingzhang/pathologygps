@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import RouteNavigation from "@/components/RouteNavigation";
 import SearchTargetLocator from "@/components/SearchTargetLocator";
+import SiteShell from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: {
@@ -21,7 +22,7 @@ export default function RootLayout({
       <body>
         <RouteNavigation />
         <SearchTargetLocator />
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

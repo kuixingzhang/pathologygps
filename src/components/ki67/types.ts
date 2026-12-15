@@ -1,48 +1,43 @@
-export interface Point {
-  x: number;
-  y: number;
-}
+export type Pt = [number, number];
+export type Box = [number, number, number, number]; // minX, minY, maxX, maxY
 
-export interface TumorROI {
-  id: string;
-  name: string;
-  points: Point[];
-  included: boolean;
-}
+/** "pos" / "neg" / "exclude" is the final call; the AI only ever proposes pos or neg. */
+export type Cls = "pos" | "neg" | "exclude";
 
-export type NucleusLabel = "positive" | "negative";
-
-export interface Ki67Nucleus {
-  id: string;
-
-  // Nucleus boundary
-  polygon: Point[];
-
-  // AI classification
-  aiLabel: NucleusLabel;
-
-  // Final pathologist-reviewed classification
-  finalLabel: NucleusLabel;
-
-  // Positive and negative staining evidence scores, 0-1
-  positiveConfidence: number;
-  negativeConfidence: number;
-
-  // Whether the pathologist has manually reviewed this nucleus
-  reviewed: boolean;
-
-  // Normalized DAB score, 0-1
-  dabScore: number;
-
-  // Approximate hematoxylin signal, 0-1
-  hematoxylinScore: number;
-
-  // Candidate area in pixels
+/** One nucleus as returned by the Python back end (coordinates in the analysed image's pixels). */
+export interface ApiNucleus {
+  score: number;
   area: number;
-
-  // Tumor/background selection
-  excluded: boolean;
-
-  // ROI membership
-  roiIds: string[];
+  rescued: boolean;
+  poly: number[][];
 }
+
+export interface ApiResult {
+  engine: string;
+  width: number;
+  height: number;
+  upscale: number;
+  rescued: number;
+  nuclei: ApiNucleus[];
+  deepliif_scoring?: Record<string, number | string> | null;
+}
+
+/** A nucleus in the browser: polygon scaled to the displayed image, plus the user's edit. */
+export interface Nucleus {
+  id: number;
+  score: number | null; // brown-pixel fraction from the AI; null for nuclei the user added
+  rescued: boolean;
+  manual: boolean;
+  override: Cls | null; // null = use the AI call
+  P: Pt[];
+  A: number; // area, px^2
+  cx: number;
+  cy: number;
+  box: Box;
+}
+
+export type Action =
+  | { kind: "set"; id: number; from: Cls | null; to: Cls | null }
+  | { kind: "add"; n: Nucleus };
+
+export type Tool = "pos" | "neg" | "exclude" | "auto" | "addpos" | "addneg";

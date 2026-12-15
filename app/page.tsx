@@ -48,16 +48,23 @@ export default function HomePage() {
               Diagnosis Assistant and Quantitative Tools
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-[#526780]">
-              Morphologic analysis, diagnostic support, and image-based quantification.
+              Morphologic analysis, diagnostic support, and image-based
+              quantification.
             </p>
           </div>
           <span className="inline-flex shrink-0 items-center rounded-lg bg-[#172B4D] px-4 py-2.5 text-sm font-semibold text-white">
-            Open AI Workspace <span aria-hidden="true" className="ml-2">→</span>
+            Open AI Workspace{" "}
+            <span aria-hidden="true" className="ml-2">
+              →
+            </span>
           </span>
         </Link>
 
         <div className="mb-5">
-          <h2 className="text-xl font-bold tracking-tight text-[#172B4D] md:text-2xl">
+          <h2
+            id="browse-by-organ"
+            className="scroll-mt-6 text-xl font-bold tracking-tight text-[#172B4D] md:text-2xl"
+          >
             Browse by Organ System
           </h2>
         </div>
