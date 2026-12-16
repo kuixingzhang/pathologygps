@@ -5,7 +5,7 @@ export default function HematopathologyDirectoryPage() {
     <DirectoryPage
       title="Hematopathology"
       subtitle="Hematopathology Diagnostic Reference"
-      intro="An organized diagnostic directory covering myeloid neoplasms, lymphoid neoplasms, plasma cell disorders, histiocytic and dendritic cell neoplasms, and the genetic syndromes associated with hematolymphoid tumors. Use the search tool to navigate diagnostic entities, morphologic patterns, immunophenotypes, and molecular findings."
+      intro="An organized diagnostic directory covering myeloid neoplasms, lymphoid neoplasms, plasma cell disorders, histiocytic and dendritic cell neoplasms, the genetic syndromes associated with hematolymphoid tumors, the normal bone marrow, and reactive lymphadenopathies. Use the search tool to navigate diagnostic entities, morphologic patterns, immunophenotypes, and molecular findings."
       groups={[
         {
           title: "Myeloid Neoplasms",
@@ -106,6 +106,23 @@ export default function HematopathologyDirectoryPage() {
               href: "/hematopathology/genetic-tumor-syndromes",
               description:
                 "Inherited syndromes and germline predisposition relevant to hematolymphoid neoplasms.",
+            },
+          ],
+        },
+        {
+          title: "Normal and Reactive Conditions",
+          items: [
+            {
+              title: "Normal Bone Marrow",
+              href: "/hematopathology/normal-bone-marrow",
+              description:
+                "Architecture, reference ranges, and stage-by-stage morphology of every marrow cell line, with cartoons and photographs.",
+            },
+            {
+              title: "Reactive Lymphadenopathies",
+              href: "/hematopathology/lymphadenopathy",
+              description:
+                "Benign causes of lymph node enlargement by pattern: causes, histology, immunohistochemistry, and molecular findings.",
             },
           ],
         },
