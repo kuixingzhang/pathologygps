@@ -33,15 +33,10 @@ export default function GenitourinaryDirectoryPage() {
           title: "Prostate and Seminal Vesicle",
           items: [
             {
-              title: "Prostatic Tumors",
-              href: "/genitourinary/prostatic-tumors",
+              title: "Prostate and Seminal Vesicle Tumors",
+              href: "/genitourinary/prostate-seminal-vesicle",
               description:
-                "Acinar, intraductal, ductal, and other prostatic tumors, with Gleason grading, grade groups, mpMRI, and staging.",
-            },
-            {
-              title: "Seminal Vesicle Tumors",
-              href: "/genitourinary/seminal-vesicle-tumors",
-              description: "Epithelial and mesenchymal tumors of the seminal vesicle.",
+                "Prostatic epithelial and stromal tumors with Gleason grading, mpMRI, and staging, plus primary seminal vesicle tumors.",
             },
           ],
         },
@@ -49,14 +44,10 @@ export default function GenitourinaryDirectoryPage() {
           title: "Testis and Testicular Adnexa",
           items: [
             {
-              title: "Testis Tumors",
-              href: "/genitourinary/testis-tumors",
-              description: "Germ cell and sex cord-stromal tumors of the testis.",
-            },
-            {
-              title: "Testicular Adnexa Tumors",
-              href: "/genitourinary/testicular-adnexa-tumors",
-              description: "Tumors of the epididymis, spermatic cord, and paratesticular tissues.",
+              title: "Testis and Testicular Adnexa Tumors",
+              href: "/genitourinary/testis-adnexa-tumors",
+              description:
+                "Germ cell and sex cord-stromal tumors of the testis, plus tumors of the rete testis, epididymis, and tunica vaginalis, with staging and reporting points.",
             },
           ],
         },

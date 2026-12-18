@@ -2,91 +2,38 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  entities,
-  organs,
-  overview,
-  glance,
-  rules,
-  rulesHeader,
-  figures,
-  groups,
-  gradeHead,
-  gradeRows,
-  sigPoints,
-  biopsyPoints,
-  mimicHead,
-  mimicRows,
-  ihcHead,
-  ihcRows,
-  mriPoints,
-  focalHead,
-  focalRows,
-  focalNote,
-  stagingPoints,
-  workflowGroups,
-  signout,
-  type Entity,
-  type OrganId,
+  entities, organs, overview, glance, rules, rulesHeader, groups,
+  termsHead, termsRows, classPoints, germHistology, germIhc, scstHistology, scstIhc,
+  molHead, molRows, stagingPoints, mgmtPoints, scstPoints, epiPoints, pathoPoints,
+  adnApproach, adnMeta, adnDistHead, adnDist, adnAnc, germReport, scstReport, adnReport,
+  type Entity, type OrganId,
 } from "./data";
 
-const IMG_BASE = "/images/prostate/";
-const figNo = (id: string) => figures.findIndex((f) => f.id === id) + 1;
-
 const refLinks: { id: string; label: string }[] = [
-  { id: "grading", label: "Gleason patterns and grade groups" },
-  { id: "significance", label: "Clinical significance" },
-  { id: "biopsy", label: "Biopsy reporting" },
-  { id: "mimics", label: "Benign mimics" },
-  { id: "ihc", label: "IHC markers" },
-  { id: "imaging", label: "mpMRI and PI-RADS" },
-  { id: "focal", label: "Focal therapy histology" },
-  { id: "staging", label: "Staging and prognosis" },
-  { id: "workflow", label: "Workflow and sign-out" },
+  { id: "terms", label: "WHO5 changes" },
+  { id: "classification", label: "Classification" },
+  { id: "germ-matrix", label: "Germ cell matrices" },
+  { id: "scst-matrix", label: "Sex cord-stromal matrices" },
+  { id: "molecular", label: "Molecular findings" },
+  { id: "staging", label: "Staging" },
+  { id: "management", label: "Clinical management" },
+  { id: "scst-risk", label: "SCST risk assessment" },
+  { id: "adnexa-approach", label: "Adnexal approach" },
+  { id: "epidemiology", label: "Epidemiology and pathogenesis" },
+  { id: "reporting", label: "Reporting checklists" },
 ];
 
-function Figs({ ids }: { ids: string[] }) {
-  const list = ids
-    .map((id) => figures.find((f) => f.id === id))
-    .filter((f): f is NonNullable<typeof f> => Boolean(f));
-  if (!list.length) return null;
-  return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2">
-      {list.map((f) => (
-        <figure
-          key={f.id}
-          className="overflow-hidden rounded-xl border border-slate-200 bg-white"
-        >
-          <a href={IMG_BASE + f.file} target="_blank" rel="noreferrer">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={IMG_BASE + f.file}
-              alt={f.caption}
-              loading="lazy"
-              className="w-full bg-slate-50 object-contain"
-            />
-          </a>
-          <figcaption className="border-t border-slate-100 p-3 text-xs leading-5 text-slate-600">
-            <b className="text-slate-900">Figure {figNo(f.id)}.</b> {f.caption}
-            <span className="mt-1 block text-[11px] italic text-slate-500">
-              Source: {f.credit}
-            </span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
+
+
 
 function Panel({
   title,
   children,
   id,
-  figs,
 }: {
   title: string;
   children?: ReactNode;
   id?: string;
-  figs?: string[];
 }) {
   return (
     <section
@@ -97,11 +44,11 @@ function Panel({
       <div className="p-5">
         <h3 className="mb-3 font-bold text-slate-900">{title}</h3>
         {children}
-        {figs && figs.length > 0 && <Figs ids={figs} />}
       </div>
     </section>
   );
 }
+
 
 function Bullets({ items }: { items: string[] }) {
   if (!items.length) return null;
@@ -116,6 +63,7 @@ function Bullets({ items }: { items: string[] }) {
     </ul>
   );
 }
+
 
 function SubHead({ children, first }: { children: ReactNode; first?: boolean }) {
   return (
@@ -215,6 +163,7 @@ function OrganHeading({
   );
 }
 
+
 function EntityCard({
   entity,
   isOpen,
@@ -243,11 +192,6 @@ function EntityCard({
             <span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] text-slate-600">
               {entity.tag}
             </span>
-            {entity.figs && entity.figs.length > 0 && (
-              <span className="rounded-md bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800">
-                {entity.figs.length} {entity.figs.length === 1 ? "image" : "images"}
-              </span>
-            )}
           </div>
           <h3 className="mt-2 text-lg font-bold text-slate-950">{entity.name}</h3>
           <p className="mt-1 text-sm text-slate-500">{entity.site}</p>
@@ -285,12 +229,6 @@ function EntityCard({
               </>
             )}
           </div>
-          {entity.figs && entity.figs.length > 0 && (
-            <div className="lg:col-span-2">
-              <SubHead first>Images</SubHead>
-              <Figs ids={entity.figs} />
-            </div>
-          )}
           <div className="lg:col-span-2">
             <SubHead first>Differential diagnosis</SubHead>
             <div className="overflow-x-auto">
@@ -321,11 +259,10 @@ function EntityCard({
 }
 
 
-
-export default function ProstaticTumorsPage() {
+export default function TestisAdnexaTumorsPage() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<string>("All");
-  const [opened, setOpened] = useState<string[]>(["acinar", "idcp"]);
+  const [opened, setOpened] = useState<string[]>(["seminoma", "embryonal", "leydig"]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -333,19 +270,9 @@ export default function ProstaticTumorsPage() {
       (e) =>
         (group === "All" || e.group === group) &&
         [
-          e.name,
-          e.group,
-          e.tag,
-          e.site,
-          ...e.clinical,
-          ...e.gross,
-          ...e.criteria,
-          ...e.histology,
-          ...e.ihc,
-          ...e.molecular,
-          ...e.reporting,
-          ...e.differential.flat(),
-          ...e.pitfalls,
+          e.name, e.group, e.tag, e.site,
+          ...e.clinical, ...e.gross, ...e.criteria, ...e.histology, ...e.ihc,
+          ...e.molecular, ...e.reporting, ...e.differential.flat(), ...e.pitfalls,
         ]
           .join(" ")
           .toLowerCase()
@@ -355,10 +282,8 @@ export default function ProstaticTumorsPage() {
 
   const byOrgan = (id: OrganId) => filtered.filter((e) => e.organ === id);
   const countOf = (id: OrganId) => entities.filter((e) => e.organ === id).length;
-
   const toggle = (id: string) =>
     setOpened((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
-
   const jumpTo = (id: string) => {
     setQuery("");
     setGroup("All");
@@ -373,12 +298,7 @@ export default function ProstaticTumorsPage() {
     return (
       <div className="space-y-3">
         {list.map((e) => (
-          <EntityCard
-            key={e.id}
-            entity={e}
-            isOpen={opened.includes(e.id)}
-            onToggle={() => toggle(e.id)}
-          />
+          <EntityCard key={e.id} entity={e} isOpen={opened.includes(e.id)} onToggle={() => toggle(e.id)} />
         ))}
         {list.length === 0 && (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
@@ -389,27 +309,57 @@ export default function ProstaticTumorsPage() {
     );
   };
 
+  const section = (id: OrganId) => {
+    const o = organs.find((x) => x.id === id)!;
+    return (
+      <section key={o.id} className="space-y-6">
+        <OrganHeading id={o.id} n={o.n} title={o.label} sub={o.sub} count={countOf(o.id)} />
+        {id === "adnexa" && (
+          <>
+            <div className="grid gap-5 lg:grid-cols-2">
+              <Panel id="adnexa-approach" title="Diagnostic approach: from site to classification">
+                <Bullets items={adnApproach} />
+              </Panel>
+              <Panel title="Primary versus metastatic or secondary tumor">
+                <Bullets items={adnMeta} />
+              </Panel>
+            </div>
+            <Panel title="High-yield diagnostic distinctions">
+              <GridTable head={adnDistHead} rows={adnDist} />
+            </Panel>
+            <Panel title="Ancillary testing: practical use">
+              <Bullets items={adnAnc} />
+            </Panel>
+          </>
+        )}
+        {id === "scst" && (
+          <Panel id="scst-risk" title="Risk assessment, bilaterality, and management">
+            <Bullets items={scstPoints} />
+          </Panel>
+        )}
+        {renderEntities(id)}
+      </section>
+    );
+  };
+
   return (
     <main id="top" className="min-h-screen bg-slate-50 text-slate-800">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-5 pb-6 pt-10">
           <div className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
-            PathologyGPS / Male Genital / Prostatic Tumors
+            PathologyGPS / Genitourinary Pathology / Testis and Testicular Adnexa Tumors
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-950 md:text-5xl">
-            Prostatic Tumors
+            Testis and Testicular Adnexa Tumors
           </h1>
           <p className="mt-3 max-w-3xl text-sm text-slate-500">
-            Morphology-first outline of prostatic epithelial and stromal tumors (WHO 5th edition),
-            with Gleason grading, ancillary studies, imaging, staging, and sign-out points. Illustrated with selected figures.
+            Morphology-first outline of testicular germ cell and sex cord-stromal tumors and of tumors of the
+            testicular adnexa (WHO 5th edition), with matrices, staging, management, and reporting points.
           </p>
         </div>
       </header>
 
-      <nav
-        aria-label="Jump to section"
-        className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur"
-      >
+      <nav aria-label="Jump to section" className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto grid max-w-7xl gap-3 px-5 py-3 sm:grid-cols-2 lg:grid-cols-4">
           {organs.map((o) => (
             <a
@@ -421,9 +371,7 @@ export default function ProstaticTumorsPage() {
                 {o.n}
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-bold text-teal-900 group-hover:text-white">
-                  {o.label}
-                </span>
+                <span className="block text-base font-bold text-teal-900 group-hover:text-white">{o.label}</span>
                 <span className="block truncate text-xs text-teal-800/80 group-hover:text-teal-50">
                   {o.hasEntities ? `${countOf(o.id)} entities` : "Reference panels"}
                 </span>
@@ -436,39 +384,29 @@ export default function ProstaticTumorsPage() {
       <div className="mx-auto max-w-7xl space-y-14 px-5 py-8">
         <section aria-labelledby="glance-title" className="space-y-5">
           <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-teal-700">
-              At a glance
-            </div>
+            <div className="text-xs font-bold uppercase tracking-widest text-teal-700">At a glance</div>
             <h2 id="glance-title" className="mt-1 text-2xl font-bold text-slate-950">
               Overview, key points, and entity map
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Click an entity name to open its full profile below.
-            </p>
+            <p className="mt-1 text-sm text-slate-500">Click an entity name to open its full profile below.</p>
           </div>
 
           <Panel title="Overview">
             <Bullets items={overview} />
           </Panel>
 
-          <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-4">
             {organs.map((o) => {
               const list = entities.filter((e) => e.organ === o.id);
               return (
-                <section
-                  key={o.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-sm"
-                >
+                <section key={o.id} className="flex flex-col overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-sm">
                   <div className="h-1 bg-teal-600" />
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between">
                       <h3 className="text-lg font-bold text-slate-950">
                         {o.n}. {o.label}
                       </h3>
-                      <a
-                        href={`#${o.id}`}
-                        className="text-xs font-semibold text-teal-800 hover:underline"
-                      >
+                      <a href={`#${o.id}`} className="text-xs font-semibold text-teal-800 hover:underline">
                         Go ↓
                       </a>
                     </div>
@@ -511,20 +449,14 @@ export default function ProstaticTumorsPage() {
         <section className="space-y-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-teal-700">
-                Entity reference
-              </div>
-              <h2 className="mt-1 text-2xl font-bold text-slate-950">
-                Search all {entities.length} entities
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Search by diagnosis, morphology, marker, gene, or clinical clue.
-              </p>
+              <div className="text-xs font-bold uppercase tracking-widest text-teal-700">Entity reference</div>
+              <h2 className="mt-1 text-2xl font-bold text-slate-950">Search all {entities.length} entities</h2>
+              <p className="mt-1 text-sm text-slate-500">Search by diagnosis, morphology, marker, gene, or clinical clue.</p>
             </div>
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="e.g. PTEN, cribriform, NKX3.1, comedonecrosis..."
+              placeholder="e.g. OCT3/4, CD30, inhibin, BAP1, VHL..."
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 md:max-w-sm"
               aria-label="Search entities"
             />
@@ -536,27 +468,17 @@ export default function ProstaticTumorsPage() {
                 type="button"
                 onClick={() => setGroup(g)}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                  group === g
-                    ? "bg-teal-700 text-white"
-                    : "border border-slate-300 bg-white text-slate-600"
+                  group === g ? "bg-teal-700 text-white" : "border border-slate-300 bg-white text-slate-600"
                 }`}
               >
                 {g}
               </button>
             ))}
             <span className="mx-1 hidden h-5 w-px bg-slate-300 sm:block" />
-            <button
-              type="button"
-              onClick={() => setOpened(filtered.map((e) => e.id))}
-              className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-teal-600"
-            >
+            <button type="button" onClick={() => setOpened(filtered.map((e) => e.id))} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-teal-600">
               Expand all
             </button>
-            <button
-              type="button"
-              onClick={() => setOpened([])}
-              className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-teal-600"
-            >
+            <button type="button" onClick={() => setOpened([])} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-teal-600">
               Collapse all
             </button>
             <span className="text-xs text-slate-500">
@@ -565,106 +487,86 @@ export default function ProstaticTumorsPage() {
           </div>
         </section>
 
-        {organs
-          .filter((o) => o.hasEntities)
-          .map((o) => (
-            <section key={o.id} className="space-y-6">
-              <OrganHeading
-                id={o.id}
-                n={o.n}
-                title={o.label}
-                sub={o.sub}
-                count={countOf(o.id)}
-              />
-              {renderEntities(o.id)}
-            </section>
-          ))}
+        {section("germ")}
+        {section("scst")}
+        {section("adnexa")}
 
         <section className="space-y-6">
-          <OrganHeading
-            id="ref"
-            n={3}
-            title="Grading, Ancillary & Workflow"
-            sub="Grade groups, clinical significance, biopsy reporting, mimics, IHC, imaging, focal therapy, staging, and sign-out"
-            count={0}
-          />
+          <OrganHeading id="ref" n={4} title="Reference: Matrices, Staging & Reporting" sub="WHO5 changes, histology and IHC matrices, molecular findings, staging, management, and reporting" count={0} />
 
-          <Panel id="grading" title="Gleason patterns and WHO/ISUP grade groups">
-            <Bullets
-              items={[
-                "Pattern 3: discrete well-formed glands. Pattern 4: fused, cribriform, poorly formed, or glomeruloid glands. Pattern 5: no gland formation or necrosis.",
-                "Patterns 1 and 2 are not assigned on biopsy. Biopsy score = primary + highest remaining pattern; prostatectomy score = primary + secondary (a tertiary higher pattern is counted as secondary if > 5%).",
-              ]}
-            />
-            <div className="mt-3">
-              <GridTable head={gradeHead} rows={gradeRows} />
-            </div>
+          <Panel id="terms" title="What changed in WHO 5th edition">
+            <GridTable head={termsHead} rows={termsRows} />
           </Panel>
 
-          <Panel id="significance" title="Clinical significance and active surveillance">
-            <Bullets items={sigPoints} />
+          <Panel id="classification" title="Germ cell tumor classification">
+            <Bullets items={classPoints} />
           </Panel>
 
-          <Panel id="biopsy" title="Needle biopsy reporting">
-            <Bullets items={biopsyPoints} />
+          <div id="germ-matrix" className="scroll-mt-24 grid gap-5 lg:grid-cols-2">
+            <Panel title="Germ cell tumors: histologic features">
+              <GridTable head={["Tumor", "Key histology"]} rows={germHistology} />
+            </Panel>
+            <Panel title="Germ cell tumors: immunohistochemical profiles">
+              <GridTable head={["Tumor", "Typical profile / diagnostic use"]} rows={germIhc} />
+            </Panel>
+          </div>
+
+          <div id="scst-matrix" className="scroll-mt-24 grid gap-5 lg:grid-cols-2">
+            <Panel title="Sex cord-stromal tumors: histologic features">
+              <GridTable head={["Tumor", "Key histology"]} rows={scstHistology} />
+            </Panel>
+            <Panel title="Sex cord-stromal tumors: immunohistochemical profiles">
+              <GridTable head={["Tumor", "Typical profile / diagnostic use"]} rows={scstIhc} />
+            </Panel>
+          </div>
+
+          <Panel id="molecular" title="High-yield molecular pathology">
+            <GridTable head={molHead} rows={molRows} />
           </Panel>
 
-          <Panel id="mimics" title="Benign mimics of prostate cancer">
-            <GridTable head={mimicHead} rows={mimicRows} />
-          </Panel>
-
-          <Panel id="ihc" title="IHC markers in prostate pathology">
-            <GridTable head={ihcHead} rows={ihcRows} />
-          </Panel>
-
-          <Panel id="imaging" title="Multiparametric MRI and PI-RADS">
-            <Bullets items={mriPoints} />
-          </Panel>
-
-          <Panel id="focal" title="Histology after focal therapy">
-            <GridTable head={focalHead} rows={focalRows} />
-            <div className="mt-3">
-              <Bullets items={focalNote} />
-            </div>
-          </Panel>
-
-          <Panel id="staging" title="Staging and prognostic factors">
+          <Panel id="staging" title="Staging">
             <Bullets items={stagingPoints} />
           </Panel>
 
-          <div id="workflow" className="scroll-mt-24 grid gap-5 lg:grid-cols-2">
-            <Panel title="Practical differential diagnosis workflow">
-              <div className="space-y-4">
-                {workflowGroups.map((g) => (
-                  <div key={g.title}>
-                    <SubHead first>{g.title}</SubHead>
-                    <Bullets items={g.items} />
-                  </div>
-                ))}
-              </div>
+          <Panel id="management" title="Clinical management and prognostic factors (germ cell tumors)">
+            <Bullets items={mgmtPoints} />
+          </Panel>
+
+          <div id="epidemiology" className="scroll-mt-24 grid gap-5 lg:grid-cols-2">
+            <Panel title="Epidemiology">
+              <Bullets items={epiPoints} />
             </Panel>
-            <Panel title="Sign-out checklist">
-              <ul className="space-y-2">
-                {signout.map((item) => (
-                  <li key={item} className="flex gap-2 text-sm leading-6 text-slate-700">
-                    <span className="text-teal-700">□</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <Panel title="Pathogenesis and molecular landscape (germ cell tumors)">
+              <Bullets items={pathoPoints} />
             </Panel>
+          </div>
+
+          <div id="reporting" className="scroll-mt-24 grid gap-5 lg:grid-cols-3">
+            {[
+              ["Germ cell tumors: reporting and sampling", germReport],
+              ["Sex cord-stromal tumors: reporting", scstReport],
+              ["Testicular adnexa: grossing and reporting", adnReport],
+            ].map(([title, items]) => (
+              <Panel key={title as string} title={title as string}>
+                <ul className="space-y-2">
+                  {(items as string[]).map((item) => (
+                    <li key={item} className="flex gap-2 text-sm leading-6 text-slate-700">
+                      <span className="text-teal-700">□</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            ))}
           </div>
         </section>
 
         <footer className="border-t border-slate-200 py-5 text-xs leading-5 text-slate-500">
-          <b className="text-slate-700">Scope note:</b> Based on the WHO Classification of
-          Tumours, 5th edition (urinary and male genital tumours, prostate chapter), with figures
-          from the USCAP 2020 short course SC10, Part 2 (Prostate Pathology) by Rafael E. Jimenez,
-          MD (Mayo Clinic); each figure lists its credit. Where the lecture and WHO 5th edition
-          differ, WHO terminology and criteria are used. IHC patterns are summarized for
-          differential diagnosis; no single stain should be interpreted in isolation.
-          Educational reference; confirm with current WHO, AJCC, ISUP, and institutional
-          protocols and clinical correlation.
+          <b className="text-slate-700">Scope note:</b> Based on the WHO Classification of Tumours, 5th edition
+          (urinary and male genital tumors: testis and testicular adnexa chapters). Where earlier
+          sources differ, WHO terminology and criteria are used. IHC patterns are summarized for differential
+          diagnosis; no single stain should be interpreted in isolation. Educational reference; confirm with current
+          WHO, AJCC, UICC, and institutional protocols and clinical correlation.
         </footer>
       </div>
     </main>

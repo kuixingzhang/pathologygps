@@ -1,4 +1,4 @@
-export type OrganId = "epi" | "stromal" | "ref";
+export type OrganId = "epi" | "stromal" | "ref" | "sv";
 
 export type Entity = {
   id: string;
@@ -31,36 +31,46 @@ export const groups = [
   "Squamous / adenosquamous",
   "Basal cell",
   "Stromal",
+  "Seminal vesicle: glandular",
+  "Seminal vesicle: squamous",
+  "Seminal vesicle: mixed",
 ] as const;
 export const organs: Organ[] = [
  {
   "id": "epi",
   "n": 1,
-  "label": "Epithelial Tumors",
+  "label": "Prostate: Epithelial Tumors",
   "sub": "Benign, precursor, intraductal, acinar, ductal, neuroendocrine, squamous, and basal cell neoplasms",
   "hasEntities": true
  },
  {
   "id": "stromal",
   "n": 2,
-  "label": "Stromal Tumors",
+  "label": "Prostate: Stromal Tumors",
   "sub": "Prostate-specific stromal tumors",
   "hasEntities": true
  },
  {
   "id": "ref",
   "n": 3,
-  "label": "Grading, Ancillary & Workflow",
-  "sub": "Grade groups, clinical significance, biopsy reporting, mimics, IHC, imaging, focal therapy, staging, and sign-out",
+  "label": "Prostate: Grading, Ancillary & Workflow",
+  "sub": "WHO5 changes, grading, testing, imaging, treatment effects, staging, and sign-out",
   "hasEntities": false
+ },
+ {
+  "id": "sv",
+  "n": 4,
+  "label": "Seminal Vesicle Tumors",
+  "sub": "Cystadenoma, adenocarcinoma, squamous cell carcinoma, and mixed epithelial and stromal tumor",
+  "hasEntities": true
  }
 ];
 export const overview: string[] = [
- "Scope: WHO 5th edition prostate tumors: epithelial (benign, precursor, intraductal, acinar, ductal, treatment-related neuroendocrine, squamous, basal cell) and prostate-specific stromal tumors, followed by grading, ancillary, imaging, and reporting panels.",
- "Terminology follows the WHO 5th edition: 'subtype' replaces 'variant' for morphologic categories; low-grade PIN and cribriform HGPIN are no longer recognized entities (use atypical intraductal proliferation).",
+ "Scope: WHO 5th edition tumors of the prostate (epithelial and prostate-specific stromal) and of the seminal vesicle, followed by prostate grading, ancillary, imaging, treatment-effect, and reporting panels.",
+ "Terminology follows WHO5: 'subtype' replaces 'variant'; low-grade PIN and cribriform HGPIN are no longer entities (use atypical intraductal proliferation); IDC-P is viewed as two entities; PIN-like carcinoma is an acinar subtype; ductal adenocarcinoma remains a separate type.",
  "Prostate cancer diagnosis is primarily morphologic (infiltrative growth, absent basal cells, nuclear atypia); IHC (NKX3.1, AMACR, p63/HMWCK) supports but does not replace morphology.",
- "Grade with the Gleason system and ISUP/WHO grade groups; report percentage of pattern 4 in GG2/GG3 biopsies and invasive cribriform carcinoma; note IDC-P (adverse) and ductal features.",
- "Clinical significance (active surveillance candidacy) depends on grade, volume, and biology; pathologists contribute through accurate grading, volume reporting, and molecular markers such as PTEN.",
+ "Grade with the Gleason system and WHO/ISUP grade groups; report percentage of pattern 4 in GG2/GG3 biopsies and invasive cribriform carcinoma; always note IDC-P and ductal features; do not grade hormone-treated tumors.",
+ "Seminal vesicle tumors are rare; secondary involvement (especially direct extension from prostatic carcinoma, pT3b) is far more common, so establish the epicenter and exclude secondary tumors first.",
  "Open an entity card for clinical features, gross, diagnostic criteria, histology, IHC, molecular findings, prognosis and staging, differential diagnosis, pitfalls, and images."
 ];
 export const glance: Record<OrganId, string[]> = {
@@ -77,7 +87,13 @@ export const glance: Record<OrganId, string[]> = {
   "Exclude sarcomatoid carcinoma and other mesenchymal tumors with targeted IHC."
  ],
  "ref": [
-  "Grade groups and Gleason patterns, clinical significance, biopsy reporting, benign mimics, IHC, imaging (mpMRI/PI-RADS), focal therapy histology, staging and prognosis, workflow, and sign-out."
+  "WHO5 changes, Gleason patterns and grade groups, clinical significance, biopsy reporting, benign mimics, IHC, imaging, focal therapy, treatment effects, staging and prognosis, molecular testing, epidemiology, workflow, and sign-out."
+ ],
+ "sv": [
+  "Primary seminal vesicle tumors are 'pathological curiosities'; secondary involvement is much more common.",
+  "Primary adenocarcinoma: PAX8, CK7, CEA, and CA125 positive; prostate and urothelial markers negative; diagnosis of exclusion.",
+  "Cystadenoma has a bland cuboidal lining and scant stroma; MEST has a prominent, often hypercellular ER/PR-positive stroma.",
+  "Squamous cell carcinoma requires a seminal vesicle epicenter and no glandular differentiation."
  ]
 };
 export const rulesHeader = [
@@ -135,6 +151,26 @@ export const rules: string[][] = [
   "Metastatic carcinoma of unknown origin",
   "NKX3.1 panel (PSA, PAP, PSMA); AMACR is not specific",
   "NKX3.1 is more sensitive and specific than PSA"
+ ],
+ [
+  "Mass centered in seminal vesicle with malignant glands, PAX8+, CK7+, CA125+, prostate and urothelial markers negative",
+  "Primary seminal vesicle adenocarcinoma (diagnosis of exclusion)",
+  "Direct extension from prostate, bladder, or rectum is much more common"
+ ],
+ [
+  "Bland cuboidal-lined cysts, scant stroma, seminal vesicle location",
+  "Seminal vesicle cystadenoma",
+  "Local excision is curative"
+ ],
+ [
+  "Biphasic tumor with prominent hypercellular ER/PR-positive stroma and benign cysts",
+  "Mixed epithelial and stromal tumor",
+  "Rare tumors show stromal atypia and may behave malignantly"
+ ],
+ [
+  "Spotty atypia, lipochrome pigment, and hyperchromasia in small acini on prostate biopsy",
+  "Benign seminal vesicle epithelium; confirm with prostate markers",
+  "Avoid overdiagnosis of prostatic adenocarcinoma"
  ]
 ];
 export const figures: Fig[] = [
@@ -234,6 +270,57 @@ export const figures: Fig[] = [
   "caption": "Histology after cryotherapy.",
   "credit": "Rafael E. Jimenez, MD (Mayo Clinic), USCAP 2020 short course SC10, Part 2 (Prostate Pathology), slide 84; the slide cites Jimenez RE, Evans A, Kench J, Montironi R, Amin MB, in Polascik TJ (ed), Imaging and Focal Therapy of Early Prostate Cancer, 2nd ed, Springer, pp 417-29 (contact: jimenez.rafael@mayo.edu)."
  }
+];
+export const termsHead = [
+ "WHO 5th edition change",
+ "Practical consequence"
+];
+export const termsRows: string[][] = [
+ [
+  "'Subtype' replaces 'variant' for morphologic categories",
+  "'Variant' is now reserved for genomic alterations"
+ ],
+ [
+  "Low-grade PIN removed",
+  "Not reproducibly distinguishable from benign hyperplasia; do not report"
+ ],
+ [
+  "Cribriform HGPIN no longer a distinct entity",
+  "Use atypical intraductal proliferation (more complex than HGPIN but short of IDC-P); do not diagnose cribriform HGPIN on biopsy"
+ ],
+ [
+  "IDC-P recognized as two entities",
+  "A small minority are truly in situ (from HGPIN); most represent intraductal spread of high-grade invasive carcinoma"
+ ],
+ [
+  "PIN-like carcinoma moved into acinar adenocarcinoma",
+  "Distinct behavior and genetics from ductal adenocarcinoma; graded Gleason 3+3=6"
+ ],
+ [
+  "Ductal adenocarcinoma kept as a separate type",
+  "Considered as an acinar subtype but retained because of distinct behavior and metastatic pattern"
+ ],
+ [
+  "'Basal cell carcinoma' renamed adenoid cystic (basal cell) carcinoma",
+  "Avoids confusion with the cutaneous tumor"
+ ],
+ [
+  "Urothelial carcinoma of the prostate moved to the urinary tract chapter",
+  "Staging retained: pT2 if urethral origin; pT4 if contiguous from a transmural bladder primary"
+ ],
+ [
+  "Neuroendocrine, hematolymphoid, melanocytic, metastatic, and syndrome-related tumors in separate chapters",
+  "Prostate chapter keeps only prostate-specific stromal tumors and treatment-related neuroendocrine carcinoma"
+ ]
+];
+export const gradingPoints: string[] = [
+ "Pattern 3: discrete well-formed glands. Pattern 4: fused, cribriform, poorly formed, or glomeruloid glands. Pattern 5: no gland formation or necrosis. Nuclear and cytoplasmic features are not graded.",
+ "Patterns 1 and 2 are not assigned on biopsy. Biopsy score = primary + highest remaining pattern; prostatectomy score = primary + secondary (a tertiary higher pattern is counted as secondary if > 5% of tumor).",
+ "The system was revised at the ISUP 2005, 2014, and 2019 conferences and in the 2019 GUPS white paper; the two 2019 proposals differ on some scenarios (for example a higher-grade component ≤ 5%). State which version is used.",
+ "Both ISUP and GUPS advocate reporting the percentage of pattern 4 in Gleason score 7 biopsies (GG2/GG3) and the presence of invasive cribriform carcinoma in scores 7 and 8 (GG2–4).",
+ "Reproducibility is limited for poorly formed and fused glands (kappa 0.27–0.34, fair agreement); invasive cribriform carcinoma is recognized more consistently, though its definition (small vs large glands) and distinction from IDC-P without IHC remain issues.",
+ "Do not Gleason grade prominent hormonal effect (pseudo-patterns 4 and 5); the neuroendocrine component of small cell carcinoma is not graded, Gleason grading does not apply to squamous cell carcinoma, and Paneth cell–like single-cell growth should not upgrade the score.",
+ "AI-based algorithms can grade at the level of experienced uropathologists and may reduce variability; prospective validation is still needed (first CE-certified products in 2020)."
 ];
 export const gradeHead = [
  "Grade group",
@@ -360,7 +447,11 @@ export const mriPoints: string[] = [
  "Targeted biopsy (in-bore or MRI/TRUS fusion) can be combined with systematic cores.",
  "Lecture data (MRI-targeted versus standard biopsy): significant cancer detected in 38% versus 26%; insignificant cancer in 9% versus 22%.",
  "Lecture: in the peripheral zone T2 is bright; DWI is critical for separating significant from insignificant tumors; lower ADC values correlate with higher grade. Extraprostatic extension and seminal vesicle invasion can be assessed on MRI.",
- "MRI images in the figures are courtesy of Dr. Adam Froemming, Mayo Clinic (as credited in the lecture)."
+ "MRI images in the figures are courtesy of Dr. Adam Froemming, Mayo Clinic (as credited in the lecture).",
+ "Lymph node staging by CT or MRI has limited sensitivity (< 40%); diffusion-weighted and USPIO-enhanced MRI improve it.",
+ "Bone: Tc-99m bone scan sensitivity and specificity are 79% and 82%; whole-body MRI reaches 97% and 95%. PSMA PET-CT (68Ga or 18F) shows high sensitivity and specificity for N and M staging.",
+ "mpMRI caveats: moderate inter-rater agreement and limited standardization of MRI-guided biopsy protocols; where MRI is scarce, ultrasound-guided systematic 10- to 14-core sampling is used.",
+ "AI decision support for mpMRI can improve reading efficiency and agreement (first FDA clearance and CE marking in 2020)."
 ];
 export const focalHead = [
  "Modality",
@@ -400,6 +491,33 @@ export const focalNote: string[] = [
  "Desired outcome: no residual aggressive tumor in the treated zone; absence of tumor or at most small Gleason 3+3 (grade group 1) tumors in the untreated zone, which stays on active surveillance.",
  "Pathology role: diagnosis, significance assessment, and tumor mapping before therapy; assessing treatment success afterwards. Source of the table: Jimenez et al. in Polascik (ed.), Imaging and Focal Therapy of Early Prostate Cancer, 2nd ed., Springer."
 ];
+export const treatHead = [
+ "Treatment",
+ "Histologic effect",
+ "Practical point"
+];
+export const treatRows: string[][] = [
+ [
+  "Radiation",
+  "Irregular epithelial–stromal relationship, loss of lobular organization, gland shrinkage, cytoplasmic vacuolation, nuclear enlargement and atypia; small nests and single cells",
+  "Changes can be subtle; keratins, PSA, and AMACR help detect treated carcinoma; grading treatment effect after radiation may predict survival"
+ ],
+ [
+  "Androgen blockade",
+  "Fewer, small atrophic glands; collapsed lumina; histiocyte-like cords and single cells; pyknosis, hyperchromasia, loss of nucleoli; vacuolation; mucinous stromal pools and branched clefts",
+  "Do not Gleason grade (pseudo-grades 4 and 5); IHC identifies residual tumor; maximal androgen blockade is associated with neuroendocrine differentiation"
+ ],
+ [
+  "5α-reductase inhibitors",
+  "Mild to non-existent effect on carcinoma",
+  "Not reproducibly recognized"
+ ],
+ [
+  "Chemotherapy, ablative and focal therapies",
+  "Significant effects (see focal therapy panel)",
+  "Correlate with treatment history"
+ ]
+];
 export const stagingPoints: string[] = [
  "Stage with UICC/AJCC 8th edition TNM; the pT2 subdivision is no longer used.",
  "Extraprostatic extension: periprostatic fat or beyond, dorsolateral nerve bundle involvement, or bulging beyond the prostatic contour.",
@@ -407,6 +525,27 @@ export const stagingPoints: string[] = [
  "Spread: direct (bladder, rectum, pelvic soft tissue), lymphatic (regional nodes), and hematogenous (bone is the most common distant site).",
  "Urothelial carcinoma invading prostatic stroma is staged pT2 if originating in the urethra and pT4 if contiguous from a transmural bladder primary (see urinary tract tumors).",
  "Prognostic factors after prostatectomy: grade, pathologic stage, extraprostatic extension, seminal vesicle invasion, nodal status, lymphovascular invasion, margin, and (as continuous markers) PTEN and Ki-67."
+];
+export const testPoints: string[] = [
+ "Homologous recombination repair defects predict response to PARP inhibitors: guidelines recommend germline and somatic testing in men with aggressive primary tumors and in metastatic or castration-resistant disease before PARP inhibitor therapy.",
+ "Mismatch repair deficiency predicts immune checkpoint inhibitor response: test by IHC, microsatellite instability, or NGS in advanced castration-resistant disease being considered for immunotherapy.",
+ "AR-V7 in circulating tumor cells predicts poor response to abiraterone and enzalutamide; tissue AR-V7 IHC or in situ hybridization remains experimental.",
+ "Best-validated tissue prognostic markers: Ki-67 (cut-offs mostly 5–10%) and PTEN loss (IHC or FISH; effect may be stronger in ERG-negative cases).",
+ "Commercial transcript signatures have been validated retrospectively, but heterogeneity, multifocality, and sampling bias limit them; their added value for active surveillance remains to be determined."
+];
+export const epiPoints: string[] = [
+ "Prostate cancer is the fourth most common cancer worldwide (about 1.41 million new cases and 375,000 deaths in 2020); incidence is highest in regions with high Human Development Index, largely reflecting PSA screening.",
+ "In the USA, the probability of clinically detected cancer is 0.2% by age 49 but 11.6% (about 1 in 9) over a lifetime; autopsy prevalence, even at ages 30–50, is much higher than clinical incidence.",
+ "Established risk factors: advancing age, family history (1.5- to 2.5-fold increase), germline variants (HOXB13, BRCA2, ATM; more than 160 low-penetrance SNPs), and race (incidence and mortality are higher in Black men and lowest in eastern and south-central Asia).",
+ "Modifiable factors: obesity (lethal disease, recurrence after prostatectomy), diets high in saturated and animal fat, red and charred meat (heterocyclic amines such as PhIP); physical activity is associated with lower prostate cancer mortality; smoking with more cancer-specific deaths.",
+ "Chronic inflammation and proliferative inflammatory atrophy may be risk-factor lesions that sometimes merge with HGPIN or small carcinoma; causation remains unproven."
+];
+export const pathoPoints: string[] = [
+ "Early events: MYC overexpression, telomere shortening, GSTP1 hypermethylation, and ETS-family gene fusions (TMPRSS2::ERG) in 25–50%; about half of the remainder have mutually exclusive FLI1, SPOP, FOXA1, or IDH1 mutations.",
+ "Progression: 8q24 (MYC) gain, PTEN loss, TP53 inactivation, and accumulating copy-number alterations (genomic instability predicts worse outcome).",
+ "Metastatic disease is usually initially sensitive to androgen deprivation, then becomes castration-resistant through AR amplification, mutation, rearrangement, or splice variants; a small subset transdifferentiates into AR-negative disease, including small cell neuroendocrine carcinoma.",
+ "As many as 20% of metastatic carcinomas harbor germline or somatic DNA repair gene alterations (BRCA1, BRCA2, ATM, CHEK2, FANCI, PALB2, MSH2).",
+ "Lynch syndrome and homologous recombination repair defects are the hereditary syndromes of greatest relevance; IDC-P and cribriform histology are more likely to harbor DNA repair defects."
 ];
 export const workflowGroups: { title: string; items: string[] }[] = [
  {
@@ -450,6 +589,52 @@ export const signout: string[] = [
  "Biopsy: positive cores and extent; prostatectomy: extraprostatic extension, seminal vesicle invasion, margins, lymph nodes, pathologic stage",
  "Consider germline and somatic DNA repair testing in advanced disease; mismatch repair testing for immunotherapy"
 ];
+export const svApproach: string[] = [
+ "Confirm the epicenter: imaging, gross examination, and relationship to prostate, bladder, and rectum.",
+ "Exclude secondary tumors first: direct extension from prostatic carcinoma (most common), bladder or colorectal carcinoma, and metastasis.",
+ "Classify the pattern: bland cystic lesion, malignant gland-forming tumor, keratinizing squamous carcinoma, or biphasic epithelial-stromal tumor.",
+ "Use targeted IHC: PAX8, CK7, CEA, and CA125 with prostate, urothelial, and intestinal lineage markers."
+];
+export const svSecondary: string[] = [
+ "The seminal vesicles are Wolffian duct derivatives and are relatively resistant to neoplastic transformation; primary tumors are 'pathological curiosities'.",
+ "Secondary tumors are considerably more common than primary tumors; direct spread from prostatic adenocarcinoma is usual and has its own category (pT3b).",
+ "Bladder and colorectal carcinomas can also invade; rarely, urothelial carcinoma spreads in situ from the urethra along the ejaculatory ducts to the seminal vesicle."
+];
+export const svMimics: string[] = [
+ "Tumor-like lesions: developmental and acquired cysts, hamartomas, hyperplastic conditions, nodular calcification, and amyloidosis.",
+ "Seminal vesicle epithelial atypia in prostate needle biopsies, especially with a small acinar (adenotic) pattern, can be misdiagnosed as prostatic adenocarcinoma.",
+ "Features favoring seminal vesicle: spotty atypia, cytoplasmic lipochrome pigment, marked hyperchromasia, and intranuclear cytoplasmic inclusions; prostatic markers (negative in seminal vesicle) resolve difficult cases."
+];
+export const svIhcHead = [
+ "Group",
+ "Result"
+];
+export const svIhcRows: string[][] = [
+ [
+  "Primary SV adenocarcinoma: positive",
+  "PAX8, CK7, CEA, CA125"
+ ],
+ [
+  "Primary SV adenocarcinoma: negative",
+  "PSA, PAP, AR, p63, GATA3, WT1, calretinin, CDX2 (CK20 variable; AMACR focal or negative)"
+ ],
+ [
+  "Benign SV epithelium: positive",
+  "PAX2, PAX8, 34βE12, p63"
+ ],
+ [
+  "Benign SV epithelium: negative",
+  "AMACR, PSA, PAP, NKX3.1, P501S"
+ ],
+ [
+  "Prostatic adenocarcinoma (comparison)",
+  "NKX3.1 and other prostate markers positive"
+ ],
+ [
+  "Urothelial carcinoma (comparison)",
+  "GATA3 and p63 frequently positive"
+ ]
+];
 export const entities: Entity[] = [
  {
   "id": "cystadenoma",
@@ -462,7 +647,8 @@ export const entities: Entity[] = [
   "clinical": [
    "Reported across the third to ninth decades; approximately 30 cases have been described.",
    "May cause urinary obstruction, constipation, abdominal distention, or pain.",
-   "Imaging often shows a large multiseptated mass; serum PSA is commonly elevated."
+   "Imaging often shows a large multiseptated mass; serum PSA is commonly elevated.",
+   "Serum PSA is commonly elevated, and biopsies (if performed) are often non-diagnostic."
   ],
   "gross": [
    "Large (7–45 cm) multilocular mass, intraprostatic, periprostatic on a pedicle, or separate; smooth or bosselated surface.",
@@ -503,7 +689,8 @@ export const entities: Entity[] = [
   ],
   "pitfalls": [
    "Incomplete excision may lead to local recurrence; complete surgical excision is the treatment of choice.",
-   "Rare coexistence with HGPIN or acinar adenocarcinoma has been reported."
+   "Rare coexistence with HGPIN or acinar adenocarcinoma has been reported.",
+   "Ductal adenocarcinoma can rarely present as a large multilocular mass resembling cystadenoma; prominent intracystic papillary growth and cytologic atypia indicate cystadenocarcinoma rather than cystadenoma."
   ]
  },
  {
@@ -520,7 +707,8 @@ export const entities: Entity[] = [
    "Usually identified incidentally in biopsies obtained during evaluation for prostate carcinoma.",
    "Isolated HGPIN does not cause clinical symptoms.",
    "Incidence increases with age.",
-   "Mean incidence in biopsy series 9% (range 4–16%)."
+   "Mean incidence in biopsy series 9% (range 4–16%).",
+   "Autopsy series show HGPIN in men in their 30s and 40s (9% and 20%, respectively); incidence is highest in African-American men and lowest in Asian men."
   ],
   "gross": [
    "Not identifiable macroscopically."
@@ -535,11 +723,13 @@ export const entities: Entity[] = [
    "Tufting, micropapillary, and flat patterns are recognized; routine pattern designation is not clinically useful.",
    "Cells are multilayered with enlarged hyperchromatic nuclei and amphophilic cytoplasm.",
    "Prominent nucleoli are a key diagnostic requirement.",
-   "Cribriform HGPIN is controversial; atypical intraductal proliferation is preferred for intraductal lesions that fall short of IDC-P."
+   "Cribriform HGPIN is controversial; atypical intraductal proliferation is preferred for intraductal lesions that fall short of IDC-P.",
+   "Less frequent patterns: small cell, vacuolated (signet ring–like), foamy, mucinous, inverted (hobnail), and HGPIN with squamous differentiation."
   ],
   "ihc": [
    "High-molecular-weight cytokeratin and/or p63 can demonstrate residual basal cells.",
-   "Basal-cell stains may help distinguish HGPIN from PIN-like adenocarcinoma and other mimics."
+   "Basal-cell stains may help distinguish HGPIN from PIN-like adenocarcinoma and other mimics.",
+   "Basal cell stains may help separate outpouchings of HGPIN from adjacent microscopic carcinoma, and HGPIN from foamy gland and pseudohyperplastic carcinoma."
   ],
   "molecular": [
    "Somatic alterations overlap with prostate carcinoma, including GSTP1 epigenetic silencing, MYC amplification, TMPRSS2::ERG fusion (reported in 20–30%), and PTEN loss.",
@@ -589,7 +779,8 @@ export const entities: Entity[] = [
    "Detected in prostate biopsy or prostatectomy specimens; isolated IDC-P is exceedingly rare.",
    "Its presence has adverse prognostic and clinical-management implications.",
    "Seen in 15.4–31.1% of routinely processed radical prostatectomies; almost always with invasive carcinoma.",
-   "WHO5 views IDC-P as two entities: a small minority truly in situ (from HGPIN) and most from intraductal spread (colonization) of high-grade invasive carcinoma."
+   "WHO5 views IDC-P as two entities: a small minority truly in situ (from HGPIN) and most from intraductal spread (colonization) of high-grade invasive carcinoma.",
+   "Prospective biopsy series: IDC-P in 2.8% of all biopsies and 14% of biopsies with invasive cancer; isolated IDC-P in 0.06–0.26%. Isolated IDC-P on biopsy generally reflects undersampling; completely sampled follow-up prostatectomies have virtually never shown IDC-P alone."
   ],
   "gross": [
    "Not relevant."
@@ -600,31 +791,37 @@ export const entities: Entity[] = [
    "Loose cribriform or micropapillary architecture requires marked cytologic atypia for diagnosis under commonly used criteria.",
    "Comedonecrosis strongly supports IDC-P.",
    "Atypical intraductal proliferation is preferred when an intraductal lesion falls short of IDC-P criteria.",
-   "Reproducibility is limited: lecture data: interobserver agreement was 26% for IDC versus 70% for HGPIN."
+   "Reproducibility is limited. Lecture data: interobserver agreement was 26% for IDC versus 70% for HGPIN."
   ],
   "histology": [
    "Solid and dense cribriform growth are characteristic; dense cribriform growth has more epithelial than luminal area (>50%).",
    "Loose cribriform and micropapillary patterns are more controversial and require careful assessment of cytologic atypia.",
    "Tumor cells may show enlarged pleomorphic or hyperchromatic nuclei, mitoses, and apoptotic bodies.",
    "Residual basal cells are at least partially retained.",
-   "Cribriform architecture without cytologic atypia may occur in benign central-zone glands or prostatic hyperplasia."
+   "Cribriform architecture without cytologic atypia may occur in benign central-zone glands or prostatic hyperplasia.",
+   "Loose cribriform or micropapillary proliferations: many authors accept only lumen-spanning proliferations (solid, dense, or loose cribriform); micropapillary growth is included only with marked cytologic atypia.",
+   "Ductal adenocarcinoma can rarely grow in an intraductal fashion; no standard terminology exists for this pattern, and it differs from usual IDC-P, which resembles complex acinar carcinoma."
   ],
   "ihc": [
    "Basal-cell markers (high-molecular-weight cytokeratin and/or p63) demonstrate residual basal cells.",
    "Basal-cell IHC is recommended for isolated IDC-P on biopsy without concomitant invasive carcinoma.",
-   "Prostate-specific and urothelial markers can help in difficult cases involving possible urothelial intraductal spread."
+   "Prostate-specific and urothelial markers can help in difficult cases involving possible urothelial intraductal spread.",
+   "Basal cell IHC is not considered necessary when distinguishing IDC-P from invasive carcinoma would not change the assigned grade; staining of biopsies with invasive carcinoma and possible IDC-P is controversial."
   ],
   "molecular": [
    "IDC-P commonly shares genomic alterations with aggressive invasive prostate carcinoma, including PTEN loss, MYC gain, and ERG rearrangement.",
    "PTEN loss is reported in up to approximately 85% of cases; ERG rearrangement is present in a majority of cases.",
    "Molecular testing is not routinely required to establish the diagnosis.",
-   "Lecture data: PTEN loss in 84% of IDC-P versus 0% of HGPIN; ERG expression in 58% versus 13%; PTEN IHC can help in the atypical intraductal proliferation differential."
+   "Lecture data: PTEN loss in 84% of IDC-P versus 0% of HGPIN; ERG expression in 58% versus 13%; PTEN IHC can help in the atypical intraductal proliferation differential.",
+   "Other reported features: loss of CDH1 and BCAR1, MYC gain, SPOP, TP53, and FOXA1 mutations, and SCHLAP1 expression at more than 3 times the frequency of cancers without IDC-P or invasive cribriform pattern; biallelic BRCA2 loss is associated with IDC-P."
   ],
   "reporting": [
    "Report IDC-P: it correlates with higher grade, larger tumor volume, extraprostatic extension, seminal vesicle invasion, nodal metastasis, biochemical recurrence, progression-free survival, and cancer-specific mortality.",
    "Staging is based on the associated invasive carcinoma.",
    "Isolated IDC-P on biopsy is not graded; add a comment on its usual association with aggressive carcinoma. Whether IDC-P in the setting of invasive carcinoma should be incorporated into the grade remains controversial.",
-   "Lecture data (needle biopsy): IDC-P alone is followed by an invasive component in about 90% of prostatectomies (60–70% ≥ pT3); IDC-P with low-grade carcinoma carries about an 80% risk of upgrading. Active surveillance is not appropriate."
+   "Lecture data (needle biopsy): IDC-P alone is followed by an invasive component in about 90% of prostatectomies (60–70% ≥ pT3); IDC-P with low-grade carcinoma carries about an 80% risk of upgrading. Active surveillance is not appropriate.",
+   "IDC-P on biopsy is associated with early biochemical recurrence, cancer-specific survival, survival in men with metastases at presentation, and metastatic failure after radiotherapy in intermediate- and high-risk cancer.",
+   "IDC-P and/or invasive cribriform architecture is associated with more germline DNA repair gene alterations; some organizations recommend germline testing in these patients (and germline BRCA2 testing is formally recommended by NCCN and the Philadelphia Prostate Cancer Consensus Conference), but this remains controversial."
   ],
   "differential": [
    [
@@ -679,11 +876,16 @@ export const entities: Entity[] = [
    "Multifocality is common; urinary symptoms are not specific for carcinoma.",
    "Multifocal in 68–90% of prostatectomies (average 2–3 nodules). Bone is the most common metastatic site (88.7% of metastatic cases) and metastases are usually osteoblastic.",
    "As many as 13% of high-grade cancers are PSA-negative by IHC.",
-   "Imaging: mpMRI (T2, DWI, DCE) reported with PI-RADS v2.1; targeted biopsy by MRI/TRUS fusion; PSMA PET-CT for N and M staging."
+   "Imaging: mpMRI (T2, DWI, DCE) reported with PI-RADS v2.1; targeted biopsy by MRI/TRUS fusion; PSMA PET-CT for N and M staging.",
+   "Epidemiology: fourth most common cancer worldwide (about 1.41 million new cases and 375,000 deaths in 2020); US lifetime probability about 11.6% (1 in 9); autopsy prevalence far exceeds clinically detected disease.",
+   "Risk factors: age, family history (1.5- to 2.5-fold), germline variants (HOXB13, BRCA2, ATM), and race (higher incidence and mortality in Black men); 60% of men with germline BRCA2, ATM, or BRCA1 mutations report no family history.",
+   "Metastases are detected at diagnosis in 5–13%; at autopsy: bone 75–90%, lung 46–58%, liver 25–42%, pleura 21%, adrenal 13–31%.",
+   "Serum PSA is useful for screening and for monitoring after treatment, but most men with a rising PSA after prostatectomy do not develop distant metastases."
   ],
   "gross": [
    "Often not apparent macroscopically (clearly visible in 41%, 52%, and 92% of cases in published series, depending on technique and stage); solid, firm, poorly circumscribed, tan or white.",
-   "79.2–90.9% arise in the peripheral zone, 8.5–19.4% in the transition zone, and 0.3–2.5% in the central zone."
+   "79.2–90.9% arise in the peripheral zone, 8.5–19.4% in the transition zone, and 0.3–2.5% in the central zone.",
+   "Peripheral zone cancers are most often tan or white (67.9%) and transition zone cancers yellow or orange (80.7%); transition zone cancers are less often visible (39.2% vs 63.0%) because they grow within hyperplastic nodules."
   ],
   "criteria": [
    "Infiltrative malignant glands with secretory differentiation and absence of a substantial component of another prostatic carcinoma type.",
@@ -704,14 +906,23 @@ export const entities: Entity[] = [
    "Grade groups (WHO/ISUP): GG1 = 3+3; GG2 = 3+4; GG3 = 4+3; GG4 = 4+4, 3+5, 5+3; GG5 = 9–10.",
    "Patterns that mimic benign tissue: atrophic (up to 16% of prostatectomies; AMACR negative in 30%; some are p63-positive), pseudohyperplastic (behavior not different from other well-differentiated pattern 3 tumors; AMACR positive in 70–83%), microcystic (11% of prostatectomies), and foamy gland (17% of biopsies; mostly Gleason score 6 or 7).",
    "Mucinous (colloid) adenocarcinoma: ≥ 25% extraluminal mucin, diagnosable only in excision specimens; with < 25%, report adenocarcinoma with mucinous features.",
-   "Acinar subtypes: signet ring cell–like (≥ 25% of cells; usually mucin-negative; very rare in pure form), pleomorphic giant cell, sarcomatoid, and PIN-like carcinoma (Gleason score 3+3=6; RAF/RAS-pathway mutations)."
+   "Acinar subtypes: signet ring cell–like (≥ 25% of cells; usually mucin-negative; very rare in pure form), pleomorphic giant cell, sarcomatoid, and PIN-like carcinoma (Gleason score 3+3=6; RAF/RAS-pathway mutations).",
+   "Infiltrative growth: small atypical glands between larger benign glands; crowded glands in a linear arrangement spanning the width of the core raise concern. Single cells, cords, and fused or cribriform glands characterize high-grade carcinoma.",
+   "Features against carcinoma: corpora amylacea, atrophic glands, substantial inflammation, and atypical glands merging with benign glands.",
+   "Perineural invasion is diagnostic only if atypical glands encircle the nerve or show intraneural invasion (benign glands can indent nerves); glomerulations have an intraluminal tuft attached at one point; mucinous fibroplasia is delicate loose fibrous tissue with fibroblast ingrowth.",
+   "Foamy gland: abundant xanthomatous cytoplasm and pyknotic nuclei without macronucleoli; vesicles lack lipid or neutral mucin; AMACR is positive in more than 90%; prognosis matches usual acinar carcinoma of the same grade.",
+   "Pleomorphic giant cell subtype: extreme nuclear atypia with bizarre multinucleated giant cells and atypical mitoses; focal (~5%) to predominant (≥ 70%); often after androgen deprivation or radiation; usually positive for at least one prostate marker (PSA, P501S, NKX3.1, HOXB13, AR); clinically highly aggressive.",
+   "Sarcomatoid subtype: exceedingly rare, usually in high-grade carcinoma after irradiation; spindle cells with possible heterologous elements; prognosis generally dismal; AR may be lost and PSA is usually negative; TMPRSS2::ERG FISH can confirm prostatic origin; differential includes stromal sarcoma, solitary fibrous tumor, and GIST.",
+   "Signet ring cell–like subtype: ≥ 25% of tumor cells (about 2% in consecutive series); vacuolation is more common with higher Gleason patterns; true signet ring adenocarcinoma of the GI tract rarely metastasizes to the prostate.",
+   "Mucinous adenocarcinoma behaves like non-mucinous cancer of similar grade (similar or better cancer-specific survival) and mostly retains PTEN."
   ],
   "ihc": [
    "NKX3.1 is generally more sensitive and specific for prostatic adenocarcinoma than PSA.",
    "PSA, PAP, PSMA, and other prostate-lineage markers may support prostatic origin; a panel is recommended in difficult cases.",
    "ERG is positive in fewer than 50% of cases and is not a universal marker.",
    "Basal-cell markers (p63 and high-molecular-weight cytokeratin) help distinguish invasive carcinoma from benign glands and HGPIN.",
-   "Triple stain (AMACR, p63, high-molecular-weight keratin) is common on small foci; p63-positive acinar adenocarcinoma has no proven prognostic significance."
+   "Triple stain (AMACR, p63, high-molecular-weight keratin) is common on small foci; p63-positive acinar adenocarcinoma has no proven prognostic significance.",
+   "Differential of metastatic carcinoma: GATA3, p63, CK20, and S100 favor urothelial carcinoma; NKX3.1 and other prostate markers favor prostatic adenocarcinoma. AMACR is of limited value for metastases (colonic adenocarcinoma and papillary RCC are also positive)."
   ],
   "molecular": [
    "TMPRSS2::ERG fusion is a recurrent molecular event; ERG rearrangement is found in a subset of tumors.",
@@ -720,14 +931,22 @@ export const entities: Entity[] = [
    "PIN-like adenocarcinoma frequently shows activating RAF/RAS-pathway mutations, differing from usual acinar and ductal carcinoma.",
    "Up to about 20% of aggressive or metastatic prostate cancers have germline or somatic alterations in DNA repair genes; HRR defects predict PARP inhibitor response and mismatch repair deficiency predicts checkpoint inhibitor response.",
    "Lecture data: PTEN deletion is found in about 45% of Gleason score 7 and higher cancers, and Gleason patterns 3 and 4 share the deletion in 84% of cases.",
-   "Commercial genomic signatures: added value over clinicopathologic parameters for active surveillance remains to be determined."
+   "Commercial genomic signatures: added value over clinicopathologic parameters for active surveillance remains to be determined.",
+   "Pathogenesis: ETS-family drivers (for example TMPRSS2::ERG) occur in 25–50%; about half of the remaining cases have mutually exclusive mutations in FLI1, SPOP, FOXA1, or IDH1. Gain of 8q24 (MYC), PTEN loss, and TP53 inactivation are linked to progression.",
+   "Black men have fewer TMPRSS2::ERG fusions and PTEN deletions and more SPOP mutations than men of European descent.",
+   "Castration resistance: AR amplification, mutation, or rearrangement and AR splice variants (AR-V7 in circulating tumor cells predicts poor response to abiraterone and enzalutamide; tissue AR-V7 testing remains experimental); a small subset transdifferentiates to an AR-negative neuroendocrine phenotype.",
+   "Testing for DNA repair defects (germline and somatic HRR) is recommended before PARP inhibitor therapy in castration-resistant disease; mismatch repair testing (IHC, MSI, or NGS) is indicated in advanced disease being considered for immunotherapy."
   ],
   "reporting": [
    "Stage with UICC/AJCC 8th edition TNM; the pT2 subdivision was dropped (no prognostic value). Use ICCR datasets (biopsy, prostatectomy, TURP).",
    "After grade, pathologic stage is the most important predictor. Extraprostatic extension is independent; seminal vesicle invasion (muscular wall of the extraprostatic portion) carries disease-specific mortality of 6% at 6 years and 15–27% at 15 years.",
    "A positive margin raises biochemical recurrence risk, but its effect on cancer-specific mortality is uncertain and modest relative to grade and stage.",
    "Biopsy: report the number of positive cores and linear extent; in Gleason score 7 (GG2/GG3) report the percentage of pattern 4, and report invasive cribriform carcinoma in scores 7–8. Specify the Gleason system version used.",
-   "Ki-67 (cut-offs vary, mostly 5–10%) and PTEN loss are best-validated IHC prognostic markers."
+   "Ki-67 (cut-offs vary, mostly 5–10%) and PTEN loss are best-validated IHC prognostic markers.",
+   "Tumor volume correlates with other prognostic factors, but its independent role is disputed; linear extent and number of positive cores on biopsy correlate with tumor volume, stage, and outcome.",
+   "Perineural invasion on biopsy correlates with stage and outcome, but independent prognostic value is controversial. Lymphovascular invasion at prostatectomy (mostly high-grade cancer) is an independent predictor of recurrence and is rarely seen on biopsy.",
+   "Extraprostatic extension can occasionally be diagnosed on biopsy when cancer infiltrates into or beyond attached adipose tissue.",
+   "Regional nodes most often involved: external iliac, internal iliac, obturator, and presacral. Advanced cancers can reach liver, lung, and brain."
   ],
   "differential": [
    [
@@ -761,7 +980,9 @@ export const entities: Entity[] = [
    "Sarcomatoid differentiation is a subtype/pattern of acinar adenocarcinoma, not a separate stromal sarcoma.",
    "Biopsy grade may differ from prostatectomy grade because of sampling and tumor heterogeneity.",
    "Small biopsy volume does not exclude significant cancer; large volume points to a large tumor.",
-   "Do not diagnose carcinoma on IHC alone; morphology remains primary."
+   "With prominent hormonal effects, Gleason grading is not recommended because treatment can create pseudo-patterns 4 and 5 and spurious upgrading.",
+   "Paneth cell–like neuroendocrine differentiation (single-cell infiltrative pattern) should not upgrade the Gleason score.",
+   "IHC-negative or aberrant results: about 13% of high-grade cancers are PSA-negative; some atrophic carcinomas are AMACR-negative or p63-positive."
   ]
  },
  {
@@ -776,7 +997,9 @@ export const entities: Entity[] = [
    "Usually affects older men; may present with urinary obstruction or hematuria, but can be asymptomatic.",
    "Serum PSA may be elevated or normal.",
    "May be mixed with acinar adenocarcinoma; pure ductal carcinoma is less common.",
-   "Present in 2.6% of prostatic adenocarcinomas, mostly mixed with acinar carcinoma."
+   "Present in 2.6% of prostatic adenocarcinomas, mostly mixed with acinar carcinoma.",
+   "Pure ductal adenocarcinoma accounts for only 0.2–0.4%. Periurethral tumors may project into the urethra and cause obstruction or gross hematuria; serum PSA is highly variable and may be lower than in acinar adenocarcinoma.",
+   "Predilection for unusual metastases: lung, liver, and (rarely) brain, skin, penis, and testis; penile metastasis can masquerade as urothelial carcinoma because of its papillary features."
   ],
   "gross": [
    "Central tumors often protrude into the prostatic urethra as exophytic masses near the verumontanum; peripheral tumors look like acinar carcinoma; rarely multilocular cystic."
@@ -791,7 +1014,10 @@ export const entities: Entity[] = [
    "Tall columnar cells have abundant amphophilic or pale cytoplasm and elongated enlarged nuclei with prominent nucleoli.",
    "Papillary and large cribriform patterns are most characteristic; solid foci, comedonecrosis, and invasive single glands may coexist.",
    "Desmoplastic stroma and intraductal growth are frequent.",
-   "Ductal carcinoma is graded using Gleason grading; ductal areas are assigned pattern 4 except comedonecrosis, which is pattern 5."
+   "Ductal carcinoma is graded using Gleason grading; ductal areas are assigned pattern 4 except comedonecrosis, which is pattern 5.",
+   "Intraductal carcinoma is present in as many as 90% of cases, reflecting spread along prostatic ducts; ductal features (tall columnar cells, papillae) are often preserved in metastases.",
+   "Stroma is often desmoplastic, unlike usual acinar carcinoma.",
+   "Ductal tumors rarely appear in urine cytology as crowded columnar cells with palisading or pseudostratified hyperchromatic nuclei."
   ],
   "ihc": [
    "Usually positive for PSA, PAP, PSMA, NKX3.1, and AMACR.",
@@ -802,11 +1028,15 @@ export const entities: Entity[] = [
   ],
   "molecular": [
    "Molecular findings overlap with acinar adenocarcinoma; shared ERG rearrangements support clonal relationship in many cases.",
-   "Occasional molecular discordance has been reported; molecular findings are not required for routine diagnosis."
+   "Occasional molecular discordance has been reported; molecular findings are not required for routine diagnosis.",
+   "Ductal carcinoma is typically clonally related to concurrent acinar carcinoma (shared ERG rearrangements); WHO5 kept it as a separate type because of its distinct behavior and metastatic pattern, while acknowledging possible future reclassification as an acinar subtype.",
+   "May be enriched for DNA repair gene alterations (homologous recombination and mismatch repair); WNT pathway mutations (CTNNB1, APC) may be more common and are often mutually exclusive with PI3K pathway alterations."
   ],
   "reporting": [
    "Staged as acinar adenocarcinoma (UICC/AJCC 8th edition).",
-   "Aggressive: any ductal component in a biopsy predicts higher biochemical failure and metastatic risk than matched acinar cancer; worse metastasis-free survival after prostatectomy; cribriform ductal tumors are more often advanced."
+   "Aggressive: any ductal component in a biopsy predicts higher biochemical failure and metastatic risk than matched acinar cancer; worse metastasis-free survival after prostatectomy; cribriform ductal tumors are more often advanced.",
+   "Often understaged on biopsy; less responsive to androgen-deprivation therapy after failed local therapy than high-risk conventional adenocarcinoma; greater risk of metastatic disease than high-risk acinar cancer treated with radiotherapy.",
+   "Large tumors at prostatectomy; risk of extraprostatic extension and seminal vesicle invasion correlates with the proportion of ductal component."
   ],
   "differential": [
    [
@@ -830,7 +1060,8 @@ export const entities: Entity[] = [
    "Ductal carcinoma may be under-sampled or under-staged on biopsy.",
    "Preserve the term ductal adenocarcinoma as a separate type in this WHO edition.",
    "Report ductal component percentage in prostatectomy; use 'adenocarcinoma with ductal features' on biopsy.",
-   "In prostatectomy specimens, ductal adenocarcinoma is arbitrarily reserved for tumors with > 50% ductal morphology (report the percentage)."
+   "In prostatectomy specimens, ductal adenocarcinoma is arbitrarily reserved for tumors with > 50% ductal morphology (report the percentage).",
+   "Other differential diagnoses: urothelial carcinoma in situ involving ducts and acini, and extension from a colorectal, bladder, or urethral primary with enteric morphology; CDX2 and villin do not reliably separate these."
   ]
  },
  {
@@ -845,7 +1076,8 @@ export const entities: Entity[] = [
    "Arises after androgen-deprivation therapy, often in castration-resistant prostate cancer.",
    "May present with rapid progression despite androgen-receptor-directed therapy.",
    "Accounts for approximately 10–15% of castration-resistant prostate adenocarcinomas.",
-   "Primary small cell neuroendocrine carcinoma is < 1% of prostate cancers; most high-grade adenocarcinomas show at least focal neuroendocrine differentiation."
+   "Primary small cell neuroendocrine carcinoma is < 1% of prostate cancers; most high-grade adenocarcinomas show at least focal neuroendocrine differentiation.",
+   "Arises by transdifferentiation of castration-resistant prostate cancer after potent androgen-deprivation therapy; lineage plasticity under AR signaling inhibitors (enzalutamide, abiraterone) is an emerging mechanism. Prostatic small cell carcinoma no longer responds to AR-targeted therapy; mean survival about 12 months."
   ],
   "gross": [
    "Nonspecific; same as other high-grade neuroendocrine carcinomas."
@@ -859,7 +1091,10 @@ export const entities: Entity[] = [
    "Most commonly shows small-cell neuroendocrine carcinoma morphology; large-cell and mixed patterns also occur.",
    "May be pure neuroendocrine carcinoma or mixed with poorly differentiated adenocarcinoma.",
    "The transition between neuroendocrine and adenocarcinoma components is often abrupt.",
-   "Metastatic deposits may show marked intratumoral heterogeneity."
+   "Metastatic deposits may show marked intratumoral heterogeneity.",
+   "About 50% of tumors with a small cell component are mixed with adenocarcinoma; the overall Gleason score of such tumors is ≥ 8, but the neuroendocrine component is not graded.",
+   "Paneth cell–like neuroendocrine differentiation (small nuclei, no prominent nucleoli, eosinophilic granules) is a separate pattern; its single-cell infiltrative growth should not upgrade the Gleason score.",
+   "Most conventional high-grade adenocarcinomas show some neuroendocrine marker expression; routine chromogranin or synaptophysin staining of all biopsies is not necessary."
   ],
   "ihc": [
    "Synaptophysin and chromogranin support neuroendocrine differentiation.",
@@ -870,7 +1105,8 @@ export const entities: Entity[] = [
   "molecular": [
    "Losses of TP53, RB1, and PTEN and epigenetic alterations are implicated in lineage plasticity.",
    "EZH2 overexpression and altered DNA methylation profiles have been reported.",
-   "Molecular testing is not required for routine morphologic diagnosis."
+   "Molecular testing is not required for routine morphologic diagnosis.",
+   "Overexpression of MYCN and AURKA has been observed and may represent therapeutic opportunities."
   ],
   "reporting": [
    "Poor prognosis: more than half develop within 24 months of androgen-deprivation therapy; median survival after transdifferentiation about 7 months.",
@@ -907,7 +1143,8 @@ export const entities: Entity[] = [
    "Very rare; median reported age approximately 67–74 years.",
    "May arise de novo or after hormonal and/or radiation therapy for prostate adenocarcinoma.",
    "Patients commonly present with urinary obstruction/frequency; PSA may be elevated or normal; metastases may be present.",
-   "About 0.003% of prostate cancers; less common than pure squamous cell carcinoma."
+   "About 0.003% of prostate cancers; less common than pure squamous cell carcinoma.",
+   "Up to 72% have a prior diagnosis of prostate adenocarcinoma (often treated with hormone and/or radiation therapy); 29% present without such a history; up to 20% present with metastasis."
   ],
   "gross": [
    "Not well established."
@@ -921,7 +1158,8 @@ export const entities: Entity[] = [
    "Glandular component is commonly grade group 2 or higher.",
    "Squamous component varies widely in proportion and differentiation; nuclear pleomorphism is often more pronounced.",
    "A sarcomatous component is reported in a substantial subset (20–57%).",
-   "The glandular component expresses prostate markers; the squamous component expresses basal-cell markers and is usually PSA-negative."
+   "The glandular component expresses prostate markers; the squamous component expresses basal-cell markers and is usually PSA-negative.",
+   "The squamous component ranges from 5% to 95% of the tumor; transitions between glandular and squamous components are frequent."
   ],
   "ihc": [
    "Glandular component: PSA and/or PAP positive; ERG may be strong in the glandular component in ERG-rearranged cases.",
@@ -966,7 +1204,8 @@ export const entities: Entity[] = [
    "Extremely rare; most reported patients are older than 70 years.",
    "Often occurs after hormone or radiation therapy for prostatic adenocarcinoma.",
    "Presents with urinary obstruction, dysuria, hematuria, or bone pain; PSA is usually not elevated.",
-   "Pelvic nodal and osteolytic bone metastases are common."
+   "Pelvic nodal and osteolytic bone metastases are common.",
+   "Radical prostatectomy or cystoprostatectomy is performed for organ-confined or locally advanced disease; there is no standard approach for metastatic disease and chemotherapy and radiation have questionable efficacy."
   ],
   "gross": [
    "Yellow-white, firm, often extensive, replacing most of the prostate; may compress the urethra or invade the bladder."
@@ -988,7 +1227,8 @@ export const entities: Entity[] = [
   ],
   "molecular": [
    "Limited case data report TMPRSS2::ERG fusion in 3 of 4 cases and SPOP mutation in one case.",
-   "PTEN loss or mutation has also been reported; molecular testing is not routinely established."
+   "PTEN loss or mutation has also been reported; molecular testing is not routinely established.",
+   "Pathogenesis is thought to follow treatment of adenocarcinoma (transdifferentiation after androgen deprivation or radiation, or squamous metaplasia of acini and ducts); the presence of TMPRSS2::ERG essentially confirms prostatic origin."
   ],
   "reporting": [
    "Poor prognosis with average survival 6–24 months and no known prognostic factors; staged with AJCC/UICC TNM."
@@ -1027,7 +1267,8 @@ export const entities: Entity[] = [
   "figs": [],
   "clinical": [
    "Reported age range 42–93 years.",
-   "Often presents with urinary obstruction and is diagnosed on transurethral resection; serum PSA is usually normal unless concurrent acinar carcinoma is present."
+   "Often presents with urinary obstruction and is diagnosed on transurethral resection; serum PSA is usually normal unless concurrent acinar carcinoma is present.",
+   "Diagnosed most commonly on transurethral resection specimens, less often on biopsy; a concomitant acinar carcinoma is found in a minority."
   ],
   "gross": [
    "Not well established."
@@ -1040,7 +1281,8 @@ export const entities: Entity[] = [
   "histology": [
    "Variable admixture of adenoid cystic/cribriform areas with inspissated secretions and basaloid solid nests.",
    "Less commonly, cords or small tubules with hyaline rims are present.",
-   "Stroma may be desmoplastic; mitotic activity and Ki-67 vary widely."
+   "Stroma may be desmoplastic; mitotic activity and Ki-67 vary widely.",
+   "Five features support carcinoma over florid basal cell hyperplasia: cytoarchitectural atypia, stromal and interacinar invasion, perineural invasion, necrosis, and extraprostatic extension."
   ],
   "ihc": [
    "Basal-cell markers highlight the outermost cell layers; CK7 labels adluminal cells.",
@@ -1050,7 +1292,8 @@ export const entities: Entity[] = [
   ],
   "molecular": [
    "MYB::NFIB fusion is detected in approximately 17–47% by FISH and is not found in benign basal-cell proliferations.",
-   "TMPRSS2::ERG fusion has not been identified in this entity."
+   "TMPRSS2::ERG fusion has not been identified in this entity.",
+   "Most MYB::NFIB-positive cases (57%) have adenoid cystic–like morphology, whereas 93% of fusion-negative cases lack adenoid cystic–like features."
   ],
   "reporting": [
    "Extraprostatic extension in 44–71% at prostatectomy; distant metastasis in 14–29% (half died of disease); a potentially aggressive neoplasm requiring ablative therapy. Staged by UICC 8th edition."
@@ -1075,7 +1318,8 @@ export const entities: Entity[] = [
   ],
   "pitfalls": [
    "The term 'basal cell carcinoma' can be confused with cutaneous basal cell carcinoma; use the full prostatic entity name.",
-   "A subset is locally aggressive and can metastasize."
+   "A subset is locally aggressive and can metastasize.",
+   "WHO5 renamed this entity (formerly basal cell carcinoma) to avoid confusion with the far more common cutaneous tumor."
   ]
  },
  {
@@ -1090,7 +1334,8 @@ export const entities: Entity[] = [
    "Rare; median age approximately 57.5 years (range 25–86).",
    "Usually presents with lower urinary tract obstruction; less commonly palpable mass, hematuria, hematospermia, or rectal fullness.",
    "May be incidental or form a large solid/partly cystic mass.",
-   "Diagnosed in 0.43% of a prostatectomy and TURP cohort; older than patients with stromal sarcoma."
+   "Diagnosed in 0.43% of a prostatectomy and TURP cohort; older than patients with stromal sarcoma.",
+   "Related terms not recommended: atypical stromal hyperplasia, stromal hyperplasia with atypia, phyllodes tumor, and cystic epithelial-stromal tumor."
   ],
   "gross": [
    "Whitish-tan, solid or partly cystic (smooth cysts with bloody, mucinous, or clear fluid); incidental microscopic foci to 15 cm."
@@ -1112,7 +1357,8 @@ export const entities: Entity[] = [
   ],
   "molecular": [
    "Recurrent losses of chromosomes 13, 14, and 1p have been reported, supporting a distinct neoplastic entity.",
-   "Molecular testing is not routinely required for diagnosis."
+   "Molecular testing is not routinely required for diagnosis.",
+   "Some consider the term to include benign prostatic hyperplasia with atypia; recurrent losses of chromosomes 13, 14, and 1p support a distinct neoplasm. STUMP and stromal sarcoma show similar alterations, with a higher mutation burden in sarcoma, but progression from STUMP to sarcoma has not been convincingly reported."
   ],
   "reporting": [
    "Most are not aggressive; about 15% recur after resection, and 14–22% coexist with stromal sarcoma in two cohorts. Histologic features do not predict behavior.",
@@ -1156,7 +1402,8 @@ export const entities: Entity[] = [
   "criteria": [
    "Diffuse stromal neoplasm with hypercellularity and cytologic atypia.",
    "Increased mitotic activity and/or atypical mitoses; necrosis may be present.",
-   "Exclude STUMP, sarcomatoid carcinoma, postirradiation sarcoma, and other primary mesenchymal malignancies."
+   "Exclude STUMP, sarcomatoid carcinoma, postirradiation sarcoma, and other primary mesenchymal malignancies.",
+   "Desirable: IHC positive for CD34 and progesterone receptor."
   ],
   "histology": [
    "May be circumscribed or infiltrate between benign prostatic glands.",
@@ -1171,7 +1418,8 @@ export const entities: Entity[] = [
   "molecular": [
    "Molecular alterations are heterogeneous and largely non-recurrent; chromosome 13/14 losses have been reported.",
    "MED12 mutations were not detected in the cited specialized prostatic stromal tumor series.",
-   "No routine diagnostic molecular test is established."
+   "No routine diagnostic molecular test is established.",
+   "A next-generation sequencing study of 11 stromal sarcomas and 14 STUMP found largely non-recurrent, heterogeneous alterations; some tumors harbor aberrations seen in mesenchymal tumors at other sites."
   ],
   "reporting": [
    "Potential for aggressive behavior with distant metastasis to bone and lung; staged with the soft tissue sarcoma TNM system."
@@ -1196,7 +1444,248 @@ export const entities: Entity[] = [
   ],
   "pitfalls": [
    "STUMP and stromal sarcoma may coexist; thorough sampling is important.",
-   "Do not classify a sarcomatoid carcinoma as stromal sarcoma without excluding epithelial differentiation."
+   "Do not classify a sarcomatoid carcinoma as stromal sarcoma without excluding epithelial differentiation.",
+   "Postirradiation sarcoma can be difficult to separate from high-grade stromal sarcoma; a history of pelvic radiation should raise this possibility."
+  ]
+ },
+ {
+  "id": "sv-cystadenoma",
+  "organ": "sv",
+  "name": "Cystadenoma of the Seminal Vesicle",
+  "group": "Seminal vesicle: glandular",
+  "tag": "Benign; fewer than two dozen cases",
+  "site": "Confined to the seminal vesicle.",
+  "figs": [],
+  "clinical": [
+   "Reported in men aged 23–66 years; fewer than two dozen cases documented since the term was introduced in 1951.",
+   "Usually presents with obstructive urinary symptoms; may be an asymptomatic mass."
+  ],
+  "gross": [
+   "Cystic to solid mass up to 150 mm; tan-white cut surface with cysts of variable size."
+  ],
+  "criteria": [
+   "Seminal vesicle location with confinement to the organ.",
+   "Variably sized cysts lined by bland cuboidal epithelium.",
+   "No destructive stromal invasion or malignant epithelial component."
+  ],
+  "histology": [
+   "Glandular spaces of varying sizes with branching lumina in a lobular arrangement and scant stroma.",
+   "Cuboidal lining without atypia; cystic spaces often contain granular intraluminal secretions."
+  ],
+  "ihc": [
+   "Epithelium is positive for cytokeratin and negative for PSA, PAP, and calretinin; focal luminal AMACR positivity can occur.",
+   "Stromal cells are weakly positive for SMA and negative for S100."
+  ],
+  "molecular": [
+   "Not relevant; no recurrent alteration is established."
+  ],
+  "reporting": [
+   "Local excision is curative. Staging is not relevant."
+  ],
+  "differential": [
+   [
+    "Mixed epithelial and stromal tumor",
+    "Cystadenoma has scant stroma; MEST has a more prominent, often hypercellular stromal component."
+   ],
+   [
+    "Primary seminal vesicle adenocarcinoma",
+    "Adenocarcinoma shows malignant cytology and invasive growth; cystadenoma has a bland cuboidal lining."
+   ],
+   [
+    "Cystic lesions of adjacent organs",
+    "Establish the epicenter and the relationship to prostate, bladder, and rectum."
+   ]
+  ],
+  "pitfalls": [
+   "A large cystic mass may obscure its site of origin; correlate with imaging and operative findings.",
+   "Focal AMACR staining alone does not establish prostatic adenocarcinoma."
+  ]
+ },
+ {
+  "id": "sv-adenoca",
+  "organ": "sv",
+  "name": "Adenocarcinoma of the Seminal Vesicle",
+  "group": "Seminal vesicle: glandular",
+  "tag": "Rare; poor prognosis",
+  "site": "Seminal vesicle; may invade adjacent structures.",
+  "figs": [],
+  "clinical": [
+   "About 60 primary cases reported; mainly men aged 40–70 years (mean 62; range 19–90).",
+   "Presents with urinary obstruction and hematuria; hematospermia is rare.",
+   "Ultrasound, PET-CT, and MRI help define extent and exclude local spread from adjacent organs."
+  ],
+  "gross": [
+   "Large cystic or solid mass (30–50 mm); may be bilateral."
+  ],
+  "criteria": [
+   "Seminal vesicle location (or, for large tumors, a seminal vesicle epicenter).",
+   "Adenocarcinoma, often with papillary-glandular and trabecular growth.",
+   "Exclusion of metastasis and local spread, clinically and pathologically.",
+   "Supportive immunohistochemistry."
+  ],
+  "histology": [
+   "Glandular differentiation with trabecular and papillary patterns; papillary clear cell pattern with occasional hobnail cells.",
+   "Goblet cells and mucin secretion may be seen; mucin production is helpful.",
+   "Seminal vesicle intraepithelial neoplasia has been proposed as a precursor."
+  ],
+  "ihc": [
+   "Tumor cells: positive for PAX8, CK7, CEA, and CA125; negative for PSA, PAP, AR, p63, GATA3, WT1, calretinin, and CDX2.",
+   "CK20 is variable; AMACR is focally positive or negative.",
+   "Benign seminal vesicle epithelium (for comparison): positive for PAX2, PAX8, 34βE12, and p63; negative for AMACR, PSA, PAP, NKX3.1, and P501S."
+  ],
+  "molecular": [
+   "Not relevant; no recurrent alteration is established.",
+   "Serum CA125 may help monitor recurrence (a marker, not a molecular diagnostic test)."
+  ],
+  "reporting": [
+   "Poor prognosis, with survival usually < 3 years; complete resection plus chemotherapy can occasionally cure; some tumors respond to adjuvant hormone therapy.",
+   "Penile and lung metastases have been reported. WHO5 lists staging as not relevant."
+  ],
+  "differential": [
+   [
+    "Prostatic adenocarcinoma involving seminal vesicle",
+    "Usually expresses NKX3.1, PSA, PAP, or P501S; correlate with a prostatic primary and pattern of spread."
+   ],
+   [
+    "Urothelial carcinoma of bladder",
+    "GATA3 and/or p63 expression and a bladder primary favor urothelial origin."
+   ],
+   [
+    "Colorectal adenocarcinoma",
+    "CDX2 and often CK20 favor an intestinal primary."
+   ],
+   [
+    "Squamous cell carcinoma",
+    "Squamous differentiation and keratinization without glands."
+   ],
+   [
+    "Other clear cell or papillary adenocarcinomas",
+    "Use epicenter, clinical evaluation, mucin, and a lineage-directed panel."
+   ]
+  ],
+  "pitfalls": [
+   "Primary seminal vesicle adenocarcinoma is a diagnosis of exclusion; direct extension from the prostate is much more common.",
+   "A PAX8-positive, CK7-positive phenotype supports but does not prove seminal vesicle origin.",
+   "Large tumors may obscure the site of origin; imaging and operative findings are essential.",
+   "Seminal vesicle involvement by prostatic carcinoma is staged pT3b (see the prostate section)."
+  ]
+ },
+ {
+  "id": "sv-scc",
+  "organ": "sv",
+  "name": "Squamous Cell Carcinoma of the Seminal Vesicle",
+  "group": "Seminal vesicle: squamous",
+  "tag": "Six reported cases; poor prognosis",
+  "site": "Seminal vesicle; left and right involved equally.",
+  "figs": [],
+  "clinical": [
+   "Six cases reported, all from eastern Asia; mean age 52 years (range 26–69).",
+   "Gross hematuria is the most frequent presentation; also hematospermia, dysuria, and bladder outlet obstruction; PSA is normal.",
+   "One tumor arose in an acquired cyst after gonorrhea and another in a patient with Zinner syndrome."
+  ],
+  "gross": [
+   "Unilateral cystic and solid masses with tan to white cut surfaces, 40–110 mm."
+  ],
+  "criteria": [
+   "Seminal vesicle epicenter.",
+   "Squamous morphology with keratinization; no glandular differentiation or mucin.",
+   "Exclusion of local spread or metastasis from other sites."
+  ],
+  "histology": [
+   "Keratinizing squamous cell carcinoma with cystic spaces of variable size.",
+   "Marked chronic inflammation and foci of squamous metaplasia are common."
+  ],
+  "ihc": [
+   "Positive for p63 and CK5/6; negative for CK7, CK20, PSA, and CEA."
+  ],
+  "molecular": [
+   "Not relevant; sporadic p53 accumulation without evident mutation was reported in metaplastic epithelium and carcinoma in one case."
+  ],
+  "reporting": [
+   "Generally poor prognosis: reported courses include rectal metastasis 7 months after resection despite chemotherapy, and pelvic metastasis at 28 months with death 6 months later. Staging is not relevant."
+  ],
+  "differential": [
+   [
+    "Bladder or prostatic urethral SCC",
+    "Look for a primary in the bladder or urethra with secondary seminal vesicle involvement."
+   ],
+   [
+    "Prostatic adenosquamous carcinoma",
+    "May contain glands and arise in the prostate; assess epicenter and sample extensively."
+   ],
+   [
+    "Metastatic SCC",
+    "Exclude a primary elsewhere by history, imaging, and distribution."
+   ],
+   [
+    "Squamous metaplasia with inflammation",
+    "Lacks destructive invasion, significant atypia, and a mass."
+   ]
+  ],
+  "pitfalls": [
+   "The diagnosis requires convincing seminal vesicle origin, not simply squamous carcinoma involving the seminal vesicle.",
+   "Marked inflammation and adjacent squamous metaplasia are clues but not independently diagnostic."
+  ]
+ },
+ {
+  "id": "sv-mest",
+  "organ": "sv",
+  "name": "Mixed Epithelial and Stromal Tumor of the Seminal Vesicle",
+  "group": "Seminal vesicle: mixed",
+  "tag": "Usually benign; rare malignant behavior",
+  "site": "Centered in the seminal vesicle.",
+  "figs": [],
+  "clinical": [
+   "About a dozen well-described cases; mean age 54 years (range 39–82); average size 67 mm (5–160 mm).",
+   "Obstructive lower urinary tract symptoms, hematospermia, fever, or abdominal pain; a mass above the prostate may be found on rectal examination or CT.",
+   "Related terms not recommended: cystic epithelial-stromal tumor, fibroadenoma, adenomyoma, mesonephric hamartoma, Müllerian adenosarcoma–like tumor, phyllodes tumor, and cystosarcoma phyllodes."
+  ],
+  "gross": [
+   "Well-circumscribed, solid and cystic, tan to white mass centered in the seminal vesicle; occasionally spongiform."
+  ],
+  "criteria": [
+   "Origin in the seminal vesicle.",
+   "Biphasic tumor with benign epithelium and spindled stromal cells; the stroma is more pronounced and often hypercellular than in cystadenoma.",
+   "Exclusion of prostatic stromal tumors and sarcomas that incorporate epithelial elements.",
+   "Desirable: stromal cells positive for ER and PR."
+  ],
+  "histology": [
+   "Cysts lined by columnar or cuboidal epithelium with occasional hobnailing, papillary infolding, or tufting.",
+   "Stroma may condense around distorted glandular spaces.",
+   "Rare tumors show stromal atypia and mitotic activity and may behave malignantly."
+  ],
+  "ihc": [
+   "Stroma: positive for ER, PR, vimentin, desmin, SMA, h-caldesmon, and CD34; negative for inhibin, S100, and KIT.",
+   "Epithelium: positive for CK7; negative for CK20, PSA, and PAP."
+  ],
+  "molecular": [
+   "Not relevant; no recurrent alteration is established."
+  ],
+  "reporting": [
+   "Occasional patients develop local recurrence or metastasis. Staging is not relevant."
+  ],
+  "differential": [
+   [
+    "Cystadenoma",
+    "Scant stroma versus a conspicuous, often hypercellular stromal component in MEST."
+   ],
+   [
+    "Prostatic stromal tumor of uncertain malignant potential",
+    "Establish the epicenter; prostatic stromal tumors arise in the prostate and may entrap glands."
+   ],
+   [
+    "Prostatic stromal sarcoma",
+    "Look for a prostatic primary and malignant stromal features."
+   ],
+   [
+    "Fibroadenoma or adenomyoma",
+    "Exceedingly rare terms with overlapping features; interpret in the context of biphasic morphology."
+   ]
+  ],
+  "pitfalls": [
+   "Do not classify as cystadenoma when the stromal component is substantial and hypercellular.",
+   "Assess stromal atypia, mitotic activity, and necrosis because rare tumors behave malignantly.",
+   "The anatomic epicenter is critical when separating this tumor from a prostatic stromal neoplasm."
   ]
  }
 ];
