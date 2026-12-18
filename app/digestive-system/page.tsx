@@ -11,28 +11,12 @@ export default function DigestiveSystemDirectoryPage() {
           title: "Gastrointestinal Tract",
           items: [
             {
-              title: "Esophageal Tumors",
-              href: "/digestive-system/gi/esophageal-tumors",
+              title: "Upper GI Tumors (Esophagus, Stomach, Small Intestine)",
+              href: "/digestive-system/gi/upper-gi",
             },
             {
-              title: "Gastric Tumors",
-              href: "/digestive-system/gi/gastric-tumors",
-            },
-            {
-              title: "Small Intestine Tumors",
-              href: "/digestive-system/gi/small-intestine-tumors",
-            },
-            {
-              title: "Colorectal Tumors",
-              href: "/digestive-system/gi/colorectal-tumors",
-            },
-            {
-              title: "Appendiceal Tumors",
-              href: "/digestive-system/gi/appendiceal-tumors",
-            },
-            {
-              title: "Anal Canal Tumors",
-              href: "/digestive-system/gi/anal-canal-tumors",
+              title: "Lower GI Tumors (Colon and Rectum, Appendix, Anal Canal)",
+              href: "/digestive-system/gi/lower-gi",
             },
           ],
         },
