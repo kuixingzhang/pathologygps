@@ -12,15 +12,16 @@ export default function DigestiveSystemDirectoryPage() {
           items: [
             {
               title: "Upper GI Tumors (Esophagus, Stomach, Small Intestine)",
-              href: "/digestive-system/gi/upper-gi",
+              href: "/digestive-system/gi/upper-gi-neoplastic",
             },
             {
               title: "Lower GI Tumors (Colon and Rectum, Appendix, Anal Canal)",
               href: "/digestive-system/gi/lower-gi",
             },
             {
-              title: "Upper GI Non-Tumor (Inflammatory, Injury, Foreign Material)",
-              href: "/digestive-system/gi/upper-gi-non-tumor",
+              title:
+                "Upper GI Non-Neoplastic (Inflammatory, Injury, Foreign Material)",
+              href: "/digestive-system/gi/upper-gi-non-neoplastic",
             },
           ],
         },

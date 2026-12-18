@@ -60,6 +60,9 @@ function Figs({ ids }: { ids: string[] }) {
           </a>
           <figcaption className="border-t border-slate-100 p-3 text-xs leading-5 text-slate-600">
             <b className="text-slate-900">Figure {figNo(f.id)}.</b> {f.caption}
+            <div className="mt-1 text-[11px] leading-4 text-slate-500">
+              <b className="text-slate-700">Source:</b> {f.credit}
+            </div>
           </figcaption>
         </figure>
       ))}
@@ -675,7 +678,7 @@ export default function UpperGiTumorsPage() {
           <b className="text-slate-700">Scope note:</b> Based on the supplied WHO
           digestive system tumor source text and the SC46 short course
           &quot;Getting the Upper Hand on Upper GI&quot; (lecture slides, Parts A to C),
-          including the figures. Ancillary findings should be interpreted with
+          including the figures (each figure lists its slide source). Ancillary findings should be interpreted with
           morphology, anatomic site, clinical context, and appropriate controls. This
           page is a diagnostic aid and does not replace adequate sampling or
           multidisciplinary correlation.

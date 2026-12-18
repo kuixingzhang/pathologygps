@@ -55,6 +55,9 @@ function Figs({ ids }: { ids: string[] }) {
           </a>
           <figcaption className="border-t border-slate-100 p-3 text-xs leading-5 text-slate-600">
             <b className="text-slate-900">Figure {figNo(f.id)}.</b> {f.caption}
+            <div className="mt-1 text-[11px] leading-4 text-slate-500">
+              <b className="text-slate-700">Source:</b> {f.credit}
+            </div>
           </figcaption>
         </figure>
       ))}
@@ -605,7 +608,7 @@ export default function UpperGiNonTumorPage() {
         <footer className="border-t border-slate-200 py-5 text-xs leading-5 text-slate-500">
           <b className="text-slate-700">Scope note:</b> Based on the SC46 short course
           &quot;Getting the Upper Hand on Upper GI&quot; (lecture slides, Parts A to C),
-          including the figures. Descriptions of staining and refractility of fillers and
+          including the figures (each figure lists its slide source). Descriptions of staining and refractility of fillers and
           iron are summarized for orientation. Confirm with literature, institutional
           protocols, and clinical correlation. Tumors of the upper GI tract are on the
           companion Upper GI Tumors page.

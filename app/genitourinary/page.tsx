@@ -14,7 +14,7 @@ export default function GenitourinaryDirectoryPage() {
               title: "Renal Tumors",
               href: "/genitourinary/renal-tumors",
               description:
-                "Renal epithelial and other primary renal neoplasms.",
+                "Renal cell, other adult, and pediatric renal tumors, with IHC and molecular comparison tables.",
             },
           ],
         },
@@ -22,16 +22,10 @@ export default function GenitourinaryDirectoryPage() {
           title: "Urinary Tract",
           items: [
             {
-              title: "Urothelial Tumors",
-              href: "/genitourinary/urinary-tract/urothelial-tumors",
+              title: "Urinary Tract Tumors",
+              href: "/genitourinary/urinary-tract-tumors",
               description:
-                "Urothelial lesions of the renal pelvis, ureter, bladder, and urethra.",
-            },
-            {
-              title: "Non-Urothelial Neoplasms",
-              href: "/genitourinary/urinary-tract/non-urothelial-neoplasms",
-              description:
-                "Primary and secondary non-urothelial tumors of the urinary tract.",
+                "Urothelial and non-urothelial tumors of the renal pelvis, ureter, bladder, and urethra, including urothelial histologic subtypes.",
             },
           ],
         },
@@ -41,10 +35,13 @@ export default function GenitourinaryDirectoryPage() {
             {
               title: "Prostatic Tumors",
               href: "/genitourinary/prostatic-tumors",
+              description:
+                "Acinar, intraductal, ductal, and other prostatic tumors, with Gleason grading, grade groups, mpMRI, and staging.",
             },
             {
               title: "Seminal Vesicle Tumors",
               href: "/genitourinary/seminal-vesicle-tumors",
+              description: "Epithelial and mesenchymal tumors of the seminal vesicle.",
             },
           ],
         },
@@ -54,10 +51,12 @@ export default function GenitourinaryDirectoryPage() {
             {
               title: "Testis Tumors",
               href: "/genitourinary/testis-tumors",
+              description: "Germ cell and sex cord-stromal tumors of the testis.",
             },
             {
               title: "Testicular Adnexa Tumors",
               href: "/genitourinary/testicular-adnexa-tumors",
+              description: "Tumors of the epididymis, spermatic cord, and paratesticular tissues.",
             },
           ],
         },
@@ -67,6 +66,7 @@ export default function GenitourinaryDirectoryPage() {
             {
               title: "Penis and Scrotum Tumors",
               href: "/genitourinary/penis-scrotum-tumors",
+              description: "Squamous precursor lesions, penile carcinoma subtypes, and scrotal tumors.",
             },
           ],
         },
