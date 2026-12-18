@@ -16,6 +16,7 @@ export type Entity = {
   staging: string[];
   differential: [string, string][];
   pitfalls: string[];
+  figs?: string[];
 };
 
 export const organs: {
@@ -61,6 +62,7 @@ export const glance: Record<OrganId, { points: string[] }> = {
       "Adenocarcinoma vs SCC in poorly differentiated tumors: CK7/CDX2 vs p40/p63/CK5/6.",
       "pT1a = intramucosal (including between duplicated muscularis mucosae). Beware duplicated muscularis mucosae.",
       "Advanced adenocarcinoma: HER2, MMR/MSI, PD-L1 CPS, claudin-18.2.",
+      "US Barrett needs both endoscopic extent (≥1 cm above the gastric folds) and goblet cells. Low-grade dysplasia is now managed like high-grade (ablation); expert confirmation of any dysplasia.",
     ],
   },
   stomach: {
@@ -70,7 +72,9 @@ export const glance: Record<OrganId, { points: string[] }> = {
       "Polyps: fundic gland (oxyntic), hyperplastic (foveolar; watch polyps >10 mm), adenomas (pyloric gland, oxyntic gland).",
       "Dysplasia: no stromal invasion. Lamina propria invasion = intramucosal carcinoma (pT1a). Forceps biopsy underestimates grade.",
       "Adenocarcinoma subtypes: tubular, papillary, poorly cohesive, mucinous, mixed, plus rare types. Grading applies to tubular and papillary only.",
-      "Test HER2, claudin-18.2, MMR/MSI, PD-L1 CPS, and EBER when clinically indicated.",
+      "Test HER2, claudin-18.2, MMR/MSI, PD-L1 CPS, and EBER when clinically indicated. Gastric cancer is in the Lynch spectrum.",
+      "Adenomatous polyps: separate intestinal, foveolar, pyloric gland, and oxyntic gland types by surface change, deep glands, and cytoplasm (stepwise).",
+      "Type 1 gastric NET arises in AMAG: always examine the background flat mucosa.",
     ],
   },
   "small-intestine": {
@@ -374,6 +378,7 @@ export const entities: Entity[] = [
     group: "Benign / Precursor",
     tag: "Non-invasive neoplasia",
     site: "Restricted to metaplastic columnar (Barrett) mucosa.",
+    figs: ["bar-nfd","bar-lgd","bar-hgd","bar-imc","bar-bcd","bar-p53null"],
     clinical: [
       "Barrett esophagus: 1–2% of the population.",
       "Risk: chronic GERD, age >50, obesity, male sex, family history.",
@@ -382,6 +387,8 @@ export const entities: Entity[] = [
       "Paris 0-IIc and 0-III lesions are concerning.",
     ],
     criteria: [
+      "US (ACG 2016) definition: salmon-colored mucosa extending at least 1 cm above the top of the gastric folds, with goblet cells on biopsy. Shorter segments with goblet cells are reported as intestinal metaplasia of the EGJ, not Barrett.",
+      "Real goblet cells (blue mucin on Alcian blue, distinct vacuole) versus foveolar \"fake goblets\" (gastric mucin, PAS-positive/AB-negative): H&E is usually best.",
       "Unequivocal glandular neoplasia, no invasion, in metaplastic esophageal columnar epithelium.",
       "Categories: negative, indefinite, low-grade, high-grade.",
       "High-grade: severe cytologic atypia OR marked architectural complexity.",
@@ -394,6 +401,8 @@ export const entities: Entity[] = [
       "High-grade: complex, cribriform, back-to-back glands, budding; nuclei 3–4× a lymphocyte, nucleoli, loss of polarity, atypical mitoses.",
       "Non-dysplastic Barrett shows four orderly layers (mucin cap, cap base, cytoplasm, nuclei).",
       "Basal dysplasia: confined to the basal third; additional levels may show surface involvement.",
+      "Features of grades: Negative = surface maturation, bland small nuclei, polarity intact, inflammation proportionate. Low-grade = lacks surface maturation, abrupt transition, larger hyperchromatic nuclei, polarity intact. High-grade = low-grade features plus loss of polarity. Intramucosal carcinoma = high-grade features plus luminal necrosis, back-to-back glands, or prominent nucleoli.",
+      "Dysplasia can be inflamed: judge atypia against the inflammation, not the other way around.",
     ],
     ihc: [
       "Aberrant p53 (overexpression or complete loss) in most dysplasias.",
@@ -408,6 +417,8 @@ export const entities: Entity[] = [
       "Low-grade: risk varies; expert consensus raises predictive value.",
       "Aberrant p53 = 4–17× more likely to progress.",
       "Confirm any grade of dysplasia with an expert GI pathologist. Agreement is poor to fair for low-grade, better for high-grade.",
+      "ACG 2016 estimates: non-dysplastic 0.2–0.5%/yr; low-grade 0.7%/yr; high-grade ~7%/yr. Intramucosal carcinoma is pT1a (unlike colon, where it is pTis).",
+      "Indefinite for dysplasia in about 3–5% of cases: repeat after acid-suppression optimization in 3–6 months; if again indefinite, follow in 12 months.",
     ],
     differential: [
       ["Reactive / inflammatory atypia", "Preserved maturation and polarity; no abrupt transition."],
@@ -417,6 +428,10 @@ export const entities: Entity[] = [
     pitfalls: [
       "Non-dysplastic Barrett with aberrant p53: send for peer review.",
       "Dysplasia and adenocarcinoma can occasionally arise without goblet cells.",
+      "Do not screen for dysplasia at 40×; scan at low power for abrupt transitions. Barrett is darker near the squamous junction: raise the threshold for dysplasia there.",
+      "Multilayered epithelium is not reported; it is a precursor and can mimic Barrett or dysplasia.",
+      "p53: evaluate only atypical areas, beware weak wild-type reactivity in the proliferative zone, and remember the null phenotype (do not dismiss atypia because p53 is negative).",
+      "Basal crypt dysplasia is controversial; err on the side of \"indefinite\". The four-line approach (mucin cap, cap base, cytoplasm, nuclei) reduced indefinite calls by 50%.",
     ],
   },
   {
@@ -623,6 +638,7 @@ export const entities: Entity[] = [
     group: "Benign / Precursor",
     tag: "Benign",
     site: "Oxyntic mucosa of the body and fundus.",
+    figs: ["gas-fgp-dys"],
     clinical: [
       "Among the most common gastric polyps; usually incidental in the fifth and sixth decades; female predominance.",
       "Sporadic (often PPI-associated, but a direct link is debated) or syndromic (FAP, GAPPS, MUTYH-associated polyposis).",
@@ -648,6 +664,7 @@ export const entities: Entity[] = [
     staging: [
       "PPI-associated polyps regress after stopping therapy.",
       "No reliable reports of malignant transformation in the sporadic setting; progression is exceptionally rare even in syndromes.",
+      "Dysplasia occurs in ~50% of FAP-associated FGPs but <1% of sporadic FGPs; risk of malignant transformation is negligible and no polyp surveillance is needed. FAP patients still need scheduled duodenal and periampullary surveillance (every 1–3 years).",
     ],
     differential: [
       ["Hyperplastic polyp", "Elongated, tortuous foveolae in edematous, inflamed stroma."],
@@ -752,6 +769,7 @@ export const entities: Entity[] = [
     group: "Benign / Precursor",
     tag: "Non-invasive neoplasm",
     site: "Body or fundus, in atrophic gastritis or pyloric metaplasia.",
+    figs: ["gas-pga","gas-pga-ihc"],
     clinical: [
       "Rare (~3% of non-fundic gastric epithelial polyps); mean age ~66; men = women.",
       "Often elderly women with autoimmune gastritis; also H. pylori gastritis.",
@@ -779,6 +797,7 @@ export const entities: Entity[] = [
       "High-grade dysplasia = pTis.",
       "Complete resection; local recurrence <10%.",
       "Higher risk: older age with autoimmune gastritis, large size, tubulovillous architecture, mixed phenotype.",
+      "Reported rates in lecture series: high-grade dysplasia ~51%, adenocarcinoma ~30%. Background intestinal metaplasia in ~60%; ground-glass cytoplasm; ~40% with AMAG; ~6% of FAP patients.",
     ],
     differential: [
       ["Foveolar-type adenoma", "Distinct apical neutral mucin cap."],
@@ -797,6 +816,7 @@ export const entities: Entity[] = [
     group: "Benign / Precursor",
     tag: "Indolent; invasive form = GA-FG",
     site: "Non-atrophic oxyntic mucosa of body/fundus (80%).",
+    figs: ["gas-oga"],
     clinical: [
       "Rare: prevalence 0.01–0.36% of endoscopies; OGA : GA-FG ≈ 3 : 7.",
       "Ages 60–70; slight female predominance.",
@@ -846,6 +866,7 @@ export const entities: Entity[] = [
       "~90% sporadic, ~10% familial. Risks: H. pylori, tobacco (established); EBV and processed meat (emerging). Germline CDH1 (hereditary diffuse), APC promoter 1B (GAPPS).",
       "Early: often silent. Advanced: dyspepsia, pain, weight loss, hematemesis, melena. Krukenberg tumor (ovary).",
       "Early gastric cancer: mucosa or submucosa. Advanced: muscularis propria or deeper (Borrmann 1–4, 5 = unclassifiable).",
+      "Gastric cancer is within the Lynch syndrome spectrum (MMR germline). MSI occurs in 5–10% of diffuse and 15–40% of intestinal-type tumors; about 16% of MSI tumors across sites are Lynch-related.",
     ],
     criteria: [
       "Malignant epithelial tumor with glandular differentiation.",
@@ -874,6 +895,7 @@ export const entities: Entity[] = [
       "ACRG: MSI, MSS/EMT, MSS/TP53-active, MSS/TP53-inactive.",
       "ERBB2, MMR/MSI, PD-L1 CPS, CLDN18.2 are predictive.",
       "RHOA mutations and CLDN18::ARHGAP fusions in crawling-type carcinoma.",
+      "MSI tumors: antrum, intestinal type, expanding growth, better stage-matched prognosis, multiple tumors. EBV ~10% (lymphoid stroma, fewer nodal metastases). PD-L1 is most often expressed in MSI-high and EBV-positive tumors.",
     ],
     staging: [
       "UICC TNM 9 / AJCC 9. EGJ tumors: epicenter >20 mm into the proximal stomach = gastric.",
@@ -1324,4 +1346,178 @@ export const entities: Entity[] = [
       "Crohn-associated poorly cohesive carcinoma may be diffuse without a mass: sample strictures thoroughly.",
     ],
   },
+  {
+    id: "gas-net",
+    organ: "stomach",
+    name: "Gastric Neuroendocrine Tumor (ECL-Cell; Types 1–4)",
+    group: "Malignant",
+    tag: "Well-differentiated NET; behavior by type",
+    site: "Type 1 and 2: body/fundus. Type 3 and 4: anywhere.",
+    figs: ["gas-net"],
+    clinical: [
+      "Always check the background flat mucosa: it identifies the type.",
+      "Type 1 (70–80%): autoimmune metaplastic atrophic gastritis (AMAG) with hypergastrinemia and ECL-cell hyperplasia; women, 50s–60s; multifocal; 0.5–1.0 cm; usually benign.",
+      "Type 2 (rare): MEN1 / Zollinger–Ellison with high gastrin; multifocal, ≤1.5 cm; ~30% metastasize.",
+      "Type 3 (10–15%): sporadic, solitary, one third >2 cm; men; mean age ~50; behavior depends on size and depth.",
+      "Type 4 (rare): sporadic, large, poorly differentiated; acts as high-grade carcinoma; poor prognosis.",
+    ],
+    criteria: [
+      "WHO 2019: no size criterion for \"tumor\" versus hyperplasia; neoplasia is defined by invasion into the mucosa (lamina propria or muscularis mucosae) or vascular invasion.",
+      "Use \"neuroendocrine tumor\"; avoid \"carcinoid\". Older systems: <0.5 mm hyperplasia or in situ, ≥0.5 mm NET (CAP); 0.5 mm–0.5 cm \"microcarcinoid\" (older WHO).",
+      "In AMAG most lesions are hyperplasia; if the endoscopist can see it (a nodule), report it as a tumor.",
+    ],
+    histology: [
+      "Type 1: linear and nodular ECL-cell hyperplasia progressing to small intramucosal nests and trabeculae; background of oxyntic atrophy, intestinal and pyloric metaplasia, low-lying lymphocytic inflammation.",
+      "Well-differentiated G1: uniform round nuclei with salt-and-pepper chromatin, rare mitoses.",
+      "Stage by depth: example nodule 1.2 cm invading submucosa = pT2 (AJCC 8).",
+    ],
+    ihc: [
+      "Chromogranin A highlights ECL-cell hyperplasia and tumor.",
+      "Gastrin IHC distinguishes antrum (band of G cells) from corpus (no G cells); helps when site is unlabeled.",
+    ],
+    molecular: ["Type 2: MEN1. Types 1 and 3: no routine molecular testing."],
+    staging: [
+      "Type 1: negligible nodal or distant metastasis; endoscopic resection is adequate when feasible; continued surveillance for dysplasia and adenocarcinoma in AMAG.",
+      "Type 2: ~30% metastasize. Type 3: staged like carcinoma when large or deeply invasive; metastases common. Type 4: poor prognosis.",
+      "AMAG surveillance: no consensus; every 3 years if extensive atrophy (MAPS/AGA).",
+    ],
+    differential: [
+      ["ECL-cell hyperplasia", "Linear or nodular proliferation without invasion; typical background AMAG."],
+      ["Oxyntic gland adenoma", "Chromogranin A negative; MUC6 and pepsinogen I positive."],
+      ["Neuroendocrine carcinoma (type 4)", "High-grade morphology, necrosis, high Ki-67."],
+    ],
+    pitfalls: [
+      "Missing the background AMAG changes leads to mistyping.",
+      "Intestinal metaplasia limited to the corpus should prompt a gastrin stain and the full AMAG constellation.",
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Figures (numbered by order here)                                     */
+/* ------------------------------------------------------------------ */
+
+export type Fig = { id: string; file: string; caption: string };
+
+export const figures: Fig[] = [
+  { id: "bar-goblet", file: "t01_goblet.jpg", caption: "Foveolar cells (\"fake goblets\", top) versus real goblet cells (bottom), H&E and PAS/AB. Foveolar mucin is PAS-positive and Alcian blue-negative; true goblet cells are Alcian blue-positive." },
+  { id: "bar-nfd", file: "t02_nfd.jpg", caption: "Barrett mucosa, negative for dysplasia: surface maturation, small bland nuclei, preserved polarity. Circle marks a normal basal nuclear position." },
+  { id: "bar-lgd", file: "t03_lgd.jpg", caption: "Barrett mucosa, low-grade dysplasia: abrupt transition, loss of surface maturation, enlarged hyperchromatic nuclei." },
+  { id: "bar-hgd", file: "t04_hgd.jpg", caption: "Barrett mucosa, high-grade dysplasia: marked nuclear atypia with loss of polarity." },
+  { id: "bar-imc", file: "t05_imc.jpg", caption: "Intramucosal adenocarcinoma in Barrett mucosa (pT1a): crowded, back-to-back glands within the lamina propria." },
+  { id: "bar-bcd", file: "t06_bcd.jpg", caption: "Basal crypt dysplasia in Barrett mucosa: atypia confined to the base (bracket). Barrett is normally dark; true basal crypt dysplasia is distinct." },
+  { id: "bar-p53null", file: "t07_p53null.jpg", caption: "Intramucosal carcinoma in Barrett with p53 null phenotype (complete loss). Absent p53 staining does not exclude dysplasia." },
+  { id: "emr-dupmm", file: "t08_dupmm.jpg", caption: "Endoscopic mucosal resection with duplicated muscularis mucosae: tumor between the two layers is still mucosal (pT1a); submucosa begins beneath the original muscularis mucosae." },
+  { id: "msi-surface", file: "t09_msi_surface.jpg", caption: "Gastric adenocarcinoma in a Lynch syndrome patient (MSH2/MSH6 lost): tumor with surface dysplasia / cancerization." },
+  { id: "her2-3", file: "t10_her2_3.jpg", caption: "HER2 3+ gastric adenocarcinoma: strong complete, basolateral, or lateral membranous staining, visible at low magnification." },
+  { id: "her2-neg", file: "t11_her2_neg.jpg", caption: "HER2 negative: 1+ (faint, partial membrane) and 0 (no reactivity), high power." },
+  { id: "pdl1", file: "t12_pdl1.jpg", caption: "PD-L1 (22C3): membranous staining in tumor cells and granular staining in inflammatory cells both count toward the combined positive score (CPS)." },
+  { id: "eber", file: "t13_eber.jpg", caption: "EBER in situ hybridization: negative tumor (left) and positive nuclear signal in tumor cells (right)." },
+  { id: "gas-intest", file: "t14_intest.jpg", caption: "Intestinal-type gastric adenoma: surface adenomatous change, smooth cytoplasm, goblet cells, unremarkable deep glands." },
+  { id: "gas-foveolar", file: "t15_foveolar.jpg", caption: "Foveolar-type gastric adenoma: surface adenomatous change with a foveolar mucin cap; deep glands unremarkable." },
+  { id: "gas-fgp-dys", file: "t19_fgp.jpg", caption: "Dysplastic fundic gland polyp: surface adenomatous change over a background fundic gland polyp (low-grade dysplasia)." },
+  { id: "gas-pga", file: "t16_pga.jpg", caption: "Pyloric gland adenoma: closely packed tubules with a bland monolayer of cells and ground-glass cytoplasm (left); conventional low-grade dysplasia for comparison (right)." },
+  { id: "gas-pga-ihc", file: "t17_pga_ihc.jpg", caption: "Pyloric gland adenoma: MUC5AC (foveolar) and MUC6 (pyloric) positive; MUC2 and CDX2 negative." },
+  { id: "gas-oga", file: "t18_oxyntic.jpg", caption: "Oxyntic gland neoplasm: oxyntic glands and chief cells, smooth muscle wisps, no desmoplasia." },
+  { id: "gas-net", file: "t20_net.jpg", caption: "Type 1 gastric NET (case): endoscopic nodule, chromogranin-positive neoplasm, body-type mucosa confirmed by gastrin stain, well-differentiated G1 cytology, 1.2 cm (pT2)." },
+];
+
+/* ------------------------------------------------------------------ */
+/* Lecture-derived panels                                               */
+/* ------------------------------------------------------------------ */
+
+export const barrettGrading = {
+  head: ["Category", "Key features", "Management (ACG 2016)", "Estimated progression"],
+  rows: [
+    ["Negative for dysplasia", "Surface maturation, abundant lamina propria, small bland nuclei, polarity intact", "Follow-up in 3–5 years", "0.2–0.5% per year"],
+    ["Indefinite", "Neither definitely dysplastic nor reactive; confounding inflammation (3–5% of cases)", "Repeat after acid-suppression optimization in 3–6 months; if again indefinite, 12 months", "Unclear"],
+    ["Low-grade dysplasia", "No surface maturation, abrupt transition, larger hyperchromatic nuclei, +/− pseudostratification, polarity intact", "Expert confirmation; ablation preferred over 12-month surveillance; then every 6 months in year 1, annually", "0.7% per year"],
+    ["High-grade dysplasia", "Low-grade features plus loss of polarity; atypia out of proportion to inflammation", "Expert confirmation; ablation; every 3 months year 1, every 6 months year 2, then annually", "~7% per year"],
+    ["Intramucosal carcinoma (pT1a)", "High-grade features plus luminal necrosis, back-to-back glands, or prominent nucleoli", "Endoscopic therapy if well differentiated with no lymphovascular invasion; same follow-up schedule", "Higher; treated as cancer"],
+  ],
+};
+
+export const barrettPearls = [
+  "Definition (US): endoscopic columnar mucosa ≥1 cm above the gastric folds plus goblet cells. Specialized intestinal metaplasia of the EGJ is used for segments <1 cm.",
+  "Report goblet cells on H&E; Alcian blue/PAS adds little. Complete versus incomplete intestinal metaplasia need not be reported.",
+  "Fake goblets: foveolar cells with distended mucin vacuoles. Multilayered epithelium has squamous and intestinal features, is not reported, and can mimic Barrett or dysplasia.",
+  "Scan at low and medium power; non-dysplastic Barrett is darker near squamous mucosa, so raise the dysplasia threshold at the junction.",
+  "Dysplasia is distinct from its surroundings with abrupt transitions; non-dysplastic Barrett shows the orderly four-line pattern.",
+  "Other findings to check on every Barrett biopsy: Helicobacter, eosinophilia, candida, and other usual suspects.",
+  "Any dysplasia needs review by two pathologists, at least one with GI expertise (poor interobserver agreement).",
+  "No ancillary study is endorsed by ACG for routine use; deeper levels, p53, and a second opinion are the practical tools.",
+];
+
+export const emrSteps = [
+  "Step 1: Identify the layers (epithelium, lamina propria, muscularis mucosae, submucosa). Beware a duplicated muscularis mucosae: pT1a includes the space between the two layers.",
+  "Submucosal landmarks: tissue beneath the original muscularis mucosae, large-caliber vessels, submucosal glands.",
+  "Step 2: Identify the margins (lateral and deep). EMR artifacts distort the planes, so do not assume an ideal specimen.",
+  "Step 3: Assess Barrett, grade of dysplasia, and invasion.",
+  "Step 4: Evaluate lateral and deep margins.",
+  "Step 5: Look for the second diagnosis (e.g., Helicobacter, eosinophilia, foreign material).",
+  "Submucosal lifting agents (e.g., Eleview, Orise) can mimic mucin or amyloid; see the non-tumor page for images.",
+  "Sample report: \"Esophagus, EMR: high-grade dysplasia in Barrett esophagus; negative for invasion; all margins uninvolved.\"",
+];
+
+export const gastricHer2 = {
+  head: ["Feature", "Gastric / GEJ cancer", "Breast cancer"],
+  rows: [
+    ["Scoring extent", "Biopsy: cluster of ≥5 cells. Resection: ≥10% of cells", ">10% of cells"],
+    ["Staining pattern", "Membranous staining counts; completeness not required (often lateral or basolateral)", "Complete circumferential membranous staining"],
+    ["Positivity", "~22% overall; intestinal > diffuse; GEJ > gastric", "15–25% (ductal, grade 2/3)"],
+    ["Heterogeneity", "Common (5–50%): test the lowest grade, strongest staining area", "Less common"],
+    ["Testing algorithm", "IHC first; ISH when IHC 2+", "IHC and ISH comparable"],
+    ["Biopsies", "Minimum 5, ideally 6–8 fragments; biopsy, resection, primary, or metastasis all acceptable (repeat if 0/1+/2+ ISH-negative biopsy and resection available)", "—"],
+  ],
+};
+
+export const gastricBiomarkers = [
+  "HER2: scores 0 and 1+ negative, 2+ equivocal (reflex ISH), 3+ positive. Trastuzumab plus chemotherapy improved survival in HER2-positive advanced disease (ToGA, 11.1 versus 13.8 months).",
+  "Use the CAP template; specify antibody and probes; IHC then ISH if 2+.",
+  "PD-L1 (22C3): qualitative IHC at 20×, at least 100 viable tumor cells, combined positive score = (PD-L1 tumor cells + lymphocytes + macrophages) / viable tumor cells × 100. CPS ≥1 = expression.",
+  "PD-L1 counts membranous tumor staining and membranous/cytoplasmic staining in tumor-associated mononuclear inflammatory cells. Ignore nuclear staining, fibroblasts, muscle, and benign epithelium.",
+  "MMR / MSI: test advanced, metastatic, or recurrent disease, and anyone who is a PD-1 inhibitor candidate. Loss of MSH2/MSH6 prompts Lynch evaluation.",
+  "EBV: ~10%, EBER in situ hybridization; lymphoid stroma, fewer nodal metastases, better prognosis; frequent PD-L1 expression.",
+  "Checkpoint inhibition works best in PD-L1-positive, MSI-high, EBV-positive, or high tumor mutational burden tumors.",
+];
+
+export const familialGastric = [
+  "Lynch syndrome (MLH1, MSH2, MSH6, PMS2): 2–4% of colorectal cancers; autosomal dominant; extracolonic cancers include stomach.",
+  "Hereditary diffuse gastric cancer: CDH1 (E-cadherin) or CTNNA1; up to 80% risk by age 80; up to 50% risk of lobular breast cancer in women.",
+  "APC-associated polyposis: FAP and attenuated FAP; GAPPS (gastric adenocarcinoma and proximal polyposis of the stomach; APC promoter 1B).",
+  "Others: Li–Fraumeni, Peutz–Jeghers, juvenile polyposis, PTEN hamartoma syndrome, BRCA1/2.",
+];
+
+export const gastricAdenomaCompare = {
+  head: ["Feature", "Intestinal-type adenoma", "Foveolar-type adenoma", "Pyloric gland adenoma", "Oxyntic gland neoplasm"],
+  rows: [
+    ["Surface adenomatous change", "Yes", "Yes", "+/−", "No"],
+    ["Deep gland architecture", "Nonspecific", "Nonspecific", "Closely packed tubules", "Deep cords and clusters"],
+    ["Cytoplasm", "Goblet cells, smooth cytoplasm", "Foveolar mucin cap", "Monolayer of cuboidal or columnar cells; ground-glass cytoplasm", "Oxyntic and chief cells"],
+    ["Clues around the lesion", "Gastritis, intestinal metaplasia (virtually 100%)", "Fundic gland polyps (FAP)", "Gastritis; intestinal metaplasia 60%", "Smooth muscle wisps; no desmoplasia"],
+    ["Size", "<2 cm", "<1 cm", "1–2 cm", "0.2–0.8 cm"],
+    ["Location", "Antrum > body/fundus", "Body/fundus > antrum", "Body", "Fundus and cardia"],
+    ["Mean age / sex", "60s; M >> F (3:1)", "40s; F = M", "70s; F >> M (3:1)", "60s; F = M"],
+    ["High-grade dysplasia / carcinoma", "44% / 24%", "Low risk (<1% carcinoma)", "51% / 12–30%", "Biologically benign (gastric adenocarcinoma of fundic gland type: low malignant potential)"],
+    ["Associations", "H. pylori (42%), EMAG (52%), AMAG (19%)", "FAP (70%)", "AMAG (40%); FAP (6%)", "—"],
+    ["IHC", "MUC2+, CDX2+; MUC5AC−, MUC6−", "MUC5AC+; MUC6−, MUC2−", "MUC5AC+, MUC6+; MUC2−, CDX2−", "MUC6+; MUC5AC−, MUC2−, CDX2−"],
+  ],
+};
+
+export const gastricNetTable = {
+  head: ["Feature", "Type 1", "Type 2", "Type 3", "Type 4"],
+  rows: [
+    ["Frequency", "70–80%", "Rare", "10–15%", "Rare"],
+    ["Focality / size", "Multifocal; 0.5–1.0 cm", "Multifocal; ≤1.5 cm", "Solitary; variable (one third >2 cm)", "Solitary; large, bulky"],
+    ["Setting", "AMAG; high gastrin; achlorhydria", "MEN1; Zollinger–Ellison", "Sporadic", "Sporadic"],
+    ["Behavior", "Usually benign", "~30% metastasize", "Depends on size and depth; metastases common", "Poorly differentiated; high-grade carcinoma"],
+    ["Demographics", "F >> M; 50s–60s", "M = F; mean age 50", "M > F; mean age 65", "M > F"],
+  ],
+};
+
+export const amagWorkup = [
+  "Ask: is intestinal metaplasia antral or corporal? If unclear, gastrin IHC (antrum = band of G cells; corpus = none or spotty).",
+  "Corporal-limited disease: look for the AMAG constellation: oxyntic gland atrophy, intestinal and pyloric metaplasia, low-lying lymphocytic inflammation, linear or nodular ECL-cell hyperplasia (chromogranin).",
+  "The antrum is often normal or mildly reactive, with minimal inflammation. H. pylori gastritis, in contrast, shows superficial plasmacytic inflammation.",
+  "AMAG consequences: ECL hyperplasia and NET, small intestinal bacterial overgrowth, pernicious anemia (loss of intrinsic factor), and intestinal metaplasia leading to dysplasia and carcinoma.",
 ];

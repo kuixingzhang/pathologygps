@@ -18,11 +18,54 @@ import {
   smallAncillary,
   smallSites,
   smallChecklist,
+  figures,
+  barrettGrading,
+  barrettPearls,
+  emrSteps,
+  gastricHer2,
+  gastricBiomarkers,
+  familialGastric,
+  gastricAdenomaCompare,
+  gastricNetTable,
+  amagWorkup,
   type Entity,
   type OrganId,
 } from "./data";
 
 const GROUPS = ["All", "Benign / Precursor", "Malignant"] as const;
+
+const IMG_BASE = "/images/upper-gi/";
+const figNo = (id: string) => figures.findIndex((f) => f.id === id) + 1;
+
+function Figs({ ids }: { ids: string[] }) {
+  const list = ids
+    .map((id) => figures.find((f) => f.id === id))
+    .filter((f): f is NonNullable<typeof f> => Boolean(f));
+  if (!list.length) return null;
+  return (
+    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      {list.map((f) => (
+        <figure
+          key={f.id}
+          className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+        >
+          <a href={IMG_BASE + f.file} target="_blank" rel="noreferrer">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={IMG_BASE + f.file}
+              alt={f.caption}
+              loading="lazy"
+              className="w-full bg-slate-50 object-contain"
+            />
+          </a>
+          <figcaption className="border-t border-slate-100 p-3 text-xs leading-5 text-slate-600">
+            <b className="text-slate-900">Figure {figNo(f.id)}.</b> {f.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -226,6 +269,12 @@ function EntityCard({
               </table>
             </div>
           </div>
+          {entity.figs && entity.figs.length > 0 && (
+            <div className="lg:col-span-2">
+              <SubHead first>Representative images</SubHead>
+              <Figs ids={entity.figs} />
+            </div>
+          )}
           {entity.pitfalls.length > 0 && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 lg:col-span-2">
               <h4 className="mb-2 text-sm font-bold text-amber-950">
@@ -519,7 +568,20 @@ export default function UpperGiTumorsPage() {
               <PairTable rows={esophagusAncillary} />
             </Panel>
           </div>
+          <div className="grid gap-5 lg:grid-cols-2">
+            <Panel title="Barrett esophagus: definition and practical pearls">
+              <Bullets items={barrettPearls} />
+              <Figs ids={["bar-goblet"]} />
+            </Panel>
+            <Panel title="Barrett dysplasia: grade, management, and progression">
+              <GridTable head={barrettGrading.head} rows={barrettGrading.rows} />
+            </Panel>
+          </div>
           {renderEntities("esophagus")}
+          <Panel title="Endoscopic mucosal resection: step-wise reporting">
+            <Bullets items={emrSteps} />
+            <Figs ids={["emr-dupmm"]} />
+          </Panel>
           <Panel title="High-stakes comparison: squamous versus glandular neoplasia">
             <GridTable head={esophagusCompare.head} rows={esophagusCompare.rows} />
           </Panel>
@@ -545,7 +607,39 @@ export default function UpperGiTumorsPage() {
               <PairTable rows={stomachAncillary} />
             </Panel>
           </div>
+          <div className="grid gap-5 lg:grid-cols-2">
+            <Panel title="Familial gastric cancer syndromes">
+              <Bullets items={familialGastric} />
+            </Panel>
+            <Panel title="Biomarkers in gastric and GEJ adenocarcinoma">
+              <Bullets items={gastricBiomarkers} />
+            </Panel>
+          </div>
+          <Panel title="HER2 interpretation: gastric versus breast">
+            <GridTable head={gastricHer2.head} rows={gastricHer2.rows} />
+            <Figs ids={["msi-surface", "her2-3", "her2-neg", "pdl1", "eber"]} />
+          </Panel>
+          <Panel title="Adenomatous gastric polyps: stepwise classification">
+            <p className="mb-3 text-sm text-slate-600">
+              Step 1 surface adenomatous change; step 2 deep gland architecture; step 3
+              cytoplasmic qualities (goblet cells, mucin cap, ground glass); step 4
+              surrounding clues (smooth muscle, background fundic gland polyps).
+            </p>
+            <GridTable
+              head={gastricAdenomaCompare.head}
+              rows={gastricAdenomaCompare.rows}
+            />
+            <Figs ids={["gas-intest", "gas-foveolar"]} />
+          </Panel>
           {renderEntities("stomach")}
+          <div className="grid gap-5 lg:grid-cols-2">
+            <Panel title="Gastric neuroendocrine tumors: types compared">
+              <GridTable head={gastricNetTable.head} rows={gastricNetTable.rows} />
+            </Panel>
+            <Panel title="Recognizing autoimmune metaplastic atrophic gastritis (AMAG)">
+              <Bullets items={amagWorkup} />
+            </Panel>
+          </div>
           <Panel title="Key distinction: precursor lesion versus invasive carcinoma">
             <GridTable head={stomachCompare.head} rows={stomachCompare.rows} />
           </Panel>
@@ -579,7 +673,9 @@ export default function UpperGiTumorsPage() {
 
         <footer className="border-t border-slate-200 py-5 text-xs leading-5 text-slate-500">
           <b className="text-slate-700">Scope note:</b> Based on the supplied WHO
-          digestive system tumor source text. Ancillary findings should be interpreted with
+          digestive system tumor source text and the SC46 short course
+          &quot;Getting the Upper Hand on Upper GI&quot; (lecture slides, Parts A to C),
+          including the figures. Ancillary findings should be interpreted with
           morphology, anatomic site, clinical context, and appropriate controls. This
           page is a diagnostic aid and does not replace adequate sampling or
           multidisciplinary correlation.

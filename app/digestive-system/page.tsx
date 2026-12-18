@@ -18,6 +18,10 @@ export default function DigestiveSystemDirectoryPage() {
               title: "Lower GI Tumors (Colon and Rectum, Appendix, Anal Canal)",
               href: "/digestive-system/gi/lower-gi",
             },
+            {
+              title: "Upper GI Non-Tumor (Inflammatory, Injury, Foreign Material)",
+              href: "/digestive-system/gi/upper-gi-non-tumor",
+            },
           ],
         },
         {
