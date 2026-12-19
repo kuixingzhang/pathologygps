@@ -28,7 +28,7 @@ function Figs({ ids }: { ids: string[] }) {
     .filter((f): f is NonNullable<typeof f> => Boolean(f));
   if (!list.length) return null;
   return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {list.map((f) => (
         <figure
           key={f.id}
@@ -158,7 +158,7 @@ function CatHeading({
   count: number;
 }) {
   return (
-    <div id={id} className="scroll-mt-24">
+    <div id={id} className="scroll-mt-28 md:scroll-mt-24">
       <div className="flex items-center gap-4 border-b-2 border-teal-600 pb-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-xl font-bold text-white">
           {n}
@@ -185,7 +185,7 @@ function CatHeading({
 function Ref_adipocytic() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="Behavior categories are not histologic grade">
             <div className="space-y-3 text-sm leading-6 text-slate-700">
               <p>
@@ -318,7 +318,7 @@ function Ref_adipocytic() {
 function Ref_fibrohist() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="Behavior categories">
             <div className="space-y-3 text-sm leading-6 text-slate-700">
               <p>
@@ -457,7 +457,7 @@ function Ref_vascular() {
   return (
     <>
         <Panel title="High-yield molecular associations">
-          <div className="grid gap-2 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             {[
               [
                 "Venous malformations",
@@ -499,7 +499,7 @@ function Ref_vascular() {
 function Ref_pericytic() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="Behavior categories">
             <div className="space-y-3 text-sm leading-6 text-slate-700">
               <p>
@@ -627,7 +627,7 @@ function Ref_pericytic() {
 function Ref_muscle() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="High-yield classification">
             <div className="space-y-3 text-sm leading-6 text-slate-700">
               <p>
@@ -691,7 +691,7 @@ function Ref_muscle() {
           </Panel>
         </div>
         <Panel title="Practical sign-out checklist">
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <Bullets
               items={[
                 "Document exact anatomic site, depth, size, and relationship to vessel, organ, mucosal surface, or skeletal muscle.",
@@ -717,7 +717,7 @@ function Ref_muscle() {
 function Ref_gist() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="High-yield diagnostic criteria">
             <Bullets
               items={[
@@ -846,7 +846,7 @@ function Ref_gist() {
 function Ref_nerve() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="High-yield diagnostic criteria">
             <Bullets
               items={[
@@ -989,7 +989,7 @@ function Ref_nerve() {
 function Ref_chondro() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="High-yield essential diagnostic criteria">
             <Bullets
               items={[
@@ -1130,7 +1130,7 @@ function Ref_chondro() {
 function Ref_uncertain() {
   return (
     <>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Panel title="High-yield diagnostic principles">
             <Bullets
               items={[
@@ -1410,7 +1410,7 @@ function EntityCard({
   return (
     <article
       id={entity.id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="scroll-mt-28 md:scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
     >
       <button
         type="button"
@@ -1450,7 +1450,7 @@ function EntityCard({
       </button>
 
       {isOpen && (
-        <div className="grid gap-6 border-t border-slate-100 p-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 border-t border-slate-100 p-5 lg:grid-cols-2">
           <div>
             {entity.definition && (
               <>
@@ -1621,22 +1621,22 @@ export default function SoftTissueTumorsPage() {
 
       <nav
         aria-label="Jump to section"
-        className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur"
+        className="sticky top-[58px] z-20 border-b border-slate-200 bg-white/95 backdrop-blur md:top-0"
       >
-        <div className="mx-auto grid max-w-7xl gap-2 px-5 py-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-3 py-2 md:grid md:grid-cols-3 md:gap-2 md:overflow-visible md:px-5 md:py-3 lg:grid-cols-4 xl:grid-cols-6">
           {cats.map((c) => (
             <a
               key={c.id}
               href={`#${c.id}`}
               title={c.label}
-              className="group flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 transition hover:border-teal-700 hover:bg-teal-700"
+              className="group flex shrink-0 items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 transition hover:border-teal-700 hover:bg-teal-700 md:shrink md:gap-2 md:rounded-xl md:px-3 md:py-2"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold text-white group-hover:bg-white group-hover:text-teal-800">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-teal-700 text-[10px] font-bold text-white group-hover:bg-white group-hover:text-teal-800 md:h-7 md:w-7 md:rounded-lg md:text-xs">
                 {c.n}
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-bold text-teal-900 group-hover:text-white">{c.label}</span>
-                <span className="block text-[11px] text-teal-800/80 group-hover:text-teal-50">
+                <span className="block whitespace-nowrap text-xs font-bold text-teal-900 group-hover:text-white md:truncate md:text-sm">{c.label}</span>
+                <span className="hidden text-[11px] text-teal-800/80 group-hover:text-teal-50 md:block">
                   {countOf(c.id)} entities
                 </span>
               </span>
@@ -1654,7 +1654,7 @@ export default function SoftTissueTumorsPage() {
             </h2>
             <p className="mt-1 text-sm text-slate-500">Click an entity name to open its full profile below.</p>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {cats.map((c) => {
               const list = entities.filter((e) => e.cat === c.id);
               return (
@@ -1760,7 +1760,7 @@ export default function SoftTissueTumorsPage() {
               </details>
               {renderEntities(c.id)}
               {c.id === "chondro" && (
-                <div className="grid gap-5 lg:grid-cols-2">
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                   <Panel title="Lecture mimics: digital osteochondromatous lesions">
                     <Bullets
                       items={[
