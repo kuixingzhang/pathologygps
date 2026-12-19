@@ -20,8 +20,8 @@ export default function DigestiveSystemDirectoryPage() {
             },
             {
               title:
-                "Upper GI Non-Neoplastic (Inflammatory, Injury, Foreign Material)",
-              href: "/digestive-system/gi/upper-gi-non-neoplastic",
+                "GI Non-Neoplastic (Inflammatory, Injury, Foreign Material)",
+              href: "/digestive-system/gi/gi-non-neoplastic",
             },
           ],
         },
