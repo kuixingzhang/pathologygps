@@ -63,6 +63,7 @@ export const glance: Record<OrganId, string[]> = {
     "Histologic patterns have thresholds: mucinous and signet-ring >50%, medullary >50% solid, micropapillary ≥5%, adenoma-like >50% of invasion.",
     "Grade by gland formation only (two tiers). High-grade = a focus of ≥0.196 mm² without glands. Cribriform = glandular. No grade after neoadjuvant therapy.",
     "Report budding, poorly differentiated clusters, LVI, EMVI, PNI, margins (CRM ≤1 mm = positive), deposits, and nodes. Test MMR/MSI in every CRC; RAS and BRAF in advanced disease.",
+    "CAP/AJCC 8 essentials with images (pT4a, venous invasion, tumor deposits, budding, ITC, regression grade), MMR IHC interpretation, HER2 criteria, and IBD dysplasia grading are in panels after the entity cards.",
   ],
   appendix: [
     "Mucinous lesions form a ladder: mucinous adenoma (intact muscularis mucosae) → LAMN → HAMN (≥10% high-grade cells) → mucinous adenocarcinoma (destructive invasion).",
@@ -71,6 +72,7 @@ export const glance: Record<OrganId, string[]> = {
     "Serrated lesions: do not diagnose on circumferential post-inflammatory hyperplasia (goblet-rich, Paneth cells, lamina propria).",
     "Goblet cell adenocarcinoma: amphicrine-like, goblet-like and neuroendocrine/Paneth-like cells admixed. Three-tier grade by proportion; staged as adenocarcinoma.",
     "Peritoneal mucin: record acellular (pM1a) vs cellular (pM1b); grade drives outcome.",
+    "LAMN, HAMN, and appendiceal serrated lesions are compared feature by feature in the histology table below; benign mimics include ruptured diverticulum and endometriosis with intestinal metaplasia.",
   ],
   "anal-canal": [
     "Anatomy decides the diagnosis: columnar (upper), transitional (transformation zone, HPV-susceptible), nonkeratinizing squamous (lower). Dentate line separates lymph drainage.",
@@ -1079,6 +1081,53 @@ export const entities: Entity[] = [
     ],
   },
 
+  {
+      "id": "app-mimics",
+      "organ": "appendix",
+      "name": "Mimics of Mucinous Neoplasms (Ruptured Diverticulum, Endometriosis)",
+      "group": "Tumor-like",
+      "tag": "Benign mimics; lecture addition",
+      "site": "Appendix and periappendiceal tissue.",
+      "clinical": [
+          "Ruptured appendiceal diverticula: 11 cases initially misdiagnosed as mucinous neoplasms; none progressed to pseudomyxoma peritonei on long-term follow-up (Reetesh Pai, citing Hsu 2009)",
+          "Endometriosis with intestinal metaplasia can produce copious extracellular mucin; no patient progressed to pseudomyxoma peritonei (Reetesh Pai, citing Misdraji 2014)"
+      ],
+      "criteria": [
+          "Mucin or mucin-rich epithelium without the epithelial atypia and mural remodeling that define LAMN",
+          "Search the sections for the diverticulum or for conventional endometriosis (Reetesh Pai)"
+      ],
+      "histology": [
+          "Ruptured diverticulum: mucosal hyperplasia in most cases; rare non-neoplastic epithelium may lie within extra-appendiceal mucin",
+          "Endometriosis with intestinal metaplasia: intestinal-type, mucin-rich epithelium with copious extracellular mucin; areas of conventional endometriosis are almost always present",
+          "Acute appendicitis with mucosal hyperplasia can also mimic a mucinous neoplasm (see the comparison table)"
+      ],
+      "ihc": [
+          "ER and CDX2 immunostains help separate endometrial-type from intestinal-type epithelium (Reetesh Pai)"
+      ],
+      "molecular": [],
+      "staging": [
+          "Not staged; benign. No progression to pseudomyxoma peritonei in the cited series."
+      ],
+      "differential": [
+          [
+              "LAMN / HAMN",
+              "Atypical mucinous epithelium with loss of lamina propria and muscularis mucosae, pushing growth, or mural fibrosis"
+          ],
+          [
+              "Post-inflammatory mucosal hyperplasia",
+              "Goblet-rich, Paneth cells, preserved lamina propria and inflammation"
+          ],
+          [
+              "Mucinous adenocarcinoma",
+              "Destructive infiltrative glands or cellular mucin pools with desmoplasia"
+          ]
+      ],
+      "pitfalls": [
+          "Do not diagnose a mucinous neoplasm from extra-appendiceal mucin with benign epithelium alone",
+          "Sample the wall thoroughly for the diverticulum or for endometriosis"
+      ]
+  },
+
   /* ============================ ANAL CANAL =========================== */
   {
     id: "anal-sil",
@@ -1356,4 +1405,958 @@ export const entities: Entity[] = [
     ],
     pitfalls: ["Glands at an unusual site are not malignant by themselves."],
   },
+];
+
+/* ------------------------------------------------------------------ */
+/* Lecture additions (Pai lectures)                                     */
+/* ------------------------------------------------------------------ */
+
+export type Fig = { id: string; file: string; caption: string; credit: string };
+export const figures: Fig[] = [
+  {
+    "id": "lamn-circ",
+    "file": "lamn-circ.jpg",
+    "caption": "LAMN: circumferential involvement of the appendiceal wall by mucinous epithelium.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 7."
+  },
+  {
+    "id": "lamn-loss",
+    "file": "lamn-loss.jpg",
+    "caption": "LAMN: loss of lamina propria and muscularis mucosae with submucosal fibrosis.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 8."
+  },
+  {
+    "id": "lamn-arch",
+    "file": "lamn-arch.jpg",
+    "caption": "LAMN epithelial architecture, top to bottom: villous, undulating, and flattened.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 9-11."
+  },
+  {
+    "id": "lamn-div",
+    "file": "lamn-div.jpg",
+    "caption": "LAMN: diverticulum-like growth.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 12."
+  },
+  {
+    "id": "lamn-acell",
+    "file": "lamn-acell.jpg",
+    "caption": "LAMN: acellular mucin on the visceral peritoneal surface.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 13."
+  },
+  {
+    "id": "hamn-low",
+    "file": "hamn-low.jpg",
+    "caption": "HAMN: low-power features are those of LAMN.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 15."
+  },
+  {
+    "id": "hamn-cyto",
+    "file": "hamn-cyto.jpg",
+    "caption": "HAMN: high-grade cytologic features (nuclear enlargement and stratification, loss of polarity, prominent nucleoli).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 16-17."
+  },
+  {
+    "id": "ssl-nodys",
+    "file": "ssl-nodys.jpg",
+    "caption": "Appendiceal serrated polyp/lesion without dysplasia: prominent luminal sawtooth infolding, confined to the mucosa with lamina propria and muscularis mucosae retained.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 21-22."
+  },
+  {
+    "id": "ssl-lgd",
+    "file": "ssl-lgd.jpg",
+    "caption": "Serrated polyp/lesion with low-grade dysplasia resembling a traditional serrated adenoma.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 23."
+  },
+  {
+    "id": "mimic-div",
+    "file": "mimic-div.jpg",
+    "caption": "Ruptured appendiceal diverticulum: mucin dissecting the wall and extending outside the appendix, with mucosal hyperplasia.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 25-26. Slide cites Hsu M et al. Am J Surg Pathol 2009;33:1515."
+  },
+  {
+    "id": "mimic-div-epi",
+    "file": "mimic-div-epi.jpg",
+    "caption": "Ruptured diverticulum: rare non-neoplastic epithelium within extra-appendiceal mucin.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 27."
+  },
+  {
+    "id": "mimic-endo",
+    "file": "mimic-endo.jpg",
+    "caption": "Endometriosis with intestinal metaplasia and extracellular mucin mimicking LAMN.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 29-30. Slide cites Misdraji J et al. Am J Surg Pathol 2014;38:698."
+  },
+  {
+    "id": "mimic-endo-ihc",
+    "file": "mimic-endo-ihc.jpg",
+    "caption": "Endometriosis with intestinal metaplasia: ER (top) and CDX2 (bottom) immunostains.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 31."
+  },
+  {
+    "id": "conv-villous",
+    "file": "conv-villous.jpg",
+    "caption": "Conventional (colorectal-type) villous adenoma of the appendix.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 32."
+  },
+  {
+    "id": "g2-a",
+    "file": "g2-a.jpg",
+    "caption": "Mucinous adenocarcinoma, moderately differentiated (G2): low-power view.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 57."
+  },
+  {
+    "id": "g2-b",
+    "file": "g2-b.jpg",
+    "caption": "Mucinous adenocarcinoma, moderately differentiated (G2): neoplastic glands in mucin pools with high-grade cytology.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 58."
+  },
+  {
+    "id": "g2-c",
+    "file": "g2-c.jpg",
+    "caption": "Mucinous adenocarcinoma, moderately differentiated (G2): wall involvement (left) and infiltrating high-grade glands (right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 59-60."
+  },
+  {
+    "id": "g3",
+    "file": "g3.jpg",
+    "caption": "Signet ring cell carcinoma (more than 50% signet ring cells), poorly differentiated (G3).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 61-62."
+  },
+  {
+    "id": "cyto",
+    "file": "cyto.jpg",
+    "caption": "Cytologic grade in peritoneal disease: low grade (G1, left) versus high grade (G2, middle and right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 67."
+  },
+  {
+    "id": "heterog",
+    "file": "heterog.jpg",
+    "caption": "Grade heterogeneity: low-grade and high-grade epithelium can coexist in one tumor (three fields).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 68-69."
+  },
+  {
+    "id": "mucin-pool",
+    "file": "mucin-pool.jpg",
+    "caption": "\"Small cellular mucin pool\" pattern of invasion (left), shown with diffuse high-grade cytology (right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 73-74."
+  },
+  {
+    "id": "inv-glands",
+    "file": "inv-glands.jpg",
+    "caption": "Infiltrating glands (left) and cribriform growth (right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 75-76."
+  },
+  {
+    "id": "not-inv",
+    "file": "not-inv.jpg",
+    "caption": "Isolated glands in stroma with bland cytology are not invasion; best classified as low grade (G1).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 77."
+  },
+  {
+    "id": "organ-inv",
+    "file": "organ-inv.jpg",
+    "caption": "Organ involvement: infiltrative invasion (left) versus pushing growth, which is not invasion (right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 78-79."
+  },
+  {
+    "id": "gcc-low",
+    "file": "gcc-low.jpg",
+    "caption": "Goblet cell adenocarcinoma, low grade: nests and tubules of goblet-like cells with low-grade nuclei.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 83-84."
+  },
+  {
+    "id": "gcc-low2",
+    "file": "gcc-low2.jpg",
+    "caption": "Low-grade goblet cell adenocarcinoma: C-shaped gland within mucin (left) and tubules with oncocytic cytoplasm (right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 85. Slide cites Yozu M et al. Am J Surg Pathol 2018;42:898-910."
+  },
+  {
+    "id": "gcc-high1",
+    "file": "gcc-high1.jpg",
+    "caption": "High-grade features: single infiltrating cells (top), single infiltrating signet ring-like cells (bottom left), and large groups of signet ring-like cells (bottom right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 87-89."
+  },
+  {
+    "id": "gcc-high2",
+    "file": "gcc-high2.jpg",
+    "caption": "High-grade features: single-file growth with high-grade nuclei (left) and sheet-like growth (right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 90-91."
+  },
+  {
+    "id": "gcc-high3",
+    "file": "gcc-high3.jpg",
+    "caption": "High-grade feature: infiltrating glands with high-grade cytology resembling conventional adenocarcinoma.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 92."
+  },
+  {
+    "id": "stg-tis",
+    "file": "stg-tis.jpg",
+    "caption": "pTis(LAMN): LAMN confined to the appendiceal wall (left); pushing into the muscularis propria (right).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 35-36."
+  },
+  {
+    "id": "stg-t3",
+    "file": "stg-t3.jpg",
+    "caption": "pT3: acellular mucin in the subserosa/mesoappendix.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 39."
+  },
+  {
+    "id": "stg-t4a-a",
+    "file": "stg-t4a-a.jpg",
+    "caption": "pT4a LAMN due to acellular mucin on the serosa.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 41."
+  },
+  {
+    "id": "stg-carry",
+    "file": "stg-carry.jpg",
+    "caption": "Mucin on the visceral peritoneal surface from carry-over during sectioning (knife artifact): a cause of over-staging.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 43."
+  },
+  {
+    "id": "stg-infl",
+    "file": "stg-infl.jpg",
+    "caption": "Mucin on the visceral peritoneal surface with inflammatory reaction and neovascularization (true serosal involvement).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 44."
+  },
+  {
+    "id": "stg-t4a-c",
+    "file": "stg-t4a-c.jpg",
+    "caption": "pT4a LAMN due to cellular mucin.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 45."
+  },
+  {
+    "id": "stg-mesoth",
+    "file": "stg-mesoth.jpg",
+    "caption": "pT4a LAMN due to acellular mucin associated with mesothelial hyperplasia.",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 46."
+  },
+  {
+    "id": "stg-m1b",
+    "file": "stg-m1b.jpg",
+    "caption": "Low-grade appendiceal mucinous neoplasm with cellular peritoneal disease (M1b, stage IVA).",
+    "credit": "Pai RK. \"An Update on the Diagnosis, Grading, & Staging of Appendiceal Neoplasia.\" University of Pittsburgh Medical Center lecture, slide 71-72."
+  },
+  {
+    "id": "c-clefts",
+    "file": "c-clefts.jpg",
+    "caption": "Serosal involvement: look in the clefts.",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 5."
+  },
+  {
+    "id": "c-deeper",
+    "file": "c-deeper.jpg",
+    "caption": "pT4a can be found only on deeper levels: original section (left) and deeper section (right).",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 8."
+  },
+  {
+    "id": "c-pt3-4a",
+    "file": "c-pt3-4a.jpg",
+    "caption": "Top row: pT3. Bottom row: pT4a (tumor at the serosal surface with inflammatory reaction or erosion).",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 14-17."
+  },
+  {
+    "id": "c-vi",
+    "file": "c-vi.jpg",
+    "caption": "Venous invasion: orphan arteriole and protruding tongue signs on H&E, with Movat or VVG elastic stains (A-D).",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 22."
+  },
+  {
+    "id": "c-vi-b",
+    "file": "c-vi-b.jpg",
+    "caption": "Protruding tongue sign (top) and orphan arteriole sign on H&E (bottom left) and elastic stain (bottom right).",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 23-24."
+  },
+  {
+    "id": "c-ln-td",
+    "file": "c-ln-td.jpg",
+    "caption": "Lymph node (left; 7/7 reviewers) versus tumor deposit (right; 7/7 reviewers).",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 29-30. Slide cites Rock JB et al. Arch Pathol Lab Med 2014;138:636-42."
+  },
+  {
+    "id": "c-td-vi",
+    "file": "c-td-vi.jpg",
+    "caption": "Discrete tumor focus in pericolic fat (left); a remnant of a large vein identified in the focus (right) makes it venous invasion, not a tumor deposit, under AJCC 8.",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 34-35."
+  },
+  {
+    "id": "c-bud",
+    "file": "c-bud.jpg",
+    "caption": "Peritumoral tumor budding (high tumor budding score).",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 40."
+  },
+  {
+    "id": "c-itc",
+    "file": "c-itc.jpg",
+    "caption": "Isolated tumor cell in a lymph node, pT3 N0(i+) colon adenocarcinoma.",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 45."
+  },
+  {
+    "id": "c-trg",
+    "file": "c-trg.jpg",
+    "caption": "Tumor regression grade 0 to 3 in reading order (top row 0 and 1, bottom row 2 and 3): no viable cancer; single cells or small groups; residual cancer outgrown by fibrosis; extensive residual cancer.",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 49-52."
+  },
+  {
+    "id": "c-mmr",
+    "file": "c-mmr.jpg",
+    "caption": "MMR IHC: preserved expression (top left), loss (top right), preserved (bottom left), and equivocal (bottom right).",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 62."
+  },
+  {
+    "id": "c-mmr-lynch",
+    "file": "c-mmr-lynch.jpg",
+    "caption": "MLH1 and PMS2 lost (top row) with MSH2 and MSH6 preserved (bottom row); the slide notes BRAF V600E positive.",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 64."
+  },
+  {
+    "id": "c-mmr-odd",
+    "file": "c-mmr-odd.jpg",
+    "caption": "Unusual MMR IHC patterns in reading order: punctate nuclear MLH1, nucleolar MSH6, membranous MLH1, and clonal loss of MLH1/PMS2.",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 68-70."
+  },
+  {
+    "id": "c-her2",
+    "file": "c-her2.jpg",
+    "caption": "HER2 in colorectal carcinoma in reading order: IHC 3+ (positive), 2+ (equivocal, reflex to ISH), 1+ (negative), and FISH with HER2:CEP17 ratio greater than 2.",
+    "credit": "Pai RK (Rish K. Pai, MD, PhD). \"Colorectal Carcinoma: CAP/AJCC8 Updates and Beyond.\" Mayo Clinic Arizona; California Society of Pathology lecture, slide 80-84."
+  },
+  {
+    "id": "i-react",
+    "file": "i-react.jpg",
+    "caption": "Reactive changes, negative for dysplasia: atypia is uniform with surface maturation and active inflammation.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 30."
+  },
+  {
+    "id": "i-lgd",
+    "file": "i-lgd.jpg",
+    "caption": "Low-grade dysplasia: non-uniform atypia without surface maturation; nuclei limited to the basal two thirds of the cell.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 31-32."
+  },
+  {
+    "id": "i-lgd-bx",
+    "file": "i-lgd-bx.jpg",
+    "caption": "Random sigmoid biopsies: non-uniform cytologic change, diagnosed as invisible low-grade dysplasia.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 33-34."
+  },
+  {
+    "id": "i-hgd",
+    "file": "i-hgd.jpg",
+    "caption": "High-grade dysplasia: marked pleomorphism, loss of polarity, and full-thickness nuclear stratification (three examples).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 37-39."
+  },
+  {
+    "id": "i-hgd-arch",
+    "file": "i-hgd-arch.jpg",
+    "caption": "High-grade dysplasia based on both cytology and architecture.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 40."
+  },
+  {
+    "id": "i-ind",
+    "file": "i-ind.jpg",
+    "caption": "Indefinite for dysplasia: cytology concerning for low-grade dysplasia but severely inflamed (left); concerning for high-grade dysplasia but limited to crypt bases (right).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 43-44."
+  },
+  {
+    "id": "i-ind-b",
+    "file": "i-ind-b.jpg",
+    "caption": "Indefinite for dysplasia: cytologic atypia limited to the crypt bases.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 45-46."
+  },
+  {
+    "id": "i-p53",
+    "file": "i-p53.jpg",
+    "caption": "H&E (left) and abnormal p53 (diffuse strong nuclear staining, right).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 48."
+  },
+  {
+    "id": "i-p53-b",
+    "file": "i-p53-b.jpg",
+    "caption": "Atypia limited to crypt bases (left) with p53 immunostain (right) used to resolve indefinite for dysplasia versus high-grade dysplasia.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 50-51."
+  },
+  {
+    "id": "i-villous",
+    "file": "i-villous.jpg",
+    "caption": "Villous and hypermucinous dysplasia: villous architecture with abundant mucin; \"bottom-up\" atypia with surface maturation (three views).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 54-56."
+  },
+  {
+    "id": "i-muc-ca",
+    "file": "i-muc-ca.jpg",
+    "caption": "Mucinous adenocarcinoma arising from villous and hypermucinous dysplasia.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 57."
+  },
+  {
+    "id": "i-villous-p53",
+    "file": "i-villous-p53.jpg",
+    "caption": "Preoperative biopsy read as low-grade dysplasia with villous features (left) with abnormal strong p53 (right).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 59-60."
+  },
+  {
+    "id": "i-tubulo",
+    "file": "i-tubulo.jpg",
+    "caption": "Low-grade tubuloglandular adenocarcinoma arising from invisible low-grade dysplasia: haphazard well-formed glands without desmoplasia; pT3 tumor (three views).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 62-64."
+  },
+  {
+    "id": "i-serr",
+    "file": "i-serr.jpg",
+    "caption": "Serrated polyp, unclassifiable (possible TSA) in IBD, and the same lesion with invasive adenocarcinoma (three views).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 66-68."
+  },
+  {
+    "id": "i-sec",
+    "file": "i-sec.jpg",
+    "caption": "Visible polypoid lesion with low-grade dysplasia associated with serrated epithelial changes (top); endoscopically unresectable lesion with high-grade dysplasia (bottom).",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 72-73."
+  },
+  {
+    "id": "i-sec-case",
+    "file": "i-sec-case.jpg",
+    "caption": "Serrated epithelial changes without dysplasia in a quiescent colitis polyp.",
+    "credit": "Pai RK (Reetesh K. Pai, MD). \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management.\" University of Pittsburgh Medical Center lecture, slide 94-95."
+  }
+];
+export const entityFigs: Record<string, string[]> = {
+  "app-lamn": [
+    "lamn-circ",
+    "lamn-loss",
+    "lamn-arch",
+    "lamn-div",
+    "lamn-acell",
+    "hamn-low",
+    "hamn-cyto"
+  ],
+  "app-serrated": [
+    "ssl-nodys",
+    "ssl-lgd"
+  ],
+  "app-mimics": [
+    "mimic-div",
+    "mimic-div-epi",
+    "mimic-endo",
+    "mimic-endo-ihc"
+  ],
+  "app-adenoma": [
+    "conv-villous"
+  ],
+  "app-adenoca": [
+    "g2-a",
+    "g2-b",
+    "g2-c",
+    "g3",
+    "cyto",
+    "heterog",
+    "mucin-pool",
+    "inv-glands",
+    "not-inv",
+    "organ-inv"
+  ],
+  "app-gca": [
+    "gcc-low",
+    "gcc-low2",
+    "gcc-high1",
+    "gcc-high2",
+    "gcc-high3"
+  ],
+  "crc-ibd": [
+    "i-react",
+    "i-lgd",
+    "i-lgd-bx",
+    "i-hgd",
+    "i-hgd-arch",
+    "i-ind",
+    "i-ind-b",
+    "i-p53",
+    "i-p53-b",
+    "i-villous",
+    "i-muc-ca",
+    "i-villous-p53",
+    "i-tubulo",
+    "i-serr",
+    "i-sec",
+    "i-sec-case"
+  ]
+};
+export const panelFigs: Record<string, string[]> = {
+  "appx-staging": [
+    "stg-tis",
+    "stg-t3",
+    "stg-t4a-a",
+    "stg-carry",
+    "stg-infl",
+    "stg-t4a-c",
+    "stg-mesoth",
+    "stg-m1b"
+  ],
+  "crc-report": [
+    "c-clefts",
+    "c-deeper",
+    "c-pt3-4a",
+    "c-vi",
+    "c-vi-b",
+    "c-ln-td",
+    "c-td-vi",
+    "c-bud",
+    "c-itc",
+    "c-trg"
+  ],
+  "crc-mmr": [
+    "c-mmr",
+    "c-mmr-lynch",
+    "c-mmr-odd"
+  ],
+  "crc-her2": [
+    "c-her2"
+  ]
+};
+export const supplements: Record<string, string[]> = {
+  "app-lamn": [
+    "PSOGI/WHO definition: mucinous neoplasm with low-grade cytology plus any of: loss of lamina propria and muscularis mucosae, submucosal fibrosis, \"pushing invasion\" (expansile or diverticulum-like growth), dissection of acellular mucin in the wall, or mucin and/or neoplastic cells outside the appendix (Reetesh Pai)",
+    "Epithelial growth may be undulating, flattened, or villous; the changes are usually circumferential (Reetesh Pai)",
+    "Most are incidental; about 60% present with acute appendicitis (Reetesh Pai)",
+    "HAMN is a new, very rare category: high-grade cytology without infiltrative invasion; submit the entire appendix to evaluate for invasion and for cellular deposits on the serosa (Reetesh Pai)",
+    "Staging pitfalls (pTis, pT3, pT4a acellular vs cellular mucin, carry-over artifact) are illustrated in the panel \"LAMN staging (AJCC 8): practical pitfalls\" below (Reetesh Pai)"
+  ],
+  "app-serrated": [
+    "Serrated polyp/lesion = prominent luminal \"sawtooth\" infolding, confined to the mucosa, with lamina propria and muscularis mucosae retained; histologically resembles the colorectal counterparts (Reetesh Pai)",
+    "Preferred PSOGI/WHO term: serrated polyp/lesion with or without dysplasia; dysplastic lesions can resemble a traditional serrated adenoma (Reetesh Pai)",
+    "Acute appendicitis with mucosal hyperplasia is a common mimic; see the histology comparison table above (Reetesh Pai)"
+  ],
+  "app-adenoma": [
+    "Colorectal-type (conventional) adenoma is rare in the appendix; it lacks the mural remodeling of LAMN (Reetesh Pai)"
+  ],
+  "app-adenoca": [
+    "Grade by AJCC 8 / WHO 5th: G1 (low cytologic grade, no infiltrative invasion; corresponds to LAMN), G2 (high cytologic grade without signet ring cells), G3 (high cytologic grade, usually with signet ring cells); G2 and G3 are considered high grade (Reetesh Pai)",
+    "High-grade cytology uses the same criteria as the rest of the GI tract: nuclear enlargement and rounding, hyperchromasia, irregular chromatin, macronucleoli, increased mitoses, loss of polarity (Reetesh Pai)",
+    "G2 tumors: usually high cellularity at 2x, destructive infiltrative stromal or organ invasion, and a common \"small cellular mucin pool\" pattern of invasion; lymph node metastases in about 20% (Reetesh Pai)",
+    "Isolated bland glands in stroma are not invasion (classify as G1); pushing growth into an organ is not infiltrative invasion (Reetesh Pai)",
+    "Grade heterogeneity is common; a small biopsy may sample only low-grade areas, and low-grade disease can recur as G2 (Reetesh Pai)",
+    "Peritoneal grade drives outcome: if primary and peritoneal grades differ, assign the peritoneal grade (low-grade LAMN with G2 peritoneal disease is G2; focal high-grade cytology in the primary with G1 peritoneal disease is G1) (Reetesh Pai)",
+    "Stage IV peritoneal disease, 5-year survival: G1 about 70-85%, G2 about 30-60%, G3 about 20-30% (Reetesh Pai)",
+    "Therapy: low-grade (G1) peritoneal disease benefits from cytoreductive surgery with HIPEC and not from systemic chemotherapy; high-grade (G2/G3) disease is usually treated with systemic chemotherapy, with CRS-HIPEC at some centers (Reetesh Pai)",
+    "Molecular by grade (G1/G2/G3): KRAS 61%/72%/19%; GNAS 35%/37%/13%; BRAF 0% in all (Reetesh Pai)"
+  ],
+  "app-gca": [
+    "WHO 5th edition abandons \"carcinoid\" terminology; at least a component of classic low-grade tumor is required, and neuroendocrine immunostains are not needed for the diagnosis (Reetesh Pai)",
+    "Low-grade features: low-grade nuclei, small rounded nests or tubules (compressed tubules in the muscularis propria), extracellular mucin, and non-mucinous tubules with oncocytic cytoplasm (Reetesh Pai)",
+    "High-grade features: high-grade nuclei, single cells or signet ring-like cells, large aggregates of signet ring-like cells, fused anastomosing clusters, sheet-like growth, and infiltrating glands resembling conventional adenocarcinoma (Reetesh Pai)",
+    "WHO 5th grade by proportion of low-grade component: G1 more than 75%, G2 50-75%, G3 less than 50% (outcomes in the table below) (Reetesh Pai)"
+  ],
+  "app-mimics": [],
+  "crc-ssl": [
+    "Sporadic MMR deficiency arises through the serrated pathway: MLH1 promoter hypermethylation with BRAF V600E (Rish Pai)"
+  ],
+  "crc-adenoca": [
+    "CAP/AJCC 8 reporting rules (pT4a vs pT3, venous invasion, tumor deposits, budding, ITC, regression grade), MMR IHC interpretation, and HER2 criteria are in the panels directly below, with images (Rish Pai)",
+    "Universal MMR/MSI testing of all colorectal carcinomas is the goal; MMR deficiency is prognostic and predicts benefit from checkpoint inhibitors, and most oncologists do not give adjuvant chemotherapy for MMR-deficient stage II tumors (Rish Pai)"
+  ],
+  "crc-ibd": [
+    "Report with four categories: negative, indefinite, low-grade, or high-grade dysplasia; do not use mild, moderate, or severe (Reetesh Pai)",
+    "Reproducibility is moderate: overall kappa 0.3-0.4 (best for high-grade, about 0.5-0.6; worst for low-grade and indefinite, about 0.2-0.3); invisible dysplasia should be confirmed by a second pathologist (Reetesh Pai)",
+    "Features guiding the grade: surface maturation (important), cytologic atypia, glandular architecture, and inflammation; they occur on a continuum, and the overall combination decides (Reetesh Pai)",
+    "p53 immunostain (clone DO-7) is not routine: use it when high-grade dysplasia is suspected but inflammation interferes, when atypia is limited to crypt bases or a few crypts, and for villous and hypermucinous variants; abnormal = strong diffuse nuclear staining (more common) or complete loss (Reetesh Pai)",
+    "Indefinite for dysplasia: if atypia is limited to crypt bases or inflammation is severe, treat inflammation and repeat colonoscopy with extensive biopsies (Reetesh Pai)",
+    "Villous and hypermucinous dysplasia shows \"bottom-up\" atypia with surface maturation and subtle nuclear change; if no endoscopic lesion is present, report at least indefinite for dysplasia with villous features and recommend repeat extensive sampling (Reetesh Pai)",
+    "Low-grade tubuloglandular adenocarcinoma is a very well-differentiated variant without desmoplasia; it may arise from invisible low-grade dysplasia and can progress to conventional adenocarcinoma (Reetesh Pai)",
+    "Mucinous and signet ring cell adenocarcinomas are common in IBD (Reetesh Pai)",
+    "Serrated lesions in IBD: hyperplastic polyps carry no dysplasia risk; SSL and TSA-like lesions probably increase the risk of visible dysplasia; the significance of serrated epithelial change is uncertain (definition table below) (Reetesh Pai)"
+  ]
+};
+export const appxHisto = {
+  "head": [
+    "Histology",
+    "Serrated polyp/lesion (SSL)",
+    "LAMN",
+    "HAMN"
+  ],
+  "rows": [
+    [
+      "Architecture",
+      "Serrated (sawtooth) crypts with luminal infolding; dilated crypt bases, L- or inverted T-shaped; serration extends to the crypt base",
+      "Flat, undulating, villous, or filiform mucinous epithelium; usually circumferential",
+      "Same low-power architecture as LAMN; micropapillary or cribriform growth may appear"
+    ],
+    [
+      "Epithelium and cytology",
+      "Non-dysplastic: goblet cells plus non-goblet cells with microvesicular mucin; small basal nuclei",
+      "Tall mucin-rich cells; basal, mildly enlarged hyperchromatic nuclei; few mitoses or apoptoses (low grade)",
+      "Unequivocal high-grade features in at least 10% of cells: piling, nuclear enlargement and rounding, macronucleoli, loss of polarity, frequent mitoses, necrosis"
+    ],
+    [
+      "Lamina propria",
+      "Retained",
+      "Reduced or lost; lymphoid tissue lost",
+      "Reduced or lost"
+    ],
+    [
+      "Muscularis mucosae",
+      "Intact",
+      "Focally disrupted or lost",
+      "Focally disrupted or lost"
+    ],
+    [
+      "Wall",
+      "Layers clearly separated; no mural change",
+      "Pushing or diverticulum-like growth, dissecting acellular mucin, submucosal fibrosis, hyalinization, calcification",
+      "Same wall changes as LAMN"
+    ],
+    [
+      "Extra-appendiceal mucin or cells",
+      "None",
+      "May be present: acellular or with neoplastic epithelium",
+      "May be present; look for cellular deposits on the serosa"
+    ],
+    [
+      "Infiltrative invasion",
+      "None",
+      "None (otherwise mucinous adenocarcinoma)",
+      "None (otherwise mucinous adenocarcinoma)"
+    ],
+    [
+      "Dysplasia",
+      "With or without (conventional, serrated, TSA-like, or NOS)",
+      "Low grade by definition",
+      "High grade by definition"
+    ],
+    [
+      "Circumferential extent",
+      "Hyperplastic polyp: incomplete circumference; SSL: circumferential",
+      "Circumferential",
+      "Circumferential"
+    ],
+    [
+      "Molecular",
+      "KRAS more than BRAF; MMR deficiency not prominent",
+      "KRAS 60-90%, GNAS 50-60%",
+      "KRAS common, GNAS variable"
+    ],
+    [
+      "Staging",
+      "Cured by appendectomy",
+      "pTis(LAMN) if confined to the wall; pT3 and pT4a with subserosal or serosal mucin; M1a/M1b for peritoneal disease",
+      "Staged like adenocarcinoma"
+    ],
+    [
+      "Main mimic",
+      "Post-inflammatory mucosal hyperplasia (goblet-rich, Paneth cells, preserved lamina propria)",
+      "Ruptured diverticulum, endometriosis with intestinal metaplasia, mucinous adenoma",
+      "Mucinous adenocarcinoma (destructive invasion, desmoplasia)"
+    ],
+    [
+      "Sampling",
+      "Examine circumferential extent and crypt bases",
+      "Submit the entire appendix",
+      "Submit the entire appendix"
+    ]
+  ]
+};
+export const appxMimics = {
+  "head": [
+    "Mimic",
+    "Key histology",
+    "Helpful clue",
+    "Behavior (lecture series)"
+  ],
+  "rows": [
+    [
+      "Ruptured appendiceal diverticulum",
+      "Mucosal hyperplasia in most; mucin dissecting the wall and extending outside; rare benign epithelium within mucin",
+      "Locate the diverticulum; benign epithelium in mucin",
+      "None of 11 patients progressed to pseudomyxoma peritonei"
+    ],
+    [
+      "Endometriosis with intestinal metaplasia",
+      "Intestinal-type mucin-rich epithelium with copious extracellular mucin",
+      "Areas of conventional endometriosis; ER and CDX2",
+      "No progression to pseudomyxoma peritonei"
+    ],
+    [
+      "Acute appendicitis with mucosal hyperplasia",
+      "Goblet-rich hyperplastic mucosa with Paneth cells and inflamed, preserved lamina propria",
+      "Circumferential hyperplasia is not SSL",
+      "Benign"
+    ],
+    [
+      "Conventional villous adenoma",
+      "Colorectal-type villous adenoma without mural remodeling",
+      "No mucin dissection of the wall",
+      "Rare"
+    ]
+  ]
+};
+export const appxGrade = {
+  "head": [
+    "Grade (AJCC 8 / WHO 5th)",
+    "Definition",
+    "5-year overall survival (stage IV)",
+    "KRAS / GNAS"
+  ],
+  "rows": [
+    [
+      "G1, well differentiated",
+      "Low cytologic grade without infiltrative invasion (corresponds to LAMN); low-grade peritoneal disease",
+      "About 70-85%",
+      "61% / 35%"
+    ],
+    [
+      "G2, moderately differentiated",
+      "High cytologic grade without signet ring cells",
+      "About 30-60%",
+      "72% / 37%"
+    ],
+    [
+      "G3, poorly differentiated",
+      "High cytologic grade, usually with signet ring cells (WHO: mucinous with at least 10% signet ring cells)",
+      "About 20-30%",
+      "19% / 13%"
+    ]
+  ]
+};
+export const gcaGrade = {
+  "head": [
+    "WHO 5th grade",
+    "Low-grade component",
+    "5-year survival",
+    "Presentation",
+    "Management"
+  ],
+  "rows": [
+    [
+      "G1, low grade",
+      "More than 75%",
+      "About 80%",
+      "Most stage I or II",
+      "Right hemicolectomy for pT3, pT4, or positive margin; consider oophorectomy; CRS-HIPEC for intraperitoneal spread is beneficial"
+    ],
+    [
+      "G2, intermediate",
+      "50-75%",
+      "About 50%",
+      "30-40% metastatic",
+      "Not specified in the lecture"
+    ],
+    [
+      "G3, high grade",
+      "Less than 50%",
+      "About 30%",
+      "50-70% metastatic",
+      "Systemic chemotherapy; CRS-HIPEC likely does not improve survival"
+    ]
+  ]
+};
+export const ibdDesc = {
+  "head": [
+    "AGA (2010)",
+    "SCENIC (2015)"
+  ],
+  "rows": [
+    [
+      "Flat dysplasia",
+      "Invisible dysplasia"
+    ],
+    [
+      "DALM, adenoma-like",
+      "Visible dysplasia with distinct borders"
+    ],
+    [
+      "DALM, non-adenoma-like",
+      "Visible dysplasia with indistinct borders"
+    ]
+  ]
+};
+export const ibdReactive = {
+  "head": [
+    "Feature",
+    "Reactive changes (negative)",
+    "Low-grade dysplasia"
+  ],
+  "rows": [
+    [
+      "Shared features",
+      "Mitoses, hyperchromasia, nuclear enlargement, crowding and stratification",
+      "Mitoses, hyperchromasia, nuclear enlargement, crowding and stratification"
+    ],
+    [
+      "Surface maturation",
+      "Present",
+      "Absent"
+    ],
+    [
+      "Distribution of atypia",
+      "Uniform and diffuse",
+      "Non-uniform"
+    ],
+    [
+      "Inflammation",
+      "Active",
+      "Minimal"
+    ]
+  ]
+};
+export const ibdLgdHgd = {
+  "head": [
+    "Feature",
+    "Low-grade dysplasia",
+    "High-grade dysplasia"
+  ],
+  "rows": [
+    [
+      "Nuclei",
+      "Uniform atypia and polarity; limited to the basal two thirds of the cell; small nucleoli if any",
+      "Marked pleomorphism; loss of polarity; full-thickness stratification to the cell surface; prominent nucleoli may be present"
+    ],
+    [
+      "Architecture",
+      "Dysplastic epithelium conforms to the shape of the background crypts; crowding or cribriform pattern not required",
+      "Crowding or cribriform pattern may be present but is not required; can be diagnosed on cytology alone"
+    ],
+    [
+      "Reporting",
+      "Negative, indefinite, low-grade, high-grade (never mild, moderate, or severe)",
+      "Same categories"
+    ]
+  ]
+};
+export const ibdSerr = {
+  "head": [
+    "Feature",
+    "Serrated epithelial change",
+    "Hyperplastic polyp",
+    "Sessile serrated lesion"
+  ],
+  "rows": [
+    [
+      "Architecture",
+      "Distorted crypts; some do not reach the muscularis mucosae; goblet cell-rich",
+      "Straight crypts that reach the muscularis mucosae",
+      "L-shaped or inverted T-shaped crypts that reach the muscularis mucosae"
+    ],
+    [
+      "Extent of serration",
+      "Crypt bases and surface",
+      "Surface to mid-crypt, not the bases",
+      "Crypt bases and surface"
+    ],
+    [
+      "Significance in IBD",
+      "Uncertain; correlate with endoscopy and continue surveillance",
+      "No dysplasia risk",
+      "Probably higher risk of visible dysplasia"
+    ]
+  ]
+};
+export const appxStaging: string[] = [
+  "pTis(LAMN): LAMN confined to the appendiceal wall; mucin or mucinous epithelium may extend into the muscularis propria; T1 and T2 do not apply to LAMN (Reetesh Pai)",
+  "Entire appendix must be submitted; pTis(LAMN) patients do not develop recurrence and are essentially cured by appendectomy (Reetesh Pai)",
+  "pT3: acellular mucin in the subserosa or mesoappendix (Reetesh Pai)",
+  "pT4a: acellular mucin or mucinous epithelium involving the serosa of the appendix or mesoappendix; pT4b: adjacent organs or structures (luminal or mural spread into the cecum does not count) (Reetesh Pai)",
+  "Peritoneal recurrence after pT4a LAMN: about 3% (2 of 58) when only acellular mucin is present versus about 36% when cellular mucin is present (Reetesh Pai)",
+  "Over-staging trap: acellular mucin can be carried onto the serosa by the knife during sectioning; the images show mucin on the serosa with inflammatory reaction, neovascularization, or mesothelial hyperplasia as true serosal involvement (Reetesh Pai)",
+  "M1a: intraperitoneal acellular mucin; M1b: peritoneal metastasis including mucinous deposits with tumor cells (also surfaces of bowel, ovary, liver, spleen); M1c: non-peritoneal sites (Reetesh Pai)",
+  "Acellular peritoneal mucin has a low recurrence risk compared with cellular disease (series of 19 patients: no recurrences at median follow-up of 49 months) (Reetesh Pai)"
+];
+export const mmrPatterns: string[] = [
+  "Punctate or speckled nuclear MLH1: usually with PMS2 loss and BRAF V600E or MLH1 methylation; likely technical (Rish Pai)",
+  "Nucleolar MSH6 or membranous MLH1: not evidence of preserved expression; perform MSI PCR (Rish Pai)",
+  "Clonal loss of MLH1 and PMS2: abrupt loss in large tumor areas from MLH1 promoter methylation in a clone (Rish Pai)",
+  "Concurrent loss of MLH1, PMS2, and MSH6: MSH6 loss is often a secondary somatic mutation of coding mononucleotide repeats; germline mutation is unlikely, but counseling is still advised (Rish Pai)",
+  "Decreased MSH6 after rectal cancer therapy: test the pre-treatment biopsy when available (Rish Pai)"
+];
+export const ibdBullets: string[] = [
+  "Visible dysplasia (80-90%) is found on targeted biopsies; invisible dysplasia (10-20%) on random biopsies without a visible lesion (Reetesh Pai)",
+  "Shape: polypoid (2.5 mm or more of protrusion; pedunculated or sessile) versus nonpolypoid (up to 2.5 mm; superficial elevated, flat, or depressed) (Reetesh Pai)",
+  "Endoscopically resectable: distinct margins, appears completely removed, histology consistent with complete removal (not possible if piecemeal), and adjacent biopsies free of dysplasia (Reetesh Pai)",
+  "Sporadic adenoma versus colitis-associated polypoid dysplasia no longer matters if the polyp can be removed endoscopically (Reetesh Pai)",
+  "Surveillance begins 8 years after symptom onset (at diagnosis in PSC), repeated about every 1-3 years; high-definition colonoscopy, with chromoendoscopy suggested (Reetesh Pai)",
+  "Dysplasia in IBD carries moderate interobserver agreement; low-grade dysplasia is the most difficult call (Reetesh Pai)"
+];
+export const crcReport: [string, string][] = [
+  [
+    "pT4a versus pT3",
+    "pT4a: tumor at the serosal surface with inflammatory reaction, mesothelial hyperplasia, and/or erosion or ulceration; free tumor cells on the serosa with underlying ulceration; or perforation with tumor continuous with the serosa through inflammation. About 20% of pT3 tumors are probably pT4a: look in clefts and cut deeper levels"
+  ],
+  [
+    "Tumor within 1 mm of the serosa",
+    "With serosal reaction, 46% had tumor cells in serosal scrapings and 11% peritoneal recurrence. Practical approach: a small rind of fibrosis = pT3; only fibrin and inflammatory cells between tumor and surface = pT4a"
+  ],
+  [
+    "Venous invasion",
+    "Small vessel: thin-walled, no smooth muscle or elastic lamina. Venous (large vessel): smooth muscle layer or elastic lamina, or a circumscribed nodule surrounded by an elastic lamina. Classify as intramural or extramural. Elastic stains raise detection (orphan arteriole and protruding tongue signs)"
+  ],
+  [
+    "Tumor deposit versus lymph node (AJCC 8)",
+    "Deposit: tumor focus in pericolorectal fat or mesentery without identifiable lymph node tissue, vascular, or neural structure (pN1c if no nodal metastasis). Lymph node: round, thick capsule, peripheral lymphoid follicles or lymphocyte rim. A focus containing a large vein or nerve remnant is not a deposit"
+  ],
+  [
+    "Tumor budding (CAP)",
+    "Report buds per 0.785 mm2 (a 20x field of 0.95 mm2 divided by 1.21): low less than 5, intermediate 5-9, high 10 or more. Cutoff for pT1 polyps 5 or more; for resections 10 or more"
+  ],
+  [
+    "Isolated tumor cells",
+    "Up to 0.2 mm: pN0(i+); larger than 0.2 to 2.0 mm: pN1 (no pN1mi category). CAP: identify on H&E only; cytokeratin immunostains are not recommended"
+  ],
+  [
+    "Treatment effect (CAP)",
+    "Score 0 no viable cancer; 1 single cells or small groups; 2 residual cancer outgrown by fibrosis; 3 extensive residual cancer. Submit the entire ulcer or scar when no tumor is evident. In 538 rectal cancers, regression grade predicted survival independent of stage"
+  ]
+];
+export const mmrRows: [string, string][] = [
+  [
+    "Interpretation",
+    "Preserved if more than 10% of tumor nuclei stain; fewer than 10% is equivocal (repeat or reflex to MSI PCR); call loss only with complete absence of staining; use normal crypt bases or lymphocytes as internal control"
+  ],
+  [
+    "Loss of MLH1 and PMS2",
+    "MLH1 defect: sporadic (MLH1 promoter methylation with BRAF V600E) or Lynch syndrome; test BRAF V600E or MLH1 methylation"
+  ],
+  [
+    "Loss of MSH2 and MSH6",
+    "MSH2 (or EPCAM): suggests Lynch syndrome; genetic counseling"
+  ],
+  [
+    "Isolated MSH6 loss",
+    "MSH6: suggests Lynch syndrome"
+  ],
+  [
+    "Isolated PMS2 loss",
+    "PMS2 or MLH1: suggests Lynch syndrome"
+  ],
+  [
+    "Reporting",
+    "Write 'preserved expression' or 'loss of expression' rather than positive or negative; state the MSS or MSI-high implication"
+  ],
+  [
+    "Clinical use",
+    "Lynch screening (universal testing endorsed), prognosis, and prediction of response to PD-1 checkpoint inhibitors (MMR deficiency; PD-L1 staining is not used to select colorectal patients outside trials)"
+  ]
+];
+export const her2Rows: [string, string][] = [
+  [
+    "Who to test",
+    "RAS wild-type colorectal carcinoma (about 5% of KRAS wild-type tumors are HER2 positive)"
+  ],
+  [
+    "Positive",
+    "IHC 3+ (strong complete or basolateral/lateral membranous staining, visible at 2x-4x) in more than 50% of cells, or IHC 2+ with HER2:CEP17 ratio above 2.0 in more than 50% of cells"
+  ],
+  [
+    "Equivocal",
+    "IHC 2+ in more than 50% of cells: reflex to ISH"
+  ],
+  [
+    "Negative",
+    "IHC 0, 1+ in any proportion, or 2+ in less than 50% of cells"
+  ],
+  [
+    "Pre-analytic",
+    "At least 5 biopsy fragments (preferably 6-8) because of heterogeneity; formalin within 1 hour; 10% neutral buffered formalin for 6-72 hours"
+  ],
+  [
+    "Platform",
+    "Ventana 4B5 performed better than HercepTest against ISH in the HERACLES trial"
+  ],
+  [
+    "Therapy",
+    "Trastuzumab plus lapatinib: 59% disease control in a phase 2 trial"
+  ]
 ];

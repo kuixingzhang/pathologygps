@@ -22,12 +22,69 @@ import {
   analAncillary,
   analAdenoCompare,
   analChecklist,
+  figures,
+  entityFigs,
+  panelFigs,
+  supplements,
+  appxHisto,
+  appxMimics,
+  appxGrade,
+  gcaGrade,
+  appxStaging,
+  crcReport,
+  mmrRows,
+  mmrPatterns,
+  her2Rows,
+  ibdDesc,
+  ibdBullets,
+  ibdReactive,
+  ibdLgdHgd,
+  ibdSerr,
   type Entity,
   type OrganId,
   type Pattern,
 } from "./data";
 
+const IMG_BASE = "/images/lower-gi/";
+
+/* Figure numbers follow the order in which figures appear on the page. */
+const figOrder: string[] = [
+  ...entities.filter((e) => e.organ === "colorectum").flatMap((e) => entityFigs[e.id] ?? []),
+  ...(panelFigs["crc-report"] ?? []),
+  ...(panelFigs["crc-mmr"] ?? []),
+  ...(panelFigs["crc-her2"] ?? []),
+  ...entities.filter((e) => e.organ === "appendix").flatMap((e) => entityFigs[e.id] ?? []),
+  ...(panelFigs["appx-staging"] ?? []),
+  ...entities.filter((e) => e.organ === "anal-canal").flatMap((e) => entityFigs[e.id] ?? []),
+];
+const figNo = (id: string) => figOrder.indexOf(id) + 1;
+
 const GROUPS = ["All", "Benign / Precursor", "Malignant", "Tumor-like"] as const;
+
+function Figs({ ids }: { ids: string[] }) {
+  const list = ids
+    .map((id) => figures.find((f) => f.id === id))
+    .filter((f): f is NonNullable<typeof f> => Boolean(f));
+  if (!list.length) return null;
+  return (
+    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {list.map((f) => (
+        <figure key={f.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <a href={IMG_BASE + f.file} target="_blank" rel="noreferrer">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={IMG_BASE + f.file} alt={f.caption} loading="lazy" className="w-full bg-slate-50 object-contain" />
+          </a>
+          <figcaption className="border-t border-slate-100 p-3 text-xs leading-5 text-slate-600">
+            <b className="text-slate-900">Figure {figNo(f.id)}.</b> {f.caption}
+            <div className="mt-1 text-[11px] leading-4 text-slate-500">
+              <b className="text-slate-700">Source:</b> {f.credit}
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -128,7 +185,7 @@ function OrganHeading({
   count: number;
 }) {
   return (
-    <div id={id} className="scroll-mt-24">
+    <div id={id} className="scroll-mt-28 md:scroll-mt-24">
       <div className="flex items-center gap-4 border-b-2 border-teal-600 pb-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-xl font-bold text-white">
           {n}
@@ -163,7 +220,7 @@ function EntityCard({
   return (
     <article
       id={entity.id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="scroll-mt-28 md:scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
     >
       <button
         type="button"
@@ -179,6 +236,16 @@ function EntityCard({
             <span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] text-slate-600">
               {entity.tag}
             </span>
+            {(entityFigs[entity.id] ?? []).length > 0 && (
+              <span className="rounded-md bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800">
+                {entityFigs[entity.id].length} {entityFigs[entity.id].length === 1 ? "image" : "images"}
+              </span>
+            )}
+            {(supplements[entity.id] ?? []).length > 0 && (
+              <span className="rounded-md bg-indigo-50 px-2 py-1 text-[10px] font-semibold text-indigo-800">
+                + lecture points
+              </span>
+            )}
           </div>
           <h3 className="mt-2 text-lg font-bold text-slate-950">{entity.name}</h3>
           <p className="mt-1 text-sm text-slate-500">{entity.site}</p>
@@ -189,7 +256,7 @@ function EntityCard({
       </button>
 
       {isOpen && (
-        <div className="grid gap-6 border-t border-slate-100 p-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 border-t border-slate-100 p-5 lg:grid-cols-2">
           <div>
             <SubHead first>Clinical profile</SubHead>
             <Bullets items={entity.clinical} />
@@ -214,6 +281,12 @@ function EntityCard({
               </>
             )}
           </div>
+          {(entityFigs[entity.id] ?? []).length > 0 && (
+            <div className="lg:col-span-2">
+              <SubHead first>Images</SubHead>
+              <Figs ids={entityFigs[entity.id]} />
+            </div>
+          )}
           <div className="lg:col-span-2">
             <SubHead first>Differential diagnosis</SubHead>
             <div className="overflow-x-auto">
@@ -239,6 +312,14 @@ function EntityCard({
               <Bullets items={entity.pitfalls} />
             </div>
           )}
+          {(supplements[entity.id] ?? []).length > 0 && (
+            <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 lg:col-span-2">
+              <h4 className="mb-2 text-sm font-bold text-indigo-950">
+                Additional points from lectures (Reetesh Pai; Rish Pai)
+              </h4>
+              <Bullets items={supplements[entity.id]} />
+            </div>
+          )}
         </div>
       )}
     </article>
@@ -249,7 +330,7 @@ function PatternCard({ p, index }: { p: Pattern; index: number }) {
   return (
     <article
       id={p.id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="scroll-mt-28 md:scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
     >
       <div className="border-b border-slate-100 bg-teal-50/60 p-4">
         <div className="flex items-start gap-3">
@@ -312,6 +393,7 @@ export default function LowerGiTumorsPage() {
           ...e.staging,
           ...e.differential.flat(),
           ...e.pitfalls,
+          ...(supplements[e.id] ?? []),
         ]
           .join(" ")
           .toLowerCase()
@@ -386,23 +468,24 @@ export default function LowerGiTumorsPage() {
 
       <nav
         aria-label="Jump to organ"
-        className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur"
+        className="sticky top-[58px] z-20 border-b border-slate-200 bg-white/95 backdrop-blur md:top-0"
       >
-        <div className="mx-auto grid max-w-7xl gap-3 px-5 py-3 sm:grid-cols-3">
+        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-3 py-2 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:px-5 md:py-3">
           {organs.map((o) => (
             <a
               key={o.id}
               href={`#${o.id}`}
-              className="group flex items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 transition hover:border-teal-700 hover:bg-teal-700"
+              title={o.label}
+              className="group flex shrink-0 items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 transition hover:border-teal-700 hover:bg-teal-700 md:shrink md:gap-3 md:rounded-xl md:px-4 md:py-3"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-sm font-bold text-white group-hover:bg-white group-hover:text-teal-800">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-teal-700 text-[10px] font-bold text-white group-hover:bg-white group-hover:text-teal-800 md:h-8 md:w-8 md:rounded-lg md:text-sm">
                 {o.n}
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-bold text-teal-900 group-hover:text-white">
+                <span className="block whitespace-nowrap text-xs font-bold text-teal-900 group-hover:text-white md:text-base">
                   {o.label}
                 </span>
-                <span className="block truncate text-xs text-teal-800/80 group-hover:text-teal-50">
+                <span className="hidden truncate text-xs text-teal-800/80 group-hover:text-teal-50 md:block">
                   {countOf(o.id)} entities · {o.sub}
                 </span>
               </span>
@@ -426,7 +509,7 @@ export default function LowerGiTumorsPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             {organs.map((o) => {
               const list = entities.filter((e) => e.organ === o.id);
               const benign = list.filter((e) => e.group === "Benign / Precursor");
@@ -586,7 +669,7 @@ export default function LowerGiTumorsPage() {
             sub="Serrated and adenomatous precursors, IBD dysplasia, and colorectal carcinoma"
             count={countOf("colorectum")}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Precursor distinction: serrated lesions">
               <GridTable head={serratedCompare.head} rows={serratedCompare.rows} />
             </Panel>
@@ -598,8 +681,52 @@ export default function LowerGiTumorsPage() {
           </div>
           {renderEntities("colorectum")}
 
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel title="CAP / AJCC 8 reporting essentials (lecture)">
+              <PairTable rows={crcReport} />
+            </Panel>
+            <Panel title="Images: pT4a, venous invasion, deposits, budding, regression grade">
+              <Figs ids={panelFigs["crc-report"] ?? []} />
+            </Panel>
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel title="MMR immunohistochemistry: interpretation (lecture)">
+              <PairTable rows={mmrRows} />
+              <SubHead>Unusual staining patterns</SubHead>
+              <Bullets items={mmrPatterns} />
+            </Panel>
+            <Panel title="Images: MMR IHC patterns">
+              <Figs ids={panelFigs["crc-mmr"] ?? []} />
+            </Panel>
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel title="HER2 in colorectal carcinoma (lecture)">
+              <PairTable rows={her2Rows} />
+            </Panel>
+            <Panel title="Images: HER2 IHC and FISH">
+              <Figs ids={panelFigs["crc-her2"] ?? []} />
+            </Panel>
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel title="IBD dysplasia: endoscopic descriptors (AGA vs SCENIC)">
+              <GridTable head={ibdDesc.head} rows={ibdDesc.rows} />
+              <Bullets items={ibdBullets} />
+            </Panel>
+            <Panel title="IBD dysplasia: reactive atypia vs low-grade dysplasia">
+              <GridTable head={ibdReactive.head} rows={ibdReactive.rows} />
+            </Panel>
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel title="IBD dysplasia: low-grade vs high-grade">
+              <GridTable head={ibdLgdHgd.head} rows={ibdLgdHgd.rows} />
+            </Panel>
+            <Panel title="Serrated epithelial change vs hyperplastic polyp vs SSL in IBD">
+              <GridTable head={ibdSerr.head} rows={ibdSerr.rows} />
+            </Panel>
+          </div>
+
           {/* Histologic patterns */}
-          <div id="crc-patterns" className="scroll-mt-24 space-y-5">
+          <div id="crc-patterns" className="scroll-mt-28 md:scroll-mt-24 space-y-5">
             <div className="rounded-2xl border-2 border-teal-600 bg-white p-5 shadow-sm">
               <div className="text-xs font-bold uppercase tracking-widest text-teal-700">
                 Colorectal carcinoma
@@ -640,7 +767,7 @@ export default function LowerGiTumorsPage() {
               </div>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               {filteredPatterns.map((p) => (
                 <PatternCard key={p.id} p={p} index={patterns.indexOf(p)} />
               ))}
@@ -651,7 +778,7 @@ export default function LowerGiTumorsPage() {
               </div>
             )}
 
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <Panel title="Grading rules (two-tier, gland formation only)">
                 <Bullets items={crcGrading} />
               </Panel>
@@ -678,7 +805,7 @@ export default function LowerGiTumorsPage() {
             sub="Serrated lesions, mucinous neoplasms, adenocarcinoma, goblet cell adenocarcinoma"
             count={countOf("appendix")}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Mucinous lesion ladder">
               <GridTable head={appxLadder.head} rows={appxLadder.rows} />
             </Panel>
@@ -686,7 +813,27 @@ export default function LowerGiTumorsPage() {
               <PairTable rows={appxMolecular} />
             </Panel>
           </div>
+          <Panel title="Histology compared: serrated lesion (SSL) vs LAMN vs HAMN">
+            <GridTable head={appxHisto.head} rows={appxHisto.rows} />
+          </Panel>
           {renderEntities("appendix")}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel title="LAMN staging (AJCC 8): practical pitfalls">
+              <Bullets items={appxStaging} />
+            </Panel>
+            <Panel title="Images: LAMN staging and peritoneal disease">
+              <Figs ids={panelFigs["appx-staging"] ?? []} />
+            </Panel>
+          </div>
+          <Panel title="Grade of appendiceal mucinous adenocarcinoma (AJCC 8 / WHO 5th)">
+            <GridTable head={appxGrade.head} rows={appxGrade.rows} />
+          </Panel>
+          <Panel title="Goblet cell adenocarcinoma: WHO 5th grade, outcome, and management">
+            <GridTable head={gcaGrade.head} rows={gcaGrade.rows} />
+          </Panel>
+          <Panel title="Mimics of appendiceal mucinous neoplasms">
+            <GridTable head={appxMimics.head} rows={appxMimics.rows} />
+          </Panel>
           <Panel title="Gross examination and reporting checklist: appendix">
             <Bullets items={appxChecklist} />
           </Panel>
@@ -701,7 +848,7 @@ export default function LowerGiTumorsPage() {
             sub="HPV-related SIL, squamous carcinoma, adenocarcinoma, tumor-like lesions"
             count={countOf("anal-canal")}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Anatomic landmarks">
               <PairTable rows={analAnatomy.map((a) => [a.t, a.x] as [string, string])} />
             </Panel>
@@ -720,7 +867,10 @@ export default function LowerGiTumorsPage() {
 
         <footer className="border-t border-slate-200 py-5 text-xs leading-5 text-slate-500">
           <b className="text-slate-700">Scope note:</b> Based on the supplied WHO digestive
-          system tumor source text. Perianal skin tumors and cysts are outside this page.
+          system tumor source text, supplemented with lecture material by Reetesh K. Pai, MD (appendiceal neoplasia;
+          dysplasia in IBD; University of Pittsburgh Medical Center) and Rish K. Pai, MD, PhD (CAP/AJCC 8 updates and
+          biomarkers; Mayo Clinic Arizona). Where the lectures differ from WHO 5th edition, WHO is used. Each figure lists
+          its slide source. Perianal skin tumors and cysts are outside this page.
           Ancillary findings should be interpreted with morphology, anatomic site, clinical
           context, and appropriate controls. This page is a diagnostic aid and does not
           replace adequate sampling or multidisciplinary correlation.
