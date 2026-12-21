@@ -36,6 +36,27 @@ import {
   svMimics,
   svIhcHead,
   svIhcRows,
+  mimicIntro,
+  mimicAHead,
+  mimicARows,
+  mimicBRows,
+  mimicCHead,
+  mimicCRows,
+  atrophyHead,
+  atrophyRows,
+  atrophyPoints,
+  hyperPoints,
+  glandsPoints,
+  g710Points,
+  casesHead,
+  casesRows,
+  subHead,
+  subRows,
+  subGradeHead,
+  subGradeRows,
+  gleasonHead,
+  gleasonRows,
+  gleasonPoints,
   workflowGroups,
   signout,
   type Entity,
@@ -43,14 +64,41 @@ import {
 } from "./data";
 
 const IMG_BASE = "/images/prostate/";
-const figNo = (id: string) => figures.findIndex((f) => f.id === id) + 1;
+
+// Figures shown in reference panels, in page order (numbering follows render order).
+const panelFigs: Record<string, string[]> = {
+  grading: ["c-gleason", "c-gp3", "c-gp4", "c-gp5", "c-rfp"],
+  "mimic-atrophy": ["m-atrophy-types", "m-atrophy-simple", "m-partial", "m-atrophic-ca", "m-atrophic-dd"],
+  "mimic-hyper": ["m-adenosis", "m-adenosis2", "m-bch1", "m-bch2", "m-bch3", "m-sa", "m-ccch"],
+  "mimic-glands": ["m-cowper1", "m-cowper2", "m-cowper3", "m-cowper4", "m-mesonephric", "m-na1", "m-na2", "m-na-ihc", "m-na-case", "m-rad"],
+  "mimic-g710": ["m-xan1", "m-xan2", "m-xan-dd", "m-mal", "m-gran", "m-para1", "m-para2", "m-para-dd"],
+  subtypes: ["c-foamy", "c-foamy2", "c-paneth", "c-p63", "c-pinlike", "c-pinlike2", "c-idcp1", "c-idcp2", "c-idcp-pbx"],
+};
+const entityFigIds = (organ: OrganId) =>
+  entities.filter((e) => e.organ === organ).flatMap((e) => e.figs);
+const figOrder: string[] = [
+  ...entityFigIds("epi"),
+  ...entityFigIds("stromal"),
+  ...Object.keys(panelFigs).flatMap((k) => panelFigs[k]),
+  ...entityFigIds("sv"),
+];
+const figNo = (id: string) => figOrder.indexOf(id) + 1;
+
 
 const refLinks: { id: string; label: string }[] = [
   { id: "terms", label: "WHO5 changes" },
   { id: "grading", label: "Gleason and grade groups" },
+  { id: "gleason-patterns", label: "Gleason pattern morphology" },
   { id: "significance", label: "Clinical significance" },
   { id: "biopsy", label: "Biopsy reporting" },
   { id: "mimics", label: "Benign mimics" },
+  { id: "mimic-table", label: "Mimicker comparison tables" },
+  { id: "mimic-atrophy", label: "Atrophy vs atrophic carcinoma" },
+  { id: "mimic-hyper", label: "Adenosis, BCH, sclerosing adenosis" },
+  { id: "mimic-glands", label: "Cowper, nephrogenic adenoma, radiation" },
+  { id: "mimic-g710", label: "Xanthoma, paraganglia, granulomatous" },
+  { id: "mimic-cases", label: "Biopsy pitfall cases" },
+  { id: "subtypes", label: "Histologic subtypes and patterns" },
   { id: "ihc", label: "IHC markers" },
   { id: "imaging", label: "mpMRI and imaging" },
   { id: "focal", label: "Focal therapy histology" },
@@ -67,7 +115,7 @@ function Figs({ ids }: { ids: string[] }) {
     .filter((f): f is NonNullable<typeof f> => Boolean(f));
   if (!list.length) return null;
   return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {list.map((f) => (
         <figure
           key={f.id}
@@ -108,7 +156,7 @@ function Panel({
   return (
     <section
       id={id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-sm"
+      className="scroll-mt-28 md:scroll-mt-24 overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-sm"
     >
       <div className="h-1 bg-teal-600" />
       <div className="p-5">
@@ -207,7 +255,7 @@ function OrganHeading({
   count: number;
 }) {
   return (
-    <div id={id} className="scroll-mt-24">
+    <div id={id} className="scroll-mt-28 md:scroll-mt-24">
       <div className="flex items-center gap-4 border-b-2 border-teal-600 pb-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-xl font-bold text-white">
           {n}
@@ -244,7 +292,7 @@ function EntityCard({
   return (
     <article
       id={entity.id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="scroll-mt-28 md:scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
     >
       <button
         type="button"
@@ -425,7 +473,7 @@ export default function ProstaticTumorsPage() {
 
       <nav
         aria-label="Jump to section"
-        className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur"
+        className="relative z-20 border-b border-slate-200 bg-white/95 backdrop-blur md:sticky md:top-0"
       >
         <div className="mx-auto grid max-w-7xl gap-3 px-5 py-3 sm:grid-cols-2 lg:grid-cols-4">
           {organs.map((o) => (
@@ -611,10 +659,17 @@ export default function ProstaticTumorsPage() {
             <GridTable head={termsHead} rows={termsRows} />
           </Panel>
 
-          <Panel id="grading" title="Gleason patterns and WHO/ISUP grade groups">
+          <Panel id="grading" title="Gleason patterns and WHO/ISUP grade groups" figs={panelFigs.grading}>
             <Bullets items={gradingPoints} />
             <div className="mt-3">
               <GridTable head={gradeHead} rows={gradeRows} />
+            </div>
+          </Panel>
+
+          <Panel id="gleason-patterns" title="Gleason pattern morphology (2014 ISUP, adopted in WHO5)">
+            <GridTable head={gleasonHead} rows={gleasonRows} />
+            <div className="mt-3">
+              <Bullets items={gleasonPoints} />
             </div>
           </Panel>
 
@@ -628,6 +683,45 @@ export default function ProstaticTumorsPage() {
 
           <Panel id="mimics" title="Benign mimics of prostate cancer">
             <GridTable head={mimicHead} rows={mimicRows} />
+          </Panel>
+
+          <Panel id="mimic-table" title="Benign mimickers: overview and comparison tables">
+            <Bullets items={mimicIntro} />
+            <SubHead>Mimickers of Gleason score 6 (small crowded glands)</SubHead>
+            <GridTable head={mimicAHead} rows={mimicARows} />
+            <SubHead>Mimickers of Gleason score 7–10</SubHead>
+            <GridTable head={mimicAHead} rows={mimicBRows} />
+            <SubHead>Carcinoma subtypes and patterns that mimic benign conditions</SubHead>
+            <GridTable head={mimicCHead} rows={mimicCRows} />
+          </Panel>
+
+          <Panel id="mimic-atrophy" title="Atrophy and its variants versus atrophic pattern carcinoma" figs={panelFigs["mimic-atrophy"]}>
+            <Bullets items={atrophyPoints} />
+            <div className="mt-3">
+              <GridTable head={atrophyHead} rows={atrophyRows} />
+            </div>
+          </Panel>
+
+          <Panel id="mimic-hyper" title="Adenosis, basal cell hyperplasia, sclerosing adenosis, and clear cell cribriform hyperplasia" figs={panelFigs["mimic-hyper"]}>
+            <Bullets items={hyperPoints} />
+          </Panel>
+
+          <Panel id="mimic-glands" title="Cowper gland, mesonephric remnant, nephrogenic adenoma, and radiation atypia" figs={panelFigs["mimic-glands"]}>
+            <Bullets items={glandsPoints} />
+          </Panel>
+
+          <Panel id="mimic-g710" title="Xanthoma, paraganglia, malakoplakia, and granulomatous prostatitis (mimics of high-grade carcinoma)" figs={panelFigs["mimic-g710"]}>
+            <Bullets items={g710Points} />
+          </Panel>
+
+          <Panel id="mimic-cases" title="Problem diagnoses on biopsy and TURP: case-based pitfalls">
+            <GridTable head={casesHead} rows={casesRows} />
+          </Panel>
+
+          <Panel id="subtypes" title="Histologic subtypes and patterns of prostatic carcinoma (WHO5)" figs={panelFigs.subtypes}>
+            <GridTable head={subHead} rows={subRows} />
+            <SubHead>Grading rules by subtype</SubHead>
+            <GridTable head={subGradeHead} rows={subGradeRows} />
           </Panel>
 
           <Panel id="ihc" title="IHC markers in prostate pathology">
@@ -657,7 +751,7 @@ export default function ProstaticTumorsPage() {
             <Bullets items={testPoints} />
           </Panel>
 
-          <div id="epi" className="scroll-mt-24 grid gap-5 lg:grid-cols-2">
+          <div id="epi" className="scroll-mt-28 md:scroll-mt-24 grid gap-5 lg:grid-cols-2">
             <Panel title="Epidemiology and risk factors">
               <Bullets items={epiPoints} />
             </Panel>
@@ -666,7 +760,7 @@ export default function ProstaticTumorsPage() {
             </Panel>
           </div>
 
-          <div id="workflow" className="scroll-mt-24 grid gap-5 lg:grid-cols-2">
+          <div id="workflow" className="scroll-mt-28 md:scroll-mt-24 grid gap-5 lg:grid-cols-2">
             <Panel title="Practical differential diagnosis workflow">
               <div className="space-y-4">
                 {workflowGroups.map((g) => (
@@ -721,7 +815,7 @@ export default function ProstaticTumorsPage() {
           <b className="text-slate-700">Scope note:</b> Based on the WHO Classification of
           Tumours, 5th edition (urinary and male genital tumours: prostate and seminal vesicle chapters), with figures
           from the USCAP 2020 short course SC10, Part 2 (Prostate Pathology) by Rafael E. Jimenez,
-          MD (Mayo Clinic); each figure lists its credit. Where the lecture and WHO 5th edition
+          MD (Mayo Clinic), and from lectures by Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic): Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign; Problem Diagnoses on Prostate Biopsies and TURP; WHO 2016 and Beyond; and Prostate Cancer Grading, Staging and Reporting. Each figure lists its credit. Where the lecture and WHO 5th edition
           differ, WHO terminology and criteria are used. IHC patterns are summarized for
           differential diagnosis; no single stain should be interpreted in isolation.
           Educational reference; confirm with current WHO, AJCC, ISUP, and institutional

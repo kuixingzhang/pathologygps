@@ -1689,3 +1689,761 @@ export const entities: Entity[] = [
   ]
  }
 ];
+
+// ===== Added: mimickers, subtypes, and grading figures (Magi-Galluzzi lectures) =====
+
+export const mimicIntro: string[] = [
+ "Core message: most lesions that mimic cancer are small crowded glands (Gleason score 6 look-alikes) or cellular or foamy proliferations (Gleason score 7–10 look-alikes); knowing each lesion's setting and unique feature prevents overdiagnosis.",
+ "Approach (lecture): at low power assess architecture and growth pattern and luminal contents; then cytoplasmic features; at high power assess nuclei; then look at the stroma (cellularity, hyalinization, inflammation); use IHC last.",
+ "Cancer criteria (WHO5): pathognomonic = perineural invasion, glomerulations, mucinous fibroplasia; major = infiltrative growth, absent basal cells, nuclear atypia; minor = amphophilic cytoplasm, hyperchromasia, intraluminal eosinophilic material, crystalloids, blue-tinged mucin, adjacent HGPIN, periacinar clefting.",
+ "Mimickers of Gleason score 6 (small crowded glands): adenosis, atrophy, basal cell hyperplasia, Cowper gland, mesonephric remnant hyperplasia, mucinous metaplasia, nephrogenic adenoma, radiation atypia, and verumontanum mucosal gland hyperplasia.",
+ "Mimickers of Gleason score 7–10: clear cell cribriform hyperplasia, malakoplakia, nonspecific granulomatous prostatitis, paraganglia, sclerosing adenosis, signet ring–like lymphocytes or stromal cells, and xanthoma.",
+ "Normal anatomic structures that can be mistaken for tumor: central zone glands, seminal vesicle and ejaculatory duct epithelium, Cowper gland, verumontanum mucosal glands, mesonephric remnants, and paraganglia."
+];
+
+export const mimicAHead: string[] = [
+ "Mimicker",
+ "Setting",
+ "Key histology",
+ "IHC",
+ "How to separate from carcinoma"
+];
+
+export const mimicARows: string[][] = [
+ [
+  "Adenosis (atypical adenomatous hyperplasia)",
+  "Transition zone and periurethral; 2–20% of TURP, about 1% of biopsies, up to 33% of prostatectomies; often multifocal",
+  "Lobular proliferation of small crowded glands merging with larger benign glands; pale to clear cytoplasm; bland nuclei, rare small nucleoli; corpora amylacea common",
+  "Fragmented HMWCK and p63; focal PSA and PSAP; AMACR positive in about 10%",
+  "Lobular architecture, no markedly enlarged nuclei or very large nucleoli, fragmented basal layer; not associated with increased cancer risk"
+ ],
+ [
+  "Atrophy (simple, cystic, partial) and post-atrophic hyperplasia",
+  "Very common and age-related; mostly peripheral zone, also central and transition zones; often with inflammation",
+  "Distorted glands with scant cytoplasm and crowded nuclei (basophilic look); partial atrophy has pale cytoplasm and an undulating luminal surface with papillary infolding; post-atrophic hyperplasia is a lobular cluster of small atrophic acini around a dilated duct with stromal sclerosis",
+  "Basal cells intact or patchy (HMWCK, p63)",
+  "Lobular pattern, bland nuclei, inconspicuous nucleoli, patchy basal cells (see the atrophy versus atrophic carcinoma table)"
+ ],
+ [
+  "Basal cell hyperplasia (BCH)",
+  "Mostly transition zone; 3–15%; uncommon in the peripheral zone",
+  "Complete: solid nests of dark blue cells without luminal differentiation. Incomplete: small lumina lined by clear cells and surrounded by several layers of basal cells. Unusual patterns: intracytoplasmic globules, lamellar calcifications, pseudocribriform architecture, prominent nucleoli, mitoses, increased stromal cellularity",
+  "Strong HMWCK and p63; weak or focal PSA and PSAP",
+  "Basal-cell phenotype on IHC; nodular, BPH-associated growth in acellular stroma"
+ ],
+ [
+  "Cowper (bulbourethral) gland",
+  "Paired glands (about 1 cm) in skeletal muscle of the urogenital diaphragm near the apex; incidental in 0.006% of needle biopsies",
+  "Circumscribed lobule of small uniform acini lined by mucin-filled cells with a central duct; bland small nuclei, inconspicuous nucleoli; mimics foamy gland carcinoma",
+  "Mucicarmine, PAS-D, and Alcian blue positive; S-100 positive; PSA variable, PSAP negative; basal cells SMA positive; HMWCK positive in ducts, weak around acini",
+  "Lobular configuration with a central duct, mucinous cytoplasm, apical location near skeletal muscle; p63-positive basal cells"
+ ],
+ [
+  "Mesonephric remnant hyperplasia",
+  "Uncommon; 0.6% of TURP",
+  "Lobular or infiltrative proliferation of crowded small tubules lined by cuboidal cells with scant cytoplasm; small acini with colloid-like secretions; solid nests with empty lumina; bland nuclei, no prominent nucleoli",
+  "PAS- and Alcian blue–positive secretions; variable HMWCK; PSA and PSAP negative",
+  "Colloid-like eosinophilic secretions, bland cytology, PSA-negative"
+ ],
+ [
+  "Nephrogenic adenoma",
+  "Mostly urinary bladder; also prostatic urethra; associated with radiation, surgery, stones, instrumentation, BCG, and renal transplantation",
+  "Tubules, cords, and signet ring–like tubules with prominent nucleoli; may involve muscle; blue-tinged secretions in about one third; patterns: tubular, cystic, polypoid-papillary, diffuse, flat",
+  "AMACR focal to diffuse; PAX2 and CK7 positive; PSA focal in about one third and PSAP in about half; HMWCK negative in some; PSMA-block negative",
+  "Hobnail cells in granulation tissue or urethral mucosa, history of instrumentation or radiation, PAX2 positive"
+ ],
+ [
+  "Radiation atypia",
+  "After radiotherapy; may coexist with residual carcinoma",
+  "Severe cytologic atypia in benign glands (enlarged hyperchromatic nuclei, prominent nucleoli), prominent atrophy, urothelial or squamous metaplasia, stromal fibrosis and edema, arterial changes",
+  "HMWCK or p63 is invaluable in difficult cases",
+  "Atypia without an infiltrative architecture; basal cells present"
+ ],
+ [
+  "Mucinous metaplasia",
+  "Uncommon",
+  "Benign glands lined by mucin-rich cells",
+  "Basal cells retained",
+  "Bland nuclei with preserved basal cells; do not confuse with foamy gland or mucinous carcinoma"
+ ],
+ [
+  "Verumontanum mucosal gland hyperplasia",
+  "Verumontanum (urethral crest)",
+  "Crowded small glands at the verumontanum",
+  "Basal cells present (patchy)",
+  "Characteristic location and bland cytology"
+ ]
+];
+
+export const mimicBRows: string[][] = [
+ [
+  "Clear cell cribriform hyperplasia",
+  "8% of untreated prostates; central and transition zones",
+  "Nodular at low power; glands with cribriform and complex papillary proliferation; clear cytoplasm, uniform round lumina, small bland nuclei without prominent nucleoli",
+  "Prominent focal basal cell layer (HMWCK positive)",
+  "Basal cells, bland nuclei; not a risk factor for neoplasia"
+ ],
+ [
+  "Malakoplakia",
+  "Rare; prostate involved in about 10% of cases; infiltrative lesion",
+  "Diffuse sheets of macrophages admixed with lymphocytes and plasma cells; intra- and extracellular Michaelis-Gutmann bodies; variant of granulomatous prostatitis from defective lysosomal digestion of bacteria",
+  "von Kossa and PAS-D positive bodies; CD68 positive; PSA, PSAP, and keratin negative",
+  "Histiocytes with targetoid calcified bodies; no epithelial markers"
+ ],
+ [
+  "Nonspecific granulomatous prostatitis",
+  "3.4% of unselected specimens",
+  "Focal or diffuse histiocytic process centered on ducts and acini with lymphocytes, plasma cells, eosinophils, and neutrophils; early phase has dilated ducts filled with neutrophils, debris, and desquamated cells; old phase is more fibrotic; no caseation",
+  "AE1/3 negative, PSA negative; KP-1 and CD68 positive",
+  "Inflammatory background with histiocytes; epithelioid cells are keratin negative"
+ ],
+ [
+  "Paraganglia",
+  "Prostatic stroma or bladder neck muscle next to the lateral neurovascular bundle",
+  "Small solid nests with clear or amphophilic finely granular cytoplasm in a zellballen pattern; hyperchromatic nuclei with inconspicuous nucleoli",
+  "Chromogranin, synaptophysin, NSE, and S-100 positive; PSA and PSAP negative; CAM5.2 negative in the lecture case",
+  "Neuroendocrine phenotype; avoid misreading as extraprostatic tissue or tumor (overstaging of organ-confined cancer)"
+ ],
+ [
+  "Sclerosing adenosis",
+  "Largely restricted to the transition zone",
+  "Circumscribed proliferation of well-formed glands and single cells in dense spindle cell stroma; thick eosinophilic basement membrane; clear or eosinophilic cytoplasm; prominent, sometimes hyperplastic basal cells; no significant atypia; crystalloids or acid mucin may be present",
+  "Basal cells express HMWCK, p63, SMA, and S-100",
+  "Basal cells that express myoepithelial markers (SMA, S-100)"
+ ],
+ [
+  "Signet ring–like lymphocytes and stromal cells; crushed lymphocytes",
+  "Small biopsies with crush artifact",
+  "Single cells with clear or vacuolated cytoplasm or crushed dark nuclei in the stroma",
+  "Keratin and prostate markers negative; lymphoid or stromal markers positive",
+  "Lack of gland formation with negative epithelial stains; pursue IHC when single cells raise concern for pattern 5"
+ ],
+ [
+  "Xanthoma",
+  "Rare; circumscribed collections",
+  "Circumscribed cluster of uniform lipid-laden histiocytes with clear to foamy vacuolated cytoplasm; benign-appearing nuclei without prominent nucleoli; no gland formation",
+  "CD68 positive; CK, PSA, and PSAP negative",
+  "Histiocytic phenotype; differential diagnosis is foamy high-grade adenocarcinoma"
+ ]
+];
+
+export const mimicCHead: string[] = [
+ "Carcinoma subtype or pattern",
+ "Benign condition it mimics",
+ "Clues that favor carcinoma"
+];
+
+export const mimicCRows: string[][] = [
+ [
+  "Atrophic pattern",
+  "Atrophy",
+  "Infiltrative single glands, prominent nucleoli, hard eosinophilic secretions, absent basal cells"
+ ],
+ [
+  "Foamy gland",
+  "Xanthoma, Cowper gland",
+  "Glandular architecture; basal cells absent; AMACR positive in more than 90%"
+ ],
+ [
+  "Pseudohyperplastic",
+  "Epithelial hyperplasia, HGPIN",
+  "Glandular crowding, nuclear enlargement, macronucleoli, intraluminal crystalloids; complete loss of basal cells; AMACR positive in 70–83%"
+ ],
+ [
+  "Carcinoma with inflammation",
+  "Inflammatory atypia",
+  "Nuclear atypia and infiltrative growth beyond reactive change"
+ ],
+ [
+  "Signet ring–like",
+  "Artifactual change",
+  "Vacuoles displacing nuclei; epithelial markers positive; at least 25% of tumor cells for the subtype"
+ ],
+ [
+  "PIN-like carcinoma",
+  "HGPIN",
+  "Crowded glands, no basal cells, PSA positive, no fibrovascular papillae or necrosis"
+ ],
+ [
+  "IDC-P",
+  "HGPIN",
+  "Preserved basal cells but dense cribriform or solid growth, comedonecrosis, or nuclei at least 6 times normal"
+ ],
+ [
+  "Ductal adenocarcinoma, papillary pattern",
+  "HGPIN",
+  "True papillae with fibrovascular cores; tall pseudostratified cells"
+ ]
+];
+
+export const atrophyHead: string[] = [
+ "Feature",
+ "Atrophy",
+ "Atrophic pattern carcinoma"
+];
+
+export const atrophyRows: string[][] = [
+ [
+  "Architecture",
+  "Preservation of lobular architecture; low-power feature",
+  "Infiltrative appearance; single separate glands between larger benign glands"
+ ],
+ [
+  "Basal cell layer",
+  "Usually intact (patchy in partial atrophy)",
+  "Absent"
+ ],
+ [
+  "Adjacent acini",
+  "Often atrophic",
+  "Variable"
+ ],
+ [
+  "Nuclei (enlargement)",
+  "Normal or mild",
+  "Moderate to severe; high nuclear-to-cytoplasmic ratio"
+ ],
+ [
+  "Nucleoli",
+  "Inconspicuous",
+  "Prominent"
+ ],
+ [
+  "Hard eosinophilic secretions",
+  "Rare",
+  "Very common"
+ ],
+ [
+  "Basophilic mucin",
+  "Rare",
+  "Common"
+ ],
+ [
+  "Crystalloids",
+  "Rare",
+  "Occasional"
+ ]
+];
+
+export const atrophyPoints: string[] = [
+ "Atrophy types: simple, cystic, partial, and post-atrophic hyperplasia; all can look infiltrative and basophilic at low power because of scant cytoplasm and crowded nuclei.",
+ "Partial atrophy: lobular or diffuse pattern, pale cytoplasm lacking basophilia, nuclei spaced apart (may span the cell height), undulating luminal surface with papillary infolding; basal cells are patchy with HMWCK or p63, which is a benign finding.",
+ "Post-atrophic hyperplasia: lobular distribution of small atrophic acini around a large dilated duct, with stromal fibrosis or sclerosis; basal cells are preserved.",
+ "WHO5: atrophic pattern carcinoma (up to 16% of prostatectomies) is usually mixed with typical carcinoma; AMACR is negative in 30%; some are p63 positive (aberrant), so use HMWCK; usually Gleason pattern 3.",
+ "Criteria table adapted from Cheville and Bostwick (Am J Surg Pathol 1995) and Elgan (Am J Surg Pathol 1997) as cited in the lecture."
+];
+
+export const hyperPoints: string[] = [
+ "Adenosis: key features separating it from carcinoma are lack of significantly enlarged nuclei, absence of very large nucleoli, small crowded glands that share cytoplasmic and nuclear features with adjacent recognizably benign glands within the nodule, a fragmented basal cell layer, and corpora amylacea (common in adenosis, rare in carcinoma).",
+ "Adenosis was the source of most historical Gleason score 2–4 diagnoses (original patterns 1 and 2); Gleason score 2–4 should not be diagnosed on needle biopsy.",
+ "BCH: nodular or diffuse proliferation of round, occasionally cribriform glands associated with acellular stroma (part of the BPH spectrum); IHC pattern is strong HMWCK or p63 with weak or focal PSA and PSAP.",
+ "Sclerosing adenosis: transition zone, circumscribed, spindle-cell stroma with a thick basement membrane; basal cells express HMWCK, p63, SMA, and S-100.",
+ "Clear cell cribriform hyperplasia: cribriform nodules with clear cytoplasm and uniform round lumina, focal prominent basal cells; not a risk factor for neoplasia."
+];
+
+export const glandsPoints: string[] = [
+ "Cowper gland: look for a circumscribed lobule of uniform mucinous acini with a central duct next to skeletal muscle near the apex; mucin stains (mucicarmine, PAS-D, Alcian blue) are positive, p63 highlights basal cells, and PSAP is negative.",
+ "Nephrogenic adenoma: when a small group of AMACR-positive tubules appears in granulation tissue or urethral mucosa (often after radiation, instrumentation, or surgery), consider PAX2 and CK7 (positive) with p63, PSA, and PSMA-block (negative).",
+ "Radiation: benign glands can show severe atypia, so base the diagnosis on architecture; HMWCK or p63 is invaluable.",
+ "Mesonephric remnant hyperplasia: colloid-like secretions, bland cells, PSA and PSAP negative."
+];
+
+export const g710Points: string[] = [
+ "Paraganglia: neuroendocrine marker positive, PSA and PSAP negative; a cluster of cells with clear granular cytoplasm in muscle or fibrous stroma is not high-grade carcinoma if keratin (CAM5.2), AMACR, and p63 are negative.",
+ "Xanthoma versus foamy high-grade adenocarcinoma: xanthoma has no gland formation or nuclear atypia and is CD68 positive and CK negative; foamy carcinoma is keratin positive with nuclear atypia and nucleoli.",
+ "Malakoplakia and granulomatous prostatitis: histiocytic infiltrates (CD68 or KP-1 positive, keratin negative); look for Michaelis-Gutmann bodies in malakoplakia."
+];
+
+export const casesHead: string[] = [
+ "Biopsy or TURP scenario",
+ "Diagnosis",
+ "Key observations"
+];
+
+export const casesRows: string[][] = [
+ [
+  "Needle biopsy, right apex, elevated PSA; pale lobule in the core",
+  "Cowper gland",
+  "Lobule of mucinous glands with bland nuclei; p63-positive basal cells; differential was foamy gland carcinoma and mucinous metaplasia"
+ ],
+ [
+  "TURP, 80-year-old man after radiotherapy for Gleason score 3+4=7, hematuria, calcified tissue",
+  "Nephrogenic adenoma",
+  "Tubules and signet ring–like cells; AE1/3, CAM5.2, CK7, and PAX2 positive; p63, PSA, and PSMA negative"
+ ],
+ [
+  "Needle biopsy, nests of clear cells in muscle, PSA elevated",
+  "Paraganglia",
+  "CAM5.2 negative, S-100 positive; high-grade carcinoma in the differential is CAM5.2 positive and p63 negative"
+ ],
+ [
+  "Needle biopsy with foamy cells around a benign gland",
+  "Xanthoma",
+  "CD68 positive, CAM5.2 negative; foamy high-grade carcinoma shows nuclear atypia and keratin positivity"
+ ],
+ [
+  "Needle biopsy, nests and cords with deeply amphophilic cytoplasm",
+  "Adenocarcinoma with Paneth cell–like neuroendocrine differentiation",
+  "Chromogranin and synaptophysin positive, rare eosinophilic granules, low Ki-67 (under 5%); do not upgrade the Gleason score (WHO5)"
+ ],
+ [
+  "Needle biopsy, a few atypical glands; p63/ERG negative",
+  "Small focus of atypical glands (ASAP)",
+  "Negative p63 in a small atypical focus is not diagnostic of cancer; repeat biopsy if clinically indicated"
+ ],
+ [
+  "Needle biopsy, atrophic-looking glands, nests, and cords",
+  "Adenocarcinoma with aberrant p63 expression",
+  "Diffuse nonbasal nuclear p63; HMWCK and CK5/6 negative; about 0.3% of cases; usually coexists with typical carcinoma; no proven prognostic significance"
+ ],
+ [
+  "Needle biopsy, large glands with tall columnar cells and mucin",
+  "PIN-like carcinoma",
+  "PSA positive; p63 labels only scattered basal cells; CDX2 negative; Gleason score 3+3=6 (WHO5)"
+ ],
+ [
+  "TURP frozen section, tumor throughout the prostatic urethra",
+  "Gleason score 4+5=9 (Grade Group 5) adenocarcinoma with intraductal features",
+  "Frozen section was read as urothelial carcinoma colonizing ducts; NKX3.1 positive and GATA3 negative in the tumor confirmed prostatic origin"
+ ]
+];
+
+export const subHead: string[] = [
+ "Subtype or pattern",
+ "Frequency and WHO5 status",
+ "Key histology",
+ "IHC and molecular",
+ "Grade and behavior"
+];
+
+export const subRows: string[][] = [
+ [
+  "Atrophic pattern (includes carcinoma with aberrant p63)",
+  "Pattern; up to 16% of prostatectomies",
+  "Marked loss of cytoplasm mimicking atrophy; single separate infiltrative glands, usually mixed with typical carcinoma",
+  "AMACR negative in 30%; some are p63 positive and HMWCK or CK5/6 negative; no basal cells with HMWCK",
+  "Usually Gleason pattern 3; p63-positive tumors have no proven prognostic significance"
+ ],
+ [
+  "Pseudohyperplastic pattern",
+  "Pattern; nearly always with other acinar carcinoma in prostatectomies; may be up to 90% of tumor in a core",
+  "Large branching glands with papillary infolding mimicking hyperplasia; crowding, nuclear enlargement, macronucleoli, crystalloids, debris",
+  "Complete loss of basal cells; AMACR positive in 70–83%; HOXB13 G84E–related familial cancers often pseudohyperplastic",
+  "Behaves like other well-differentiated Gleason pattern 3 tumors"
+ ],
+ [
+  "Microcystic pattern",
+  "Pattern; 11% of prostatectomies",
+  "Dilated malignant glands, about 10 times the size of usual acini; resembles cystic atrophy",
+  "—",
+  "Gleason pattern 3; higher-grade carcinoma may be elsewhere"
+ ],
+ [
+  "Foamy gland pattern",
+  "Pattern; 17% of biopsies and a similar fraction of prostatectomies",
+  "Abundant xanthomatous cytoplasm with pyknotic nuclei lacking macronucleoli; vesicles contain neither lipid nor neutral mucin",
+  "AMACR positive in over 90%; basal cells absent",
+  "Mostly Gleason score 6 or 7 (scores 8–10 reported); prognosis equals usual acinar carcinoma of the same grade"
+ ],
+ [
+  "Mucinous (colloid) adenocarcinoma",
+  "Pattern; at least 25% of tumor with extraluminal mucin, diagnosable only in excisions",
+  "Glands with extraluminal mucin pools; below 25% report adenocarcinoma with mucinous features",
+  "Mostly retains PTEN",
+  "Similar to, or better than, non-mucinous cancer of the same grade"
+ ],
+ [
+  "Signet ring cell–like carcinoma",
+  "Subtype; at least 25% of tumor cells; about 2%",
+  "Intracytoplasmic vacuoles that displace the nucleus; usually mucin negative",
+  "Prostate-lineage markers; exclude metastatic gastric or colorectal signet ring carcinoma",
+  "Associated with higher Gleason patterns; usually poor prognosis"
+ ],
+ [
+  "Pleomorphic giant cell carcinoma",
+  "Subtype; rare (small series of 30 patients or fewer)",
+  "Bizarre multinucleated giant cells with atypical mitoses; 5% to 70% or more of tumor; often after ADT or radiation",
+  "At least one prostate marker (PSA, P501S, NKX3.1, HOXB13, AR) positive; infrequent ERG rearrangement, frequent PTEN loss and TP53 mutation",
+  "Clinically highly aggressive"
+ ],
+ [
+  "Sarcomatoid carcinoma",
+  "Subtype; exceedingly rare; usually after irradiation",
+  "Spindle cell sarcoma, sometimes with heterologous leiomyomatous, angiosarcomatous, chondroid, or osseous elements",
+  "AR may be lost; PSA usually negative; TMPRSS2::ERG FISH can confirm prostatic origin",
+  "Prognosis generally dismal"
+ ],
+ [
+  "PIN-like carcinoma",
+  "Subtype; uncommon; moved to acinar chapter in WHO5",
+  "Large discrete flat or tufted glands with pseudostratified or cuboidal cells; crowded; no fibrovascular papillae, complex cribriform glands, or necrosis",
+  "No basal cells; frequent RAF/RAS-pathway mutations",
+  "Favorable; assigned Gleason score 3+3=6"
+ ],
+ [
+  "Ductal adenocarcinoma",
+  "Separate type in WHO5; may be admixed with acinar carcinoma",
+  "Papillary structures and complex or cribriform glands lined by tall columnar pseudostratified cells",
+  "Immunophenotype similar to acinar; clonally related to coexisting acinar carcinoma",
+  "Graded as pattern 4, or pattern 5 with comedonecrosis; often periurethral and understaged"
+ ],
+ [
+  "Intraductal carcinoma of the prostate (IDC-P)",
+  "Within pre-existing ducts and acini; two biologic situations (with invasive carcinoma, or isolated)",
+  "Solid or dense cribriform growth, or loose cribriform or micropapillary growth with comedonecrosis or marked atypia (nuclei at least 6 times normal)",
+  "Basal cells preserved (p63, HMWCK); ERG rearrangement in most; PTEN loss in about 85%",
+  "Not graded when isolated on biopsy; note its presence with invasive cancer; adverse prognosis"
+ ],
+ [
+  "Adenocarcinoma with Paneth cell–like neuroendocrine differentiation",
+  "Rare pattern within acinar carcinoma",
+  "Nests and cords with deeply amphophilic cytoplasm and rare eosinophilic granules; small nuclei without prominent nucleoli",
+  "Chromogranin and synaptophysin positive; Ki-67 low",
+  "The single-cell infiltrative pattern should not upgrade the Gleason score"
+ ]
+];
+
+export const subGradeHead: string[] = [
+ "Situation",
+ "Grading rule (WHO5)"
+];
+
+export const subGradeRows: string[][] = [
+ [
+  "Usual acinar adenocarcinoma",
+  "Gleason pattern 3 (discrete well-formed glands), 4 (fused, cribriform, poorly formed, glomeruloid), 5 (no gland formation, or necrosis); score = primary + highest remaining pattern on biopsy"
+ ],
+ [
+  "Atrophic and microcystic patterns",
+  "Usually Gleason pattern 3"
+ ],
+ [
+  "Foamy gland pattern",
+  "Mostly Gleason score 6 or 7; grade by architecture"
+ ],
+ [
+  "PIN-like carcinoma",
+  "Gleason score 3+3=6"
+ ],
+ [
+  "Ductal adenocarcinoma",
+  "Pattern 4; pattern 5 with comedonecrosis"
+ ],
+ [
+  "IDC-P",
+  "Isolated IDC-P on biopsy is not graded; comment on its association with aggressive cancer. With invasive carcinoma, note its presence"
+ ],
+ [
+  "Paneth cell–like neuroendocrine differentiation",
+  "Single-cell infiltrative pattern should not upgrade the Gleason score"
+ ],
+ [
+  "Squamous cell carcinoma",
+  "Gleason grading does not apply; grade as well, moderately, or poorly differentiated"
+ ],
+ [
+  "Hormone-treated tumors",
+  "Gleason grading is not recommended"
+ ]
+];
+
+export const gleasonHead: string[] = [
+ "Pattern",
+ "Includes (2014 ISUP and WHO5)",
+ "Excluded or reclassified"
+];
+
+export const gleasonRows: string[][] = [
+ [
+  "3",
+  "Discrete, well-formed individual glands of variable size and shape; branching glands are allowed",
+  "Small cribriform glands (all cribriform glands are pattern 4)"
+ ],
+ [
+  "4",
+  "Cribriform, fused, poorly formed, and glomeruloid glands",
+  "The term hypernephromatoid should not be used; occasional or seemingly poorly formed or fused glands between well-formed glands are insufficient for pattern 4; pattern 4 is judged at 10× objective magnification"
+ ],
+ [
+  "5",
+  "Solid sheets, cords, or single cells; solid nests with or without comedonecrosis; unequivocal comedonecrosis even if focal",
+  "—"
+ ]
+];
+
+export const gleasonPoints: string[] = [
+ "Gleason score 2–4 should not be diagnosed on needle biopsy (poor reproducibility; most historical cases were adenosis).",
+ "Borderline pattern 3 versus 4 with crush artifact: favor the lower grade (98% consensus, 2014 ISUP).",
+ "Pitfalls: very small well-formed glands versus ill-defined glands, and tangentially cut glands that look fused; evaluate multiple levels.",
+ "Tertiary pattern 5 on prostatectomy: if more than 5% it becomes the secondary pattern; if 5% or less, report it as tertiary.",
+ "Lecture: GS 6 is the lowest score on biopsy, and modification of patterns increased GS 7 and decreased GS 6; hazard ratios for biochemical recurrence on biopsy: Grade Group 2 about 2.5, GG3 5.7, GG4 9.1, GG5 13.8 versus GG1 (Epstein et al., Eur Urol 2016)."
+];
+
+export const newFigures: Fig[] = [
+ {
+  "id": "m-adenosis",
+  "file": "m-adenosis.jpg",
+  "caption": "Adenosis (atypical adenomatous hyperplasia): circumscribed lobular proliferation of small, closely spaced glands (dashed line, left) with minimal infiltration into the surrounding stroma (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 5). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-adenosis2",
+  "file": "m-adenosis2.jpg",
+  "caption": "Adenosis: discontinuous (fragmented) p63 basal cell staining (left, H&E and p63); at high power (right) the cytoplasm is abundant and pale to clear, nuclei are bland with small nucleoli, and a rare prominent nucleolus may be seen (arrows).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 7, 6). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-atrophy-types",
+  "file": "m-atrophy-types.jpg",
+  "caption": "Four patterns of atrophy that can mimic carcinoma: simple atrophy, cystic atrophy, partial atrophy, and post-atrophic hyperplasia.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 8). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-atrophy-simple",
+  "file": "m-atrophy-simple.jpg",
+  "caption": "Simple atrophy (left) and post-atrophic hyperplasia (right; H&E and p63 with a preserved basal cell layer).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 9, 10). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-partial",
+  "file": "m-partial.jpg",
+  "caption": "Partial atrophy: H&E with p63 and HMWCK (left). Basal cell staining is patchy rather than absent (right, HMWCK), which supports a benign diagnosis.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 14, 13). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-atrophic-ca",
+  "file": "m-atrophic-ca.jpg",
+  "caption": "Atrophic pattern of adenocarcinoma: atrophic-appearing atypical glands infiltrating among larger benign glands (left); high nuclear-to-cytoplasmic ratio, enlarged hyperchromatic nuclei, and hard eosinophilic secretions (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 17). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-atrophic-dd",
+  "file": "m-atrophic-dd.jpg",
+  "caption": "Low-grade adenocarcinoma mimicking partial atrophy (left) and a similar focus with HMWCK negative (right), showing absent basal cells.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 14, 16). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-bch1",
+  "file": "m-bch1.jpg",
+  "caption": "Basal cell hyperplasia (BCH): nodular or diffuse proliferation of round glands in acellular stroma (left). Complete BCH shows solid nests of dark blue basal cells; incomplete BCH shows residual small lumina lined by cells with clear cytoplasm, surrounded by multiple layers of basal cells (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 18, 19). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-bch2",
+  "file": "m-bch2.jpg",
+  "caption": "BCH, unusual patterns: lamellar calcification and prominent nucleoli (arrows) in dense, hyperchromatic basal cell nests (left); basal cell nests with calcified secretion and a glandular lumen (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 19, 21). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-bch3",
+  "file": "m-bch3.jpg",
+  "caption": "BCH: strong, diffuse p63 nuclear staining of the proliferating basal cells (upper right of the IHC pair), with H&E of the same pattern (below).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 20). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-cowper1",
+  "file": "m-cowper1.jpg",
+  "caption": "Cowper (bulbourethral) gland: a circumscribed lobule of uniform acini lined by mucin-filled cells with a central duct (arrows).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 22, 23). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-cowper2",
+  "file": "m-cowper2.jpg",
+  "caption": "Cowper gland special stains: mucicarmine- and PAS-positive mucin (left, PAS at right), and p63 highlighting basal cells around the acini (below).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 24, 26). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-cowper3",
+  "file": "m-cowper3.jpg",
+  "caption": "Differential diagnosis: low-grade or foamy gland adenocarcinoma (left) and foamy gland adenocarcinoma (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 26, 28). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-cowper4",
+  "file": "m-cowper4.jpg",
+  "caption": "Case: Cowper gland in a right apical needle biopsy (circled), a lobule of mucinous cells with bland nuclei, and p63-positive basal cells.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 3, 4, 8. Original image source not stated on the slide."
+ },
+ {
+  "id": "m-mesonephric",
+  "file": "m-mesonephric.jpg",
+  "caption": "Mesonephric remnant hyperplasia: lobular or infiltrative proliferation of crowded small tubules lined by cuboidal cells with scant cytoplasm; small acini contain colloid-like secretions (PAS, Alcian blue positive).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 28, 29). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-na1",
+  "file": "m-na1.jpg",
+  "caption": "Nephrogenic adenoma: small tubules and cysts lined by cuboidal to hobnail cells (left), and tubular and cystic patterns at higher power (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 30, 31). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-na2",
+  "file": "m-na2.jpg",
+  "caption": "Nephrogenic adenoma mimicking prostate cancer on TURP after radiotherapy: small tubules infiltrating muscle (arrows, left) with prominent nucleoli (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 32). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-na-ihc",
+  "file": "m-na-ihc.jpg",
+  "caption": "Nephrogenic adenoma immunostains: AE1/3 and CAM5.2 positive; p63, PSA, and PSMA negative; AMACR weak or focal; CK7 positive and PAX2 positive (right panel); PSMA-block negative.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 33). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-na-case",
+  "file": "m-na-case.jpg",
+  "caption": "Case (TURP, 80-year-old man after radiotherapy for Gleason score 3+4=7 cancer): small tubules and signet-ring-like cells (above) and the immunostain panels (below).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 11, 12, 15, 17. Original image source not stated on the slide."
+ },
+ {
+  "id": "m-rad",
+  "file": "m-rad.jpg",
+  "caption": "Radiation atypia in benign glands and stroma: severe cytologic atypia with enlarged hyperchromatic nuclei and prominent nucleoli (arrows), but no infiltrative architecture.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 34). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-ccch",
+  "file": "m-ccch.jpg",
+  "caption": "Clear cell cribriform hyperplasia: nodular proliferation of glands with cribriform and complex papillary architecture (left); clear cytoplasm, uniform round lumina, and a prominent focal basal cell layer (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 36). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-mal",
+  "file": "m-mal.jpg",
+  "caption": "Malakoplakia: diffuse sheets of macrophages with Michaelis-Gutmann bodies (arrows) admixed with lymphocytes and plasma cells.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 37). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-gran",
+  "file": "m-gran.jpg",
+  "caption": "Nonspecific granulomatous prostatitis: early phase (left, neutrophils and histiocytes with debris) and old phase (right, more prominent fibrous component).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 38). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-para1",
+  "file": "m-para1.jpg",
+  "caption": "Paraganglia: small solid nests of cells with clear or amphophilic finely granular cytoplasm in a zellballen arrangement (left); synaptophysin positive (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 39). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-para2",
+  "file": "m-para2.jpg",
+  "caption": "Case: paraganglia in a needle biopsy (upper, nest of cells in muscle), with S-100 positive (lower left) and CAM5.2 negative (lower right) immunostains.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 20, 24, 23. Original image source not stated on the slide."
+ },
+ {
+  "id": "m-para-dd",
+  "file": "m-para-dd.jpg",
+  "caption": "Paraganglia versus high-grade adenocarcinoma on H&E (left), with p63, AMACR, and CAM5.2 immunostains of the carcinoma (right): the carcinoma is CAM5.2 positive and p63 negative.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 28, 27. Original image source not stated on the slide."
+ },
+ {
+  "id": "m-sa",
+  "file": "m-sa.jpg",
+  "caption": "Sclerosing adenosis: circumscribed proliferation of well-formed glands and single cells in dense spindle cell stroma with a thick basement membrane (left); basal cells express p63 and SMA (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 43, 44). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-xan1",
+  "file": "m-xan1.jpg",
+  "caption": "Xanthoma: circumscribed collections of lipid-laden histiocytes (left) with clear to foamy vacuolated cytoplasm and benign nuclei without prominent nucleoli (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout page 45). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-xan2",
+  "file": "m-xan2.jpg",
+  "caption": "Xanthoma immunophenotype: CD68 positive and CAM5.2 negative (left); CAM5.2 labels adjacent benign gland only, CD68 labels the xanthoma cells (right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 48, 49). Original image source not stated on the slide."
+ },
+ {
+  "id": "m-xan-dd",
+  "file": "m-xan-dd.jpg",
+  "caption": "Xanthoma (left, upper) versus foamy high-grade adenocarcinoma (right): look for gland formation and nuclear atypia, then confirm with CD68 and keratin.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 42, 31. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-foamy",
+  "file": "c-foamy.jpg",
+  "caption": "Foamy gland adenocarcinoma (upper): glands with abundant foamy cytoplasm, open lumina with crystalloids, and benign-looking nuclei. Foamy high-grade adenocarcinoma (lower): sheets of foamy cells with nuclear atypia and nucleoli.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Benign Mimickers of Prostate Cancer and Prostate Cancer Mimics of Benign\" (Las Vegas, 2017; handout pages 28, 50, 51). Original image source not stated on the slide."
+ },
+ {
+  "id": "c-foamy2",
+  "file": "c-foamy2.jpg",
+  "caption": "Foamy high-grade adenocarcinoma on needle biopsy: sheets and cords of foamy cells with nuclear atypia (lower panels); a benign gland is seen in the upper field.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 38, 39, 41. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-paneth",
+  "file": "c-paneth.jpg",
+  "caption": "Adenocarcinoma with Paneth cell-like neuroendocrine differentiation: nests and cords in a small focus (upper); chromogranin, synaptophysin, and CAM5.2 positive with negative PIN cocktail (lower left); eosinophilic granular cytoplasm (lower right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 45, 52, 58. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-p63",
+  "file": "c-p63.jpg",
+  "caption": "Prostatic adenocarcinoma with aberrant p63 expression: atrophic-appearing glands, nests, and cords (upper); tumor nuclei diffusely p63 positive while HMWCK and CK5/6 are negative (lower).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 84, 85, 90. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-pinlike",
+  "file": "c-pinlike.jpg",
+  "caption": "PIN-like carcinoma on needle biopsy: large discrete glands lined by tall pseudostratified columnar cells with mucin in the lumina.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 93, 94, 95. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-pinlike2",
+  "file": "c-pinlike2.jpg",
+  "caption": "PIN-like carcinoma, immunostains: PSA positive; p63 labels only scattered basal cells at the edge of the fragment; CDX2 negative (excludes a colonic adenoma).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slide 99. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-idcp1",
+  "file": "c-idcp1.jpg",
+  "caption": "Intraductal carcinoma of the prostate (IDC-P): solid pattern (left) and dense cribriform pattern (right), expanding large glands and ducts.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"WHO 2016 and Beyond: What's New, True, Important in GU Pathology\" (Las Vegas, 2018), slides 6, 7. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-idcp2",
+  "file": "c-idcp2.jpg",
+  "caption": "IDC-P: loose cribriform pattern with comedonecrosis (upper); micropapillary pattern with marked nuclear atypia (lower left); nuclear pleomorphism (lower right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"WHO 2016 and Beyond: What's New, True, Important in GU Pathology\" (Las Vegas, 2018), slides 8, 9, 10. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-idcp-pbx",
+  "file": "c-idcp-pbx.jpg",
+  "caption": "High-grade prostatic adenocarcinoma with intraductal growth, read on frozen section as urothelial carcinoma colonizing ducts (upper, lower left): tumor nests are NKX3.1 positive and GATA3 negative, and p63 labels only basal cells around the nests (lower right).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"Problem Diagnoses on Prostate Biopsies and TURP\" (Las Vegas), slides 103, 105, 114. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-gleason",
+  "file": "c-gleason.jpg",
+  "caption": "Evolution of the Gleason system: original 1967 scheme, 2005 ISUP modification, and 2014 ISUP modification (outlined, patterns 3 and 4).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"WHO 2016 and Beyond: What's New, True, Important in GU Pathology\" (Las Vegas, 2018), slide 15. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-gp3",
+  "file": "c-gp3.jpg",
+  "caption": "Gleason pattern 3 (2014 ISUP): discrete well-formed glands including branching glands; all cribriform glands are graded as pattern 4.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"WHO 2016 and Beyond: What's New, True, Important in GU Pathology\" (Las Vegas, 2018), slide 17. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-gp4",
+  "file": "c-gp4.jpg",
+  "caption": "Gleason pattern 4 (2014 ISUP): cribriform, fused, poorly formed, and glomeruloid glands.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"WHO 2016 and Beyond: What's New, True, Important in GU Pathology\" (Las Vegas, 2018), slide 18. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-gp5",
+  "file": "c-gp5.jpg",
+  "caption": "Gleason pattern 5 (2014 ISUP): single cells, solid sheets, solid cylinders, and comedonecrosis.",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"WHO 2016 and Beyond: What's New, True, Important in GU Pathology\" (Las Vegas, 2018), slide 19. Original image source not stated on the slide."
+ },
+ {
+  "id": "c-rfp",
+  "file": "c-rfp.jpg",
+  "caption": "Recurrence-free progression after radical prostatectomy by biopsy Grade Group (Epstein et al., Eur Urol 2016).",
+  "credit": "Cristina Magi-Galluzzi, MD, PhD (Cleveland Clinic), \"WHO 2016 and Beyond: What's New, True, Important in GU Pathology\" (Las Vegas, 2018), slide 22. Original image source not stated on the slide."
+ }
+];
+
+figures.push(...newFigures);
