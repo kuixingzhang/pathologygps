@@ -30,6 +30,10 @@ export default function DigestiveSystemDirectoryPage() {
           items: [
             { title: "Liver Tumors", href: "/digestive-system/liver-tumors" },
             {
+              title: "Liver Non-Neoplastic (Hepatitis, Metabolic, Biliary, Transplant)",
+              href: "/digestive-system/liver-non-neoplastic",
+            },
+            {
               title: "Gallbladder and Extrahepatic Bile Duct Tumors",
               href: "/digestive-system/gallbladder-extrahepatic-bile-duct-tumors",
             },
