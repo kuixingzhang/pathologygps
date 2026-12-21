@@ -30,6 +30,10 @@ import {
   colitisDifferential,
   ucVsCrohn,
   ibdReporting,
+  panelFigs,
+  panelLinks,
+  xt,
+  xb,
   type Entity,
   type OrganId,
 } from "./data";
@@ -49,9 +53,13 @@ const GROUPS = [
 const IMG_BASE = "/images/gi-non-neoplastic/";
 
 /* Figure numbers follow the order in which figures appear on the page. */
-const figOrder: string[] = organs.flatMap((o) =>
-  entities.filter((e) => e.organ === o.id).flatMap((e) => e.figs ?? []),
-);
+const PANEL_ORGAN: Record<string, string> = { "ibd-endo": "ibd", "ibd-cases": "ibd" };
+const figOrder: string[] = organs.flatMap((o) => [
+  ...Object.entries(panelFigs)
+    .filter(([k]) => PANEL_ORGAN[k] === o.id)
+    .flatMap(([, v]) => v),
+  ...entities.filter((e) => e.organ === o.id).flatMap((e) => e.figs ?? []),
+]);
 const figNo = (id: string) => figOrder.indexOf(id) + 1;
 
 function Figs({ ids }: { ids: string[] }) {
@@ -60,7 +68,7 @@ function Figs({ ids }: { ids: string[] }) {
     .filter((f): f is NonNullable<typeof f> => Boolean(f));
   if (!list.length) return null;
   return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {list.map((f) => (
         <figure
           key={f.id}
@@ -87,9 +95,9 @@ function Figs({ ids }: { ids: string[] }) {
   );
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+function Panel({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
   return (
-    <section className="overflow-hidden rounded-2xl border border-teal-200 bg-white shadow-sm">
+    <section id={id} className="scroll-mt-28 overflow-hidden md:scroll-mt-24 rounded-2xl border border-teal-200 bg-white shadow-sm">
       <div className="h-1 bg-teal-600" />
       <div className="p-5">
         <h3 className="mb-3 font-bold text-slate-900">{title}</h3>
@@ -190,7 +198,7 @@ function OrganHeading({
   count: number;
 }) {
   return (
-    <div id={id} className="scroll-mt-24">
+    <div id={id} className="scroll-mt-28 md:scroll-mt-24">
       <div className="flex items-center gap-4 border-b-2 border-teal-600 pb-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-xl font-bold text-white">
           {n}
@@ -225,7 +233,7 @@ function EntityCard({
   return (
     <article
       id={entity.id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:scroll-mt-24"
     >
       <button
         type="button"
@@ -256,7 +264,7 @@ function EntityCard({
       </button>
 
       {isOpen && (
-        <div className="grid gap-6 border-t border-slate-100 p-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 border-t border-slate-100 p-5 lg:grid-cols-2">
           <div>
             <SubHead first>Clinical profile</SubHead>
             <Bullets items={entity.clinical} />
@@ -281,6 +289,14 @@ function EntityCard({
               </>
             )}
           </div>
+          {entity.supplement && entity.supplement.length > 0 && (
+            <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 lg:col-span-2">
+              <h4 className="mb-2 text-sm font-bold text-indigo-950">
+                Additional points from lectures
+              </h4>
+              <Bullets items={entity.supplement} />
+            </div>
+          )}
           {entity.figs && entity.figs.length > 0 && (
             <div className="lg:col-span-2">
               <SubHead first>Images</SubHead>
@@ -345,6 +361,7 @@ export default function GiNonNeoplasticPage() {
           ...e.significance,
           ...e.differential.flat(),
           ...e.pitfalls,
+          ...(e.supplement ?? []),
         ]
           .join(" ")
           .toLowerCase()
@@ -407,23 +424,23 @@ export default function GiNonNeoplasticPage() {
 
       <nav
         aria-label="Jump to section"
-        className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur"
+        className="sticky top-[58px] z-20 border-b border-slate-200 bg-white/95 backdrop-blur md:top-0"
       >
-        <div className="mx-auto grid max-w-7xl gap-3 px-5 py-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-2 md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:py-3 lg:grid-cols-3">
           {organs.map((o) => (
             <a
               key={o.id}
               href={`#${o.id}`}
-              className="group flex items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 transition hover:border-teal-700 hover:bg-teal-700"
+              className="group flex shrink-0 items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 transition md:gap-3 md:px-4 md:py-3 hover:border-teal-700 hover:bg-teal-700"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-sm font-bold text-white group-hover:bg-white group-hover:text-teal-800">
                 {o.n}
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-bold text-teal-900 group-hover:text-white">
+                <span className="block whitespace-nowrap text-sm font-bold text-teal-900 group-hover:text-white md:text-base">
                   {o.label}
                 </span>
-                <span className="block truncate text-xs text-teal-800/80 group-hover:text-teal-50">
+                <span className="hidden truncate text-xs text-teal-800/80 group-hover:text-teal-50 md:block">
                   {countOf(o.id)} entities · {o.sub}
                 </span>
               </span>
@@ -446,7 +463,7 @@ export default function GiNonNeoplasticPage() {
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {organs.map((o) => {
               const list = entities.filter((e) => e.organ === o.id);
               return (
@@ -482,6 +499,22 @@ export default function GiNonNeoplasticPage() {
                     </div>
                     <SubHead>Key points</SubHead>
                     <Bullets items={glance[o.id]} />
+                    {panelLinks[o.id] && (
+                      <>
+                        <SubHead>Tables and images below</SubHead>
+                        <div className="flex flex-wrap gap-1.5">
+                          {panelLinks[o.id].map(([pid, label]) => (
+                            <a
+                              key={pid}
+                              href={`#${pid}`}
+                              className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs text-indigo-900 hover:border-indigo-500"
+                            >
+                              {label} ↓
+                            </a>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </div>
                 </section>
               );
@@ -562,6 +595,16 @@ export default function GiNonNeoplasticPage() {
           <Panel title="Quick comparison: what each material looks like">
             <GridTable head={foreignCompare.head} rows={foreignCompare.rows} />
           </Panel>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <Panel id="p-resin" title="Medication resins: bile acid sequestrants, Kayexalate, sevelamer">
+                <GridTable head={xt.resinCompare.head} rows={xt.resinCompare.rows} />
+              </Panel>
+            </div>
+            <Panel title="Reporting resins">
+              <Bullets items={xb.resinReport} />
+            </Panel>
+          </div>
           {renderEntities("foreign")}
         </section>
 
@@ -574,7 +617,7 @@ export default function GiNonNeoplasticPage() {
             sub="Hyperkeratotic and eosinophilic patterns"
             count={countOf("esophagus")}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Hyperkeratotic pattern: checklist">
               <Bullets items={esophagusHyperkeratotic} />
             </Panel>
@@ -582,7 +625,7 @@ export default function GiNonNeoplasticPage() {
               <Bullets items={esophagusEosinophilia} />
             </Panel>
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Esophagitis patterns by predominant cell type">
               <SimpleTable t={esophagusPatterns} />
             </Panel>
@@ -590,12 +633,20 @@ export default function GiNonNeoplasticPage() {
               <SimpleTable t={gerdVsEoe} />
             </Panel>
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Barrett esophagus: reporting checklist">
               <Bullets items={barrettChecklist} />
             </Panel>
             <Panel title="Dysplasia grading systems for Barrett esophagus">
               <SimpleTable t={barrettNomenclature} />
+            </Panel>
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel id="p-barrett-path" title="Barrett esophagus: 2016 management pathway">
+              <Bullets items={xb.barrettPath} />
+            </Panel>
+            <Panel id="p-barrett-bio" title="Barrett esophagus: biomarkers (2016 lecture)">
+              <GridTable head={xt.barrettBiomarkers.head} rows={xt.barrettBiomarkers.rows} />
             </Panel>
           </div>
           {renderEntities("esophagus")}
@@ -610,7 +661,7 @@ export default function GiNonNeoplasticPage() {
             sub="Gastritis, reactive gastropathy, and medication injury"
             count={countOf("stomach")}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Biopsy protocol">
               <Bullets items={gastricBiopsyProtocol} />
             </Panel>
@@ -621,7 +672,7 @@ export default function GiNonNeoplasticPage() {
           <Panel title="Categories of chronic nonspecific gastritis">
             <GridTable head={gastritisCompare.head} rows={gastritisCompare.rows} />
           </Panel>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Gastritis patterns by predominant cell type">
               <SimpleTable t={gastritisPatterns} />
             </Panel>
@@ -644,7 +695,7 @@ export default function GiNonNeoplasticPage() {
             sub="Malabsorption pattern and its causes"
             count={countOf("small-intestine")}
           />
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <Panel title="Malabsorption pattern: checklist">
               <Bullets items={smallBowelChecklist} />
             </Panel>
@@ -655,13 +706,37 @@ export default function GiNonNeoplasticPage() {
               <Bullets items={malabsorptionReporting} />
             </Panel>
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Approach to duodenal biopsies">
               <Bullets items={duodenalApproach} />
             </Panel>
             <Panel title="Differential diagnosis of increased intraepithelial lymphocytes">
               <SimpleTable t={ielCompare} />
             </Panel>
+          </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel id="p-celiac-forms" title="Celiac disease: clinical forms">
+              <GridTable head={xt.celiacForms.head} rows={xt.celiacForms.rows} />
+            </Panel>
+            <Panel id="p-celiac-testing" title="Celiac disease: testing and IEL counting">
+              <Bullets items={[...xb.celiacSerology, ...xb.celiacCount]} />
+            </Panel>
+          </div>
+          <Panel id="p-marsh" title="Marsh-Oberhuber versus Corazza-Villanacci classification">
+            <GridTable head={xt.marshCorazza.head} rows={xt.marshCorazza.rows} />
+          </Panel>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel id="p-iel2" title="Increased IELs: normal villi versus villous atrophy">
+              <GridTable head={xt.iel2.head} rows={xt.iel2.rows} />
+            </Panel>
+            <div className="space-y-5">
+              <Panel id="p-six" title="Six things to check in every small bowel biopsy">
+                <Bullets items={xb.sixThings} />
+              </Panel>
+              <Panel title="Mechanisms of malabsorption">
+                <Bullets items={xb.malabsMech} />
+              </Panel>
+            </div>
           </div>
           {renderEntities("small-intestine")}
         </section>
@@ -675,7 +750,7 @@ export default function GiNonNeoplasticPage() {
             sub="Infectious, ischemic, drug, microscopic, eosinophilic, apoptotic, and immune patterns"
             count={countOf("colon")}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Acute versus chronic colitis">
               <SimpleTable t={colitisAcuteChronic} />
             </Panel>
@@ -695,7 +770,7 @@ export default function GiNonNeoplasticPage() {
             sub="Ulcerative colitis, Crohn disease, unclassified IBD, and IBD-related dysplasia"
             count={countOf("ibd")}
           />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Panel title="Ulcerative colitis versus Crohn disease">
               <SimpleTable t={ucVsCrohn} />
             </Panel>
@@ -703,6 +778,27 @@ export default function GiNonNeoplasticPage() {
               <Bullets items={ibdReporting} />
             </Panel>
           </div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel id="p-ibd-aga" title="Dysplasia terminology: AGA 2010 versus SCENIC 2015">
+              <GridTable head={xt.agaScenic.head} rows={xt.agaScenic.rows} />
+            </Panel>
+            <Panel id="p-ibd-lgd" title="Reactive changes versus low-grade dysplasia">
+              <GridTable head={xt.reactiveLgd.head} rows={xt.reactiveLgd.rows} />
+            </Panel>
+          </div>
+          <Panel title="Low-grade versus high-grade dysplasia in IBD">
+            <GridTable head={xt.lgdHgd.head} rows={xt.lgdHgd.rows} />
+          </Panel>
+          <Panel id="p-ibd-sec" title="Serrated epithelial change versus hyperplastic polyp versus sessile serrated polyp">
+            <GridTable head={xt.secTable.head} rows={xt.secTable.rows} />
+          </Panel>
+          <Panel id="p-ibd-endo" title="Surveillance, sampling, and endoscopic terminology (images)">
+            <Figs ids={panelFigs["ibd-endo"]} />
+          </Panel>
+          <Panel id="p-ibd-cases" title="Biopsy reporting cases: visible, polypoid, and invisible dysplasia">
+            <Bullets items={xb.ibdCases} />
+            <Figs ids={panelFigs["ibd-cases"]} />
+          </Panel>
           {renderEntities("ibd")}
         </section>
 
@@ -710,9 +806,14 @@ export default function GiNonNeoplasticPage() {
           <b className="text-slate-700">Scope note:</b> Based on the SC46 short course
           &quot;Getting the Upper Hand on Upper GI&quot; (Parts A to C); D. Allende, MD,
           &quot;Updates in the diagnosis of upper GI inflammatory conditions&quot; and &quot;Non IBD
-          colitis&quot;; and D. Patil, MD, &quot;Barrett&apos;s Esophagus and Barrett&apos;s-Related
-          Dysplasia&quot; and &quot;IBD and IBD-Related Dysplasia&quot;. Each figure lists its slide
-          source. Confirm with the current WHO classification, literature, institutional
+          colitis&quot;; D. Patil, MD, Cleveland Clinic, &quot;Barrett&apos;s Esophagus and
+          Barrett&apos;s-Related Dysplasia&quot;, &quot;IBD and IBD-Related Dysplasia&quot; and
+          &quot;Diagnostic Approach to Small Bowel Pathology&quot;; R. K. Pai, MD, PhD,
+          &quot;Dysplasia in Inflammatory Bowel Disease&quot;; and Gonzalez RS et al., Arch Pathol
+          Lab Med 2017;141:1276-1282 (medication resins). The taxane paragraph is from the
+          published literature (Am J Surg Pathol 2008;32:473-477 and teaching case
+          archives), not from a lecture. Where sources disagree on IBD cancer-risk figures, use
+          the current WHO classification. Each figure lists its source. Confirm with the current WHO classification, literature, institutional
           protocols, and clinical correlation. Neoplasms of the GI tract are on the
           companion GI tumor pages.
         </footer>

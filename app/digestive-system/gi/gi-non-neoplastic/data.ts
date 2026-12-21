@@ -23,6 +23,7 @@ export type Entity = {
   tag: string;
   site: string;
   figs?: string[];
+  supplement?: string[];
   clinical: string[];
   criteria: string[];
   histology: string[];
@@ -306,7 +307,7 @@ export const foreignCompare = {
   head: ["Material", "H&E appearance", "Polarized light", "Special stains / clues", "Report?"],
   rows: [
     ["Crospovidone", "Dense purple-blue, coral-like or serpiginous fragments", "—", "Often with blood or debris; no tissue reaction", "No (inert; ~10%)"],
-    ["Microcrystalline cellulose", "Pale gray-pink rods, plates, hollow forms", "Refractile (polarized view, Figure 2)", "No tissue reaction", "No (inert)"],
+    ["Microcrystalline cellulose", "Pale gray-pink rods, plates, hollow forms", "Refractile (polarized view)", "No tissue reaction", "No (inert)"],
     ["Lifting agents (Eleview, Orise)", "Minutes: pale vacuolated mucin-like material. Weeks: hyalinized pink ribbons with giant cells", "Not diagnostic", "Congo red negative (amyloid mimic)", "Mention if confusing; clinical history"],
     ["Yttrium-90 microspheres", "TheraSphere: colorless 20–30 µm beads with bullseye. SIR-Spheres: 20–60 µm purple beads", "Internal cross (TheraSphere)", "Ulcer or gastritis with radiation injury; check history", "Yes, with injury"],
     ["Lanthanum carbonate", "Histiocytes with granular pink-gray deposits in lamina propria", "Variable", "Prussian blue +/−, CD68+, PAS +/− faint, von Kossa −/+, trichrome +/−, AFB−, GMS−", "Yes (clinical significance unclear)"],
@@ -714,7 +715,7 @@ export const entities: Entity[] = [
       ["Reactive hyperkeratosis (GERD, EoE)", "Different distribution; basal zone hyperplasia."],
       ["Candidiasis", "Parakeratosis with pseudohyphae."],
     ],
-    pitfalls: ["Hyperkeratosis types: orthokeratosis (no nuclei) versus parakeratosis (retained nuclei); see Figure 14."],
+    pitfalls: ["Hyperkeratosis types: orthokeratosis (no nuclei) versus parakeratosis (retained nuclei)."],
   },
   {
     id: "eso-eoe",
@@ -937,7 +938,7 @@ export const entities: Entity[] = [
     site: "Stomach (and rest of GI tract).",
     figs: ["mycophenolate", "iron-erosion"],
     clinical: [
-      "Iron pill gastritis (see Figure 10), colchicine, mycophenolate (GVHD-like), immune checkpoint inhibitors and PI3Kδ inhibitors (idelalisib), NSAIDs, yttrium-90.",
+      "Iron pill gastritis (see the iron pill entity), colchicine, mycophenolate (GVHD-like), immune checkpoint inhibitors and PI3Kδ inhibitors (idelalisib), NSAIDs, yttrium-90.",
     ],
     criteria: [
       "Pattern of injury matched to drug history.",
@@ -2467,3 +2468,820 @@ export const rulesExtra: string[][] = [
 ];
 rulesHeader.push("Colon (non-IBD)", "IBD");
 rules.forEach((row, i) => row.push(...rulesExtra[i]));
+
+/* ------------------------------------------------------------------ */
+/* NEW (lectures: Patil, R. K. Pai, Gonzalez et al.): figures, entities, supplements, tables */
+/* ------------------------------------------------------------------ */
+
+figures.push(
+  {"id": "be-duct", "file": "be-duct.jpg", "caption": "Alcian blue-PAS: esophageal duct (blue, acidic mucin) versus gastric foveolar epithelium (pink, neutral mucin).", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 4, lower slide; original image source not stated on the slide."},
+  {"id": "be-sglands", "file": "be-sglands.jpg", "caption": "Non-specific Alcian blue staining in esophageal submucosal glands; do not count these as Barrett esophagus.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 5, upper slide; original image source not stated on the slide."},
+  {"id": "be-gej", "file": "be-gej.jpg", "caption": "Gastroesophageal junction biopsy with intestinal metaplasia (arrows); this can represent Barrett esophagus or intestinal metaplasia of the gastric cardia.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 6, upper slide; original image source not stated on the slide."},
+  {"id": "be-imtable", "file": "be-imtable.jpg", "caption": "Histologic clues that favor distal esophageal intestinal metaplasia (Barrett esophagus) over carditis with intestinal metaplasia: squamous epithelium overlying crypts, multilayered epithelium, hybrid glands, and esophageal gland ducts (table reproduced on the slide).", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 7, upper slide; the slide reproduces a published table; the citation is as printed on the slide."},
+  {"id": "be-squam", "file": "be-squam.jpg", "caption": "Squamous overgrowth of Barrett glands.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 8, lower slide; original image source not stated on the slide."},
+  {"id": "be-sampling", "file": "be-sampling.jpg", "caption": "Yield of intestinal metaplasia by number of biopsies per endoscopy: about 8 biopsies are optimal; 4 biopsies detect about 35%.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 11, lower slide; the slide cites Harrison R et al., Am J Gastroenterol 2007;102:1154-1161."},
+  {"id": "be-abrupt", "file": "be-abrupt.jpg", "caption": "Barrett dysplasia at low magnification: look for abrupt transition; dysplasia stands out from the non-dysplastic epithelium.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 15, upper slide; original image source not stated on the slide."},
+  {"id": "be-fovlgd", "file": "be-fovlgd.jpg", "caption": "Gastric foveolar-type dysplasia, low grade; inset: intestinal-type dysplasia for comparison.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 18, lower slide; original image source not stated on the slide."},
+  {"id": "be-hgdmad2", "file": "be-hgdmad2.jpg", "caption": "HGD-MAD: more than 3 dilated dysplastic glands with necrotic debris (marked glandular architectural distortion).", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 21, lower slide; original image source not stated on the slide."},
+  {"id": "be-algos", "file": "be-algos.jpg", "caption": "Management algorithms: ACG 2008 for Barrett dysplasia (top) and 2016 best-practice guideline (bottom).", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), pages 19, lower slide; 22, lower slide; the slides cite Shaheen N et al., Am J Gastroenterol 2016;111:30-50 (bottom)."},
+  {"id": "be-emrtech", "file": "be-emrtech.jpg", "caption": "Endoscopic mucosal resection: saline injection into the submucosa improves diagnostic consistency and facilitates accurate staging.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 23, upper slide; original image source not stated on the slide."},
+  {"id": "be-emrmargin", "file": "be-emrmargin.jpg", "caption": "EMR specimens: intramucosal adenocarcinoma (top); thermal artifact at the lateral margin prevents accurate assessment (bottom).", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 24, upper and lower slides; original image source not stated on the slide."},
+  {"id": "be-dupinv", "file": "be-dupinv.jpg", "caption": "Dysplastic glands (arrows) in relation to a duplicated muscularis mucosae; confirm the layers before calling submucosal invasion.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 25, lower slide; original image source not stated on the slide."},
+  {"id": "be-esdinv", "file": "be-esdinv.jpg", "caption": "Endoscopic submucosal dissection specimen: superficial submucosal invasion.", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 26, lower slide; original image source not stated on the slide."},
+  {"id": "be-ablate", "file": "be-ablate.jpg", "caption": "Ablative therapy: photodynamic therapy (squamous mucosa replaces Barrett glands; top) and radiofrequency ablation (bottom).", "credit": "Deepa Patil, MD, Cleveland Clinic, \"Barrett's Esophagus and Barrett's-Related Dysplasia - Role of A Pathologist\" (slide handout dated 12/29/2016), page 27, upper and lower slides; the slides cite Lauwers G et al., Mod Pathol 2009;22:489-498 (top) and Sampliner R, Clin Gastroenterol Hepatol 2009;7:716-720 (bottom)."},
+  {"id": "ce-normal", "file": "ce-normal.jpg", "caption": "Normal duodenum: villus-to-crypt ratio 3:1 to 5:1 (top); intraepithelial lymphocytes are normal, prominent along the villus sides with few at the tips (decrescendo pattern; bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 3, lower slide; 4, upper slide; original image source not stated on the slide."},
+  {"id": "ce-endo", "file": "ce-endo.jpg", "caption": "Endoscopy: normal duodenum versus scalloping and mosaic pattern of the mucosa in celiac disease.", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 9, lower slide; original image source not stated on the slide."},
+  {"id": "ce-ielassess", "file": "ce-ielassess.jpg", "caption": "Counting IELs: assess 3 to 4 consecutive, well-oriented villi. Pitfalls: fragments with anastomosing villi cause over-interpretation of IELs; villous blunting over Brunner glands (arrows). Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 10, upper and lower slides; 11, upper slide; original image source not stated on the slide."},
+  {"id": "ce-cd3", "file": "ce-cd3.jpg", "caption": "CD3 immunostain highlights IELs but is not recommended for routine use.", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 12, upper slide; original image source not stated on the slide."},
+  {"id": "ce-marshtable", "file": "ce-marshtable.jpg", "caption": "Classification of mucosal changes in celiac disease: Marsh-Oberhuber and Corazza-Villanacci systems.", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 12, lower slide; original image source not stated on the slide."},
+  {"id": "ce-marshseries", "file": "ce-marshseries.jpg", "caption": "Infiltrative lesion (Marsh 1; grade A): normal villi with increased IELs. Destructive lesion (Marsh 3b; grade B1): moderate villous atrophy with crypt hyperplasia. Flat lesion (Marsh 3c; grade B2): total villous atrophy. Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 13, lower slide; 14, upper and lower slides; original image source not stated on the slide."},
+  {"id": "ce-collag", "file": "ce-collag.jpg", "caption": "Collagenous sprue: villous and crypt atrophy (classic celiac disease instead has crypt hyperplasia) with a thickened subepithelial collagen layer (arrow).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 19, upper slide; original image source not stated on the slide."},
+  {"id": "rcd-he", "file": "rcd-he.jpg", "caption": "H&E fields shown on the refractory celiac disease slides (case details are not given on the slides).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 15, upper slide; 16, upper slide; original image source not stated on the slide."},
+  {"id": "rcd-ihc", "file": "rcd-ihc.jpg", "caption": "Immunostains shown on the slides, labeled as printed: CD3, CD7, CD5, CD8. Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 16, lower slide; 17, upper and lower slides; 18, upper slide; original image source not stated on the slide."},
+  {"id": "eatl", "file": "eatl.jpg", "caption": "Enteropathy-associated T-cell lymphoma.", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 18, lower slide; original image source not stated on the slide."},
+  {"id": "iel-cases", "file": "iel-cases.jpg", "caption": "Normal villous architecture with increased IELs: 25-year-old woman with abdominal pain and normal celiac titers (lactose intolerance; top); same pattern with Helicobacter pylori gastritis (bottom; inset: Helicobacter immunostain).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 20, lower slide; 21, upper slide; original image source not stated on the slide."},
+  {"id": "iel-crohn", "file": "iel-crohn.jpg", "caption": "Crohn disease: villous blunting with increased IELs and neutrophils in a 22-year-old man with bloody diarrhea (top); ileocecal resection with fissuring ulcers and transmural lymphoid aggregates (bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 28, lower slide; 29, lower slide; original image source not stated on the slide."},
+  {"id": "sibo-bypass", "file": "sibo-bypass.jpg", "caption": "Normal villous architecture with increased IELs in a 60-year-old woman with a history of jejunoileal bypass (bacterial overgrowth).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 21, lower slide; original image source not stated on the slide."},
+  {"id": "aie-case", "file": "aie-case.jpg", "caption": "Autoimmune enteropathy case (27-year-old man with malnutrition and chronic diarrhea, normal endoscopy, no response to a gluten-free diet): villi are normal; crypts show increased IELs and apoptosis; goblet and Paneth cells are absent. Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 22, lower slide; 23, upper and lower slides; 24, upper slide; original image source not stated on the slide."},
+  {"id": "aie-ab", "file": "aie-ab.jpg", "caption": "Anti-enterocyte and anti-goblet cell antibodies by immunofluorescence (adult autoimmune enteropathy, Mayo Clinic Rochester experience).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 25, lower slide; original image source not stated on the slide."},
+  {"id": "cvid-case", "file": "cvid-case.jpg", "caption": "CVID: 53-year-old man with diarrhea and recurrent sinus infections; no plasma cells in the lamina propria (serum IgG, IgM, and IgA markedly low).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), page 26, upper and lower slides; original image source not stated on the slide."},
+  {"id": "whip-pat", "file": "whip-pat.jpg", "caption": "Whipple disease: 22-year-old man with arthritis and diarrhea; lamina propria expanded by histiocytes with villous blunting (top, middle); PAS with diastase highlights numerous intracellular bacilli (bottom). Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 34, upper and lower slides; 35, upper slide; original image source not stated on the slide."},
+  {"id": "mai-pat", "file": "mai-pat.jpg", "caption": "Mycobacterium avium-intracellulare in a 36-year-old man with HIV: villous blunting with lamina propria expansion; Ziehl-Neelsen stain highlights the organisms. Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 35, lower slide; 36, upper and lower slides; original image source not stated on the slide."},
+  {"id": "giardia", "file": "giardia.jpg", "caption": "Giardia: normal villi with increased IELs in a 5-year-old with watery diarrhea; \"falling leaves\" sign (circled organisms on the surface); trophozoite diagram (pear-shaped, two nuclei, axostyle, flagella). Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 30, lower slide; 31, upper and lower slides; original image source not stated on the slide."},
+  {"id": "crypto-iso", "file": "crypto-iso.jpg", "caption": "Cryptosporidium in a 53-year-old renal transplant recipient (small blue dots on the surface); life-cycle diagram of intracellular coccidia and microsporidia; Isospora (Cystoisospora) belli is intracellular. Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"Diagnostic Approach to Small Bowel Pathology\" (slide handout dated 12/29/2016), pages 32, upper and lower slides; 33, upper and lower slides; original image source not stated on the slide."},
+  {"id": "uc-basal", "file": "uc-basal.jpg", "caption": "Basal lymphoplasmacytosis (arrows) in chronic colitis. Panels are in reading order (left to right, top to bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), pages 3, upper slide; 7, upper slide; original image source not stated on the slide."},
+  {"id": "uc-polypgross", "file": "uc-polypgross.jpg", "caption": "Inflammatory (filiform) polyps: gross specimen (top) and low-power histology (bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), page 8, upper and lower slides; original image source not stated on the slide."},
+  {"id": "uc-quiesgross", "file": "uc-quiesgross.jpg", "caption": "Quiescent ulcerative colitis, gross: thin colonic wall that lies flat on opening.", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), page 9, lower slide; original image source not stated on the slide."},
+  {"id": "uc-gastritis", "file": "uc-gastritis.jpg", "caption": "Patterns of gastritis in ulcerative colitis (focal gastritis, basal mixed inflammation, superficial plasmacytosis; panels A to D).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), page 21, upper slide; original image source not stated on the slide."},
+  {"id": "cd-pyloric", "file": "cd-pyloric.jpg", "caption": "Crohn disease: pyloric gland metaplasia (circled).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), page 13, lower slide; original image source not stated on the slide."},
+  {"id": "cd-granln", "file": "cd-granln.jpg", "caption": "Granulomas in Crohn disease: often perivascular (top); lymph node (bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), page 15, upper slide; original image source not stated on the slide."},
+  {"id": "cd-upper", "file": "cd-upper.jpg", "caption": "Upper GI Crohn disease, same patient: esophageal biopsy (top); chronic active enteritis (bottom).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), pages 15, lower slide; 16, lower slide; original image source not stated on the slide."},
+  {"id": "uc-colectomy", "file": "uc-colectomy.jpg", "caption": "Total colectomy with extensive mucosal ulceration (fulminant colitis).", "credit": "Deepa T. Patil, MD, Cleveland Clinic, \"IBD and IBD-Related Dysplasia\" (slide handout dated 12/29/2016), page 23, lower slide; original image source not stated on the slide."},
+  {"id": "pai-sampling", "file": "pai-sampling.jpg", "caption": "Surveillance problem: random biopsies sample about 0.003% of the mucosa per biopsy (33 biopsies still sample about 0.1%); some carcinomas (10-20%) arise without conventional dysplasia of the overlying mucosa. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 6, 7; the slides cite Rubin CE et al., Gastroenterology 1992;103:1611-1620."},
+  {"id": "pai-aga", "file": "pai-aga.jpg", "caption": "AGA 2010 endoscopic types of dysplasia (left) and SCENIC descriptors for visible dysplasia (polypoid: pedunculated, sessile; nonpolypoid: superficial elevated, flat, depressed). Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 8, 16; the slides cite Farraye F et al., Gastroenterology 2010;138:738-774 and Laine L et al., Gastroenterology 2015;148:639-651."},
+  {"id": "pai-scope", "file": "pai-scope.jpg", "caption": "High-definition versus standard-definition colonoscopy, and chromoendoscopy in IBD surveillance. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 12, 13; the slides cite Laine L et al., Gastroenterology 2015;148:639-651 and Soetikno R et al., Gastrointest Endosc Clin N Am 2014;24:483-520."},
+  {"id": "pai-resect", "file": "pai-resect.jpg", "caption": "SCENIC: endoscopically resectable versus not resectable visible dysplasia, and the consensus management algorithm. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 18, 19; the slides cite Laine L et al., Gastroenterology 2015;148:639-651."},
+  {"id": "pai-cont", "file": "pai-cont.jpg", "caption": "Cytoarchitectural atypia is a continuum with \"grey zone\" cases (top); features guiding the diagnosis: surface maturation, cytologic atypia, glandular architecture, inflammation (bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 26, 28; original image source not stated on the slide."},
+  {"id": "pai-react", "file": "pai-react.jpg", "caption": "Reactive changes, negative for dysplasia (surface maturation present, uniform atypia); low-grade dysplasia (non-uniform atypia, no surface maturation); low-grade dysplasia with nuclei limited to the basal two thirds of the cell. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 30, 31, 32; original image source not stated on the slide."},
+  {"id": "pai-lgdbx", "file": "pai-lgdbx.jpg", "caption": "Random sigmoid biopsies: non-uniform cytologic changes; invisible low-grade dysplasia; background of inactive chronic colitis. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 33, 34, 35; original image source not stated on the slide."},
+  {"id": "pai-hgd", "file": "pai-hgd.jpg", "caption": "High-grade dysplasia based on cytology and full-thickness nuclear stratification; high-grade dysplasia; high-grade dysplasia based entirely on cytology; high-grade dysplasia based on both cytology and architecture. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 37, 38, 39, 40; original image source not stated on the slide."},
+  {"id": "pai-indef", "file": "pai-indef.jpg", "caption": "Indefinite for dysplasia: cytology concerning for low-grade dysplasia but severely inflamed; cytology concerning for high-grade dysplasia but limited to the crypt bases (three examples). Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 43, 44, 45, 46; original image source not stated on the slide."},
+  {"id": "pai-p53", "file": "pai-p53.jpg", "caption": "Abnormal p53 (diffuse, strong nuclear staining); indefinite for dysplasia versus high-grade dysplasia with cytology limited to crypt bases, and the corresponding p53 stain. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 48, 50, 51; original image source not stated on the slide."},
+  {"id": "pai-villous", "file": "pai-villous.jpg", "caption": "Villous and hypermucinous dysplasia: villous architecture with abundant mucin; \"bottom-up\" dysplasia (atypia greatest at the crypt bases) with surface maturation. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 54, 55, 56; original image source not stated on the slide."},
+  {"id": "pai-mucca", "file": "pai-mucca.jpg", "caption": "Mucinous adenocarcinoma arising from villous and hypermucinous dysplasia; the pre-operative biopsy read as low-grade dysplasia with villous features showed abnormal strong p53. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 57, 59, 60; original image source not stated on the slide."},
+  {"id": "pai-ltga", "file": "pai-ltga.jpg", "caption": "Low-grade tubuloglandular adenocarcinoma: arising from invisible low-grade dysplasia (left), and invasive glands without desmoplasia (center, right; pT3). Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 62, 63, 64; original image source not stated on the slide."},
+  {"id": "pai-serr", "file": "pai-serr.jpg", "caption": "Serrated polyp, unclassifiable (? traditional serrated adenoma), and the same type of lesion with invasive adenocarcinoma. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 66, 67, 68; original image source not stated on the slide."},
+  {"id": "pai-sec", "file": "pai-sec.jpg", "caption": "Serrated epithelial changes: definition and comparison with hyperplastic polyp and sessile serrated lesion (endoscopic and histologic panels, top); low-grade dysplasia associated with serrated epithelial changes in a polypoid lesion at 15 cm; high-grade dysplasia in an endoscopically unresectable lesion at 25 cm. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 70, 72, 73; the slides cite Parian A et al., Gastrointest Endosc 2016;84:87-95."},
+  {"id": "pai-seccase", "file": "pai-seccase.jpg", "caption": "Case: endoscopically resectable 15 mm sessile lesion in a patient with quiescent ulcerative colitis; histology shows serrated epithelial changes without dysplasia. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 93, 94, 95; original image source not stated on the slide."},
+  {"id": "pai-case1", "file": "pai-case1.jpg", "caption": "Case 1: visible sessile polypoid lesion in the sigmoid colon in long-standing ulcerative colitis (piecemeal removal); low-grade dysplasia; adjacent mucosa with chronic active colitis and no dysplasia. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 75, 76, 77, 78; original image source not stated on the slide."},
+  {"id": "pai-case2", "file": "pai-case2.jpg", "caption": "Case 2: 0.7 cm polyp at the hepatic flexure in a 51-year-old man with long-standing, well-controlled UC and complete mucosal healing; polypoid low-grade dysplasia. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 81, 82, 83; original image source not stated on the slide."},
+  {"id": "pai-case3", "file": "pai-case3.jpg", "caption": "Case 3: random biopsies without chromoendoscopy from the sigmoid colon in long-standing UC; high-grade dysplasia arising in quiescent chronic colitis. Panels are in reading order (left to right, top to bottom).", "credit": "Reetesh K. Pai, MD, University of Pittsburgh Medical Center, \"Dysplasia in Inflammatory Bowel Disease: New Guidelines on Diagnosis, Surveillance & Management\" (lecture slides), slides 86, 87, 88, 89; original image source not stated on the slide."},
+  {"id": "rs-classic", "file": "rs-classic.jpg", "caption": "Classic features of medication resins: bile acid sequestrants (bright orange, smooth), Kayexalate (purple, fish scales), sevelamer (two-toned pink center with yellow edges, fish scales); AFB stain and clinical context in the table.", "credit": "Gonzalez RS, Lagana SM, Szeto O, Arnold CA. \"Challenges in Diagnosing Medication Resins in Surgical Pathology Specimens: A Crystal-Clear Review Guide.\" Arch Pathol Lab Med. 2017;141:1276-1282, Figure 1 (H&E unless stated; magnifications as in the original legend)."},
+  {"id": "rs-color", "file": "rs-color.jpg", "caption": "Resin color is sometimes misleading: sevelamer can be deep red (A) or light purple (B); bile acid sequestrants can appear black in thick sections (C) or dull orange (D).", "credit": "Gonzalez RS, Lagana SM, Szeto O, Arnold CA. \"Challenges in Diagnosing Medication Resins in Surgical Pathology Specimens: A Crystal-Clear Review Guide.\" Arch Pathol Lab Med. 2017;141:1276-1282, Figure 2 (H&E unless stated; magnifications as in the original legend)."},
+  {"id": "rs-fish", "file": "rs-fish.jpg", "caption": "Fish scales are sometimes misleading: gallbladder calculi (A), dystrophic calcification (B), unspecified luminal material (C), large bile acid sequestrant fragments (C and F, Figures 4 and 5); Kayexalate can lack fish scales (D); specimen ink is a mimic (E, F). Panels are in reading order (left to right, top to bottom).", "credit": "Gonzalez RS, Lagana SM, Szeto O, Arnold CA. \"Challenges in Diagnosing Medication Resins in Surgical Pathology Specimens: A Crystal-Clear Review Guide.\" Arch Pathol Lab Med. 2017;141:1276-1282, Figure 3 (H&E unless stated; magnifications as in the original legend)."},
+  {"id": "rs-fish2", "file": "rs-fish2.jpg", "caption": "Narrow (top row: A Kayexalate, B sevelamer, C bile acid sequestrant) and broad (bottom row: D Kayexalate, E sevelamer, F bile acid sequestrant) fish scales: the shape does not identify the resin.", "credit": "Gonzalez RS, Lagana SM, Szeto O, Arnold CA. \"Challenges in Diagnosing Medication Resins in Surgical Pathology Specimens: A Crystal-Clear Review Guide.\" Arch Pathol Lab Med. 2017;141:1276-1282, Figure 4 (H&E unless stated; magnifications as in the original legend)."},
+  {"id": "rs-mixed", "file": "rs-mixed.jpg", "caption": "More than one resin can be present: fatal ischemic colitis with Kayexalate (arrow) and a large bile acid sequestrant fragment with broad fish scales (bracket); smaller bile acid sequestrant fragments are smooth (asterisks). Second: round colestipol granule with pink inclusions (arrows).", "credit": "Gonzalez RS, Lagana SM, Szeto O, Arnold CA. \"Challenges in Diagnosing Medication Resins in Surgical Pathology Specimens: A Crystal-Clear Review Guide.\" Arch Pathol Lab Med. 2017;141:1276-1282, Figure 5 (H&E unless stated; magnifications as in the original legend)."},
+  {"id": "rs-amyloid", "file": "rs-amyloid.jpg", "caption": "Resins as clues to other diagnoses: sevelamer (arrows, A) beside amyloid (brackets, B; bright orange on Congo red, C) in a patient with renal failure.", "credit": "Gonzalez RS, Lagana SM, Szeto O, Arnold CA. \"Challenges in Diagnosing Medication Resins in Surgical Pathology Specimens: A Crystal-Clear Review Guide.\" Arch Pathol Lab Med. 2017;141:1276-1282, Figure 7 (H&E unless stated; magnifications as in the original legend)."},
+  {"id": "rs-algo", "file": "rs-algo.jpg", "caption": "Diagnostic algorithm for resin reporting: Kayexalate or sevelamer with significant mucosal injury, convey emergently to the clinician; classic morphology with confirmation, top-line the specific resin; otherwise top-line a descriptive diagnosis.", "credit": "Gonzalez RS, Lagana SM, Szeto O, Arnold CA. \"Challenges in Diagnosing Medication Resins in Surgical Pathology Specimens: A Crystal-Clear Review Guide.\" Arch Pathol Lab Med. 2017;141:1276-1282, Figure 8 (H&E unless stated; magnifications as in the original legend)."},
+  {"id": "colch-ring", "file": "colch-ring.jpg", "caption": "Colchicine effect in gastric mucosa: increased apoptosis; inset: ring mitosis.", "credit": "USCAP 2020 short course SC46, \"Getting the Upper Hand on Upper GI\" (presented by Wendy L. Frankel, MD), Part B, slide 51; original image source not stated on the slide."},
+);
+
+const extraFigs: Record<string, string[]> = {"eso-barrett": ["be-duct", "be-sglands", "be-gej", "be-imtable", "be-squam", "be-sampling"], "eso-be-dysplasia": ["be-abrupt", "be-fovlgd", "be-hgdmad2", "be-algos", "be-emrtech", "be-emrmargin", "be-dupinv", "be-esdinv", "be-ablate"], "si-celiac": ["ce-normal", "ce-endo", "ce-ielassess", "ce-cd3", "ce-marshtable", "ce-marshseries"], "si-collagenous": ["ce-collag"], "si-iel": ["iel-cases", "iel-crohn"], "si-sibo": ["sibo-bypass"], "si-aie": ["aie-case", "aie-ab"], "si-cvid": ["cvid-case"], "si-whipple-mai": ["whip-pat", "mai-pat"], "ibd-uc": ["uc-basal", "uc-polypgross", "uc-quiesgross", "uc-gastritis"], "ibd-crohn": ["cd-pyloric", "cd-granln", "cd-upper"], "ibd-indeterminate": ["uc-colectomy"], "ibd-dysplasia": ["pai-cont", "pai-react", "pai-lgdbx", "pai-hgd", "pai-indef", "pai-p53"]};
+const supplements: Record<string, string[]> = {"eso-barrett": ["History: Tileston 1906 (reflux-induced esophageal ulcers); Barrett 1950 (chronic peptic ulcer of the esophagus, surrounded by columnar mucosa); Allison and Johnstone 1953 (esophagus lined with gastric mucosa); Barrett 1957 (lower esophagus lined by columnar epithelium) (Patil)", "Paull 1976: columnar metaplasia of the distal esophagus is a mosaic of three epithelia: fundic-type, cardiac-type, and specialized intestinal-type (Patil)", "Is intestinal metaplasia required? For: almost all esophageal adenocarcinomas arise from intestinal metaplasia precursors; intestinalized epithelium proliferates more than gastric-type; cancer may destroy its precursors (a higher proportion of small tumors show intestinal metaplasia than bulky ones) (Patil)", "Against: 20% to 40% of esophageal adenocarcinomas are not associated with intestinal metaplasia; no difference in dysplasia risk between columnar metaplasia with and without intestinal differentiation (Gatenby 2008); in short-segment Barrett esophagus, cardiac or fundic-type mucosa was more often associated with adenocarcinoma (Takubo 2009) (Patil)", "Columnar-lined esophagus without goblet cells has neoplastic potential and meets the Barrett definition in the UK and Japan; in the US goblet cells are still required (consequences elsewhere: insurance difficulties and lifelong surveillance) (Patil)", "Alcian blue-PAS is not required: esophageal submucosal glands and ducts stain non-specifically (blue acidic mucin), so they must not be counted as intestinal metaplasia (Patil)", "Barrett esophagus should be diagnosed when salmon-colored mucosa extends 1 cm or more proximal to the GEJ into the tubular esophagus with biopsy confirmation of intestinal metaplasia (ACG 2016, as cited) (Patil)", "Histologic clues for distal esophageal intestinal metaplasia over carditis with intestinal metaplasia (published comparison shown on the slide): squamous epithelium overlying crypts with intestinal metaplasia, hybrid glands, multilayered epithelium, and esophageal gland ducts were each more frequent in Barrett esophagus (Patil)"], "eso-be-dysplasia": ["Dysplasia is the best biomarker of Barrett carcinogenesis; the morphologic spectrum (negative, low-grade, high-grade, adenocarcinoma) cannot be cleanly compartmentalized (Patil)", "Nomenclature used in the US is the Dysplasia Morphology Study Group system; the revised Vienna classification (Europe and Asia) splits mucosal low-grade and high-grade neoplasia and separates submucosal invasion (Patil)", "Look for abrupt transition: dysplasia stands out from the non-dysplastic epithelium at low magnification; the baseline atypia of non-dysplastic Barrett mucosa is hyperchromatic crypts with surface epithelial maturation (Patil)", "Indefinite for dysplasia may be used for: markedly inflamed epithelium with cytologic atypia; non-inflamed mucosa with partial surface maturation and cytoarchitectural changes that fall short of low-grade dysplasia; mechanical artifacts (thermal, denuded surface) (Patil)", "HGD-MAD (high-grade dysplasia with marked glandular architectural distortion; cannot exclude intramucosal carcinoma) is a hedge term: more than 3 dilated dysplastic glands with necrotic debris, or cribriform architecture (Patil)", "Management (ACG 2008 algorithm): negative on two endoscopies, surveillance every 3 years; low-grade dysplasia confirmed by an expert GI pathologist, annual surveillance until no dysplasia on two examinations; high-grade dysplasia confirmed by an expert, then EMR for focal disease or mucosal irregularity, intervention (possibly surgical) for multifocal disease; esophagectomy is no longer the necessary response to HGD (Patil)", "Best-practice pathway (2016): flat mucosa, negative: repeat biopsy in 3 to 5 years; indefinite: PPI therapy and repeat biopsy; confirmed LGD, HGD, or T1a adenocarcinoma: endoscopic eradication (radiofrequency ablation); visible nodularity: EMR or ESD, then eradication for LGD, HGD, or T1a with favorable histology, and multidisciplinary oncology discussion (esophagectomy, neoadjuvant therapy) for T1a with unfavorable histology or T1b (Patil)", "EMR specimens: injecting saline into the submucosa improves diagnostic consistency and facilitates accurate staging; proper orientation and fixation are critical (deep and lateral margins); thermal artifact at a lateral margin prevents accurate assessment (Patil)", "Duplicated muscularis mucosae: use smooth muscle actin to separate the true muscularis mucosae from the duplicated layer and from muscularis propria before calling submucosal invasion (Patil)", "Ablation: photodynamic therapy and radiofrequency ablation replace Barrett glands with squamous mucosa, so post-treatment biopsies can show squamous epithelium over buried glands (Patil)", "Summary points: goblet cells are required in the US; accurate dysplasia grading drives surveillance and therapy (Patil)"], "si-celiac": ["Definition: immunologic disorder in which gluten ingestion injures the small intestinal mucosa in genetically predisposed people, AND withdrawal of gluten promptly improves symptoms and mucosal pathology (unless refractory sprue has developed) (Patil)", "Pathogenesis: genetics (HLA-DQ2 and DQ8 present gluten peptides on antigen-presenting cells), environment, and immune dysregulation (Patil)", "Clinical forms: typical (GI symptoms, positive serology and biopsy); atypical (extraintestinal symptoms); latent (positive serology, biopsy without villous atrophy at first); silent (found by screening high-risk persons) (Patil)", "Serology: IgA tissue transglutaminase is the test of choice (patients older than 2 years). If negative, consider selective IgA deficiency (use IgG-based tests), age under 2 years (deamidated gliadin peptides), non-atrophic lesions, and seronegative celiac disease (Patil)", "Genetic testing: HLA-DQ2 in about 95% and DQ8 in about 5%; routine testing is not recommended; useful to exclude celiac disease when histology is equivocal; results are not affected by diet (Patil)", "Biopsy is the gold standard, ideally before a gluten-free diet; serology may normalize in 6 to 12 months but histologic changes can persist up to 4 years (Rubio-Tapia 2010); AGA: take 4 to 6 biopsies including the duodenal bulb and proximal duodenum (proximal-to-distal gradient) (Patil)", "Diffuse, uniform infiltration by IELs is the most sensitive morphologic feature; upper limit of normal was 40 IELs per 100 epithelial cells (older) and 25 per 100 (recent); 25 to 29 is a borderline increase and 30 or more a definite increase (Patil)", "Practical counting: scan fragments at low power, select well-oriented villi, and count 6 or more IELs per 20 enterocytes in 5 randomly selected villous tips; assess 3 to 4 consecutive villi; CD3 immunostain is not recommended for routine use (Patil)", "Pitfalls: fragments with anastomosing villi cause over-interpretation of IELs; villous blunting over Brunner glands is normal (Patil)", "Normal duodenum: villus-to-crypt ratio 3:1 to 5:1; IELs are normal T lymphocytes that are prominent along the sides of villi with few at the tips (decrescendo pattern) (Patil)", "Look for six things in every small bowel biopsy: villous architecture, IELs, plasma cells, goblet and Paneth cells, parasites, and lymphatics (occult cancer) (Patil)", "Classification of mucosal change (Marsh-Oberhuber and Corazza-Villanacci) is tabulated in the panel above the entity list (Patil)"], "si-collagenous": ["Severe malabsorptive disorder with villous atrophy and a thickened subepithelial collagen layer (more than 12 microns); women far more than men, middle-aged to older; celiac serologies are often negative (Patil)", "Villous and crypt atrophy, unlike classic celiac disease, which has crypt hyperplasia (Patil)", "Relationship with celiac disease and refractory celiac disease is controversial; fewer than 50% respond to a gluten-free diet and nearly 50% need immunomodulator therapy (Vakiani, Mod Pathol 2010) (Patil)"], "si-iel": ["Differential diagnosis with normal villous architecture and increased IELs: food hypersensitivity (cow's milk, soy, fish, egg, rice, chicken), peptic duodenitis, H. pylori-associated gastroduodenitis, drugs (NSAIDs, PPIs), infections (viral enteritis, Giardia, Cryptosporidium), immune dysregulation (autoimmune diseases, autoimmune enteropathy), GVHD, IBD, bacterial overgrowth, lymphocytic and collagenous colitis (Patil)", "Suggested report: duodenal mucosa with normal villous architecture and increased IELs; comment that the pattern is non-specific and lists protein intolerance, peptic duodenitis, H. pylori gastritis, bacterial overgrowth, Crohn disease, autoimmune enteropathy, celiac disease, and other immunologic conditions; add 'consistent with celiac disease' only if celiac serology is positive (Patil)"], "si-sibo": ["Colonization by gram-negative aerobic and anaerobic bacteria normally found only in the colon; predisposing factors include surgical adhesions, blind loop, stricture, progressive systemic sclerosis, jejunal diverticulosis, hypothyroidism, and renal failure (Patil)", "Diagnosis: duodenal or jejunal fluid culture with at least 10^5 colony-forming units per mL; histology may show normal villi with increased IELs (case: jejunoileal bypass) (Patil)"], "si-aie": ["Term coined by Unsworth and Walker-Smith; common in children (Patil)", "Proposed adult criteria: chronic diarrhea over 6 weeks; malabsorption; specific small bowel histology (partial or complete villous blunting, deep crypt lymphocytosis, increased crypt apoptotic bodies, minimal surface intraepithelial lymphocytosis); exclusion of other causes of villous atrophy (Patil)", "Anti-enterocyte and anti-goblet cell antibodies (immunofluorescence) support the diagnosis; the case shown did not respond to a gluten-free diet after a diagnosis of celiac disease (Patil)"], "si-cvid": ["Second most common primary immunodeficiency (first is selective IgA deficiency); hypogammaglobulinemia, poor vaccine responses, frequent infections; B-cell differentiation defect (decreased IgA, IgG, IgM), with T-cell dysfunction in about 40%; about 80% sporadic; onset in early childhood or late adolescence (Patil)", "Duodenal biopsy findings (Daniels, Am J Surg Pathol 2007): villous blunting 83%; markedly decreased or absent plasma cells 68% (about one third show functionally abnormal plasma cells); increased IELs 63%; lymphoid aggregates 47%; increased apoptosis 21%; granulomas 11%; infections 5% (Patil)"], "si-whipple-mai": ["Whipple disease: expanded lamina propria with histiocytes and villous blunting; PAS with diastase highlights numerous intracellular bacilli (Patil)", "MAI in a patient with HIV: villous blunting with lamina propria expansion; Ziehl-Neelsen stain highlights the mycobacteria (Patil)"], "ibd-uc": ["Chronic colitis pattern: loss of crypt parallelism, crypt foreshortening (tips do not reach the muscularis mucosae), basal lymphoplasmacytosis, and lymphoid aggregates (Patil)", "Skip lesions in left-sided UC: in 20 patients (D'Haens, Am J Gastroenterol 1997), 6 had sharp and 14 gradual demarcation between affected and unaffected areas, and 75% had a cecal patch separate from the distal inflamed segment (Patil)", "Backwash ileitis: 5% to 35%; usually 1 to 2 cm of terminal ileum in continuity with cecal inflammation, from an incompetent ileocecal valve; no implication for pouchitis or dysplasia (Patil)", "Upper GI involvement: stomach shows three non-specific patterns (focal gastritis, basal mixed inflammation, superficial plasmacytosis); duodenum shows diffuse chronic duodenitis (Patil)"], "ibd-crohn": ["Granulomas: found in 30% to 40% of resections, often perivascular; submucosal or deeper granulomas are more specific for Crohn disease; numerous or necrotizing granulomas should prompt a work-up for infection (Patil)", "Upper GI Crohn disease can be shown by esophageal biopsy and chronic active enteritis in the same patient; antral granulomas support the diagnosis (Patil)"], "ibd-dysplasia": ["Dysplasia is the best marker of synchronous or metachronous colorectal carcinoma in IBD, even though 10% to 20% of carcinomas appear to arise without conventional dysplasia of the overlying mucosa (R. Pai)", "Risk factors: extent (Crohn disease: more than one third of colon involved; UC: pancolitis 10- to 15-fold, left-sided colitis 2-fold, limited with proctitis only), duration (most apparent after 8 years), histologic activity, concurrent primary sclerosing cholangitis (risk from diagnosis, often right-sided), and family history of colorectal cancer in a first-degree relative (R. Pai)", "Surveillance: AGA 2010 begins colonoscopy 8 years after symptom onset, repeated about every 1 to 3 years, and at diagnosis (yearly) in PSC; SCENIC 2015 recommends high-definition over standard colonoscopy and suggests chromoendoscopy; ASGE 2015 prefers chromoendoscopy with targeted biopsies (R. Pai)", "Sampling problem: one 3 x 3 mm biopsy samples about 0.003% of the colon surface; even 33 random biopsies sample only about 0.1% of the mucosa; in 1000 chromoendoscopy patients, 12 had dysplasia detected only by random biopsy (Moussata 2018) (R. Pai)", "SCENIC descriptors replace DALM: visible dysplasia (80% to 90%; targeted biopsies) with distinct or indistinct borders, polypoid (protrusion 2.5 mm or more; pedunculated or sessile) or non-polypoid (superficial elevated, flat, depressed); invisible dysplasia (10% to 20%; random biopsies) (R. Pai)", "Visible dysplasia: colectomy versus endoscopic resection depends on the endoscopic appearance and resectability, not on the degree of dysplasia or its relation to the underlying IBD (R. Pai)", "After complete resection of polypoid dysplasia, surveillance colonoscopy is recommended: larger or sessile lesions return at 3 to 6 months, then yearly; small lesions resected en bloc are followed yearly (R. Pai)", "Invisible dysplasia: confirm by a second pathologist (preferably GI expertise); refer to an expert endoscopist for high-definition chromoendoscopy; if a resectable lesion appears, manage as visible dysplasia; otherwise individualize (surveillance versus colectomy); multifocal LGD carries more risk than unifocal; invisible HGD carries more risk than LGD and most patients are counseled to have colectomy (R. Pai)", "Report with four categories: negative, indefinite, low-grade, or high-grade dysplasia (Riddell); do not use mild, moderate, or severe (R. Pai)", "Reproducibility is only moderate: overall kappa 0.3 to 0.4 for GI pathologists and 0.28 for general pathologists; best for high-grade (about 0.5 to 0.6), worst for low-grade and indefinite (about 0.2 to 0.3) (R. Pai)", "Features guiding the grade: surface maturation (most important), cytologic atypia, glandular architecture, and inflammation; they form a continuum and the overall combination decides; 'grey zone' cases limit reproducibility (R. Pai)", "Reactive versus LGD and LGD versus HGD criteria are tabulated in the panels below the entity cards (R. Pai)", "Indefinite for dysplasia, scenario 1: cytologic changes concerning for dysplasia in the setting of severe inflammation: treat inflammation, then repeat colonoscopy with extensive sampling (R. Pai)", "Indefinite for dysplasia, scenario 2: cytologic changes concerning for dysplasia limited to the crypt bases: repeat colonoscopy with extensive sampling of the involved area (R. Pai)", "p53 immunostain (clone DO-7) is not routine: if LGD or HGD is definite, diagnose it as such. Useful when HGD is suspected but inflammation interferes, HGD is mostly at crypt bases, HGD is focal (one fragment or few crypts), or a villous or hypermucinous variant is evaluated. Abnormal: strong diffuse nuclear staining (more common) or complete loss (rare); normal: patchy weak staining; AMACR and CK7 are not used in practice (R. Pai)", "Sporadic adenoma versus visible colitis-associated dysplasia: adenoma occurs outside colitis, without flat dysplasia elsewhere, usually older than 60; colitis-associated dysplasia lies within the colitic segment, flat dysplasia may coexist, usually younger than 60; the distinction no longer matters if the polyp is endoscopically removable (R. Pai)"]};
+const newEntities: Entity[] = [
+ {
+  "id": "fm-resins",
+  "organ": "foreign",
+  "name": "Medication Resins: Bile Acid Sequestrants, Kayexalate, and Sevelamer",
+  "group": "Foreign material",
+  "tag": "Colorful crystals; Kayexalate and sevelamer can injure",
+  "site": "Anywhere in the tubular GI tract (colon most often); rarely lung (aspiration), gallbladder, pancreas, or skin of ostomies.",
+  "clinical": [
+   "Resins are non-absorbable ion-exchange medications taken by mouth (sometimes as enemas).",
+   "Bile acid sequestrants (BAS) treat diarrhea and are considered biologically inert: colesevelam (Welchol), colestipol (Colestid), cholestyramine (LoCholest, Prevalite, Questran).",
+   "Kayexalate (sodium polystyrene sulfonate) binds potassium in renal failure; it is associated with ischemia, ulceration, necrosis, pseudotumors, and perforation (often attributed to sorbitol, but rat studies show the resin alone can cause fatal colonic necrosis).",
+   "Sevelamer (Renagel, Renvela) binds phosphate in renal failure; mucosal injury is dose-dependent in the original series.",
+   "In an online survey of 99 GI-interested pathologists, 75% had never seen resin administration documented on a requisition and 24% misidentified the classic resin appearance."
+  ],
+  "criteria": [
+   "BAS: rectangular, bright orange on H&E, smooth or glassy texture, occasional minute pink dot-like inclusions; no fish scales.",
+   "Kayexalate: rectangular, purple, with internal 'fish scales'.",
+   "Sevelamer: usually two-toned with a pink center and yellow edges, with fish scales."
+  ],
+  "histology": [
+   "Crystalline or rectangular fragments in the lumen, on the surface, or in ulcers; colestipol granules can be round.",
+   "Atypical color: sevelamer can be brown, deep red, or light purple; BAS can be black (thick sections), deep red, or dull orange.",
+   "Fish scales are not specific: they occur in large or thick BAS fragments and in gallbladder calculi, dystrophic calcification, and luminal food-like material, which suggests knife-cutting artifact; Kayexalate can lack them.",
+   "Mimic: specimen ink (granular at high power).",
+   "More than one resin can be present in one patient, especially with complications (for example fatal ischemic colitis with Kayexalate and BAS)."
+  ],
+  "ihc": [
+   "AFB stain is the most reliable ancillary test: BAS dull yellow, Kayexalate black, sevelamer magenta.",
+   "PAS is too inconsistent to help.",
+   "Scan every resin fragment on the slide: atypical features are usually focal and classic morphology is seen in other fragments."
+  ],
+  "genetics": [],
+  "significance": [
+   "Always report resins when present.",
+   "Top-line a specific resin only when morphology and location are classic and the medication list confirms it; otherwise use a descriptive diagnosis (for example 'eosinophilic crystals, see note') and discuss the favored resin and the risk of injury.",
+   "Kayexalate or sevelamer with mucosal injury is a clinical emergency: convey the finding to the clinician and document the call.",
+   "Kayexalate or sevelamer without injury: report and explain the known association in the note; no emergency call.",
+   "BAS are best called 'bile acid sequestrants' (histologically identical products), not 'cholestyramine'.",
+   "Resins are clues to other diagnoses: BAS (used for diarrhea) should prompt a search for CMV, mycophenolate injury, and GVHD; Kayexalate and sevelamer (renal failure) should prompt a search for amyloidosis, CMV, HSV, Candida, and mycophenolate injury."
+  ],
+  "differential": [
+   [
+    "Pharmaceutical fillers (crospovidone, microcrystalline cellulose)",
+    "Basophilic coral-like fragments or pale refractile rods; inert."
+   ],
+   [
+    "Gallbladder calculi, dystrophic calcification, food material",
+    "Can reproduce fish scales; no resin color or AFB pattern."
+   ],
+   [
+    "Specimen ink",
+    "Granular at high power."
+   ],
+   [
+    "Bile pigment or iron",
+    "Prussian blue for iron; no crystalline rectangular fragments."
+   ]
+  ],
+  "pitfalls": [
+   "Color, fish scales, shape, and location are all unreliable alone.",
+   "A negative medication list does not exclude a resin (histories are often incomplete).",
+   "Do not miss amyloid or infection beside the resin."
+  ],
+  "figs": [
+   "rs-classic",
+   "rs-color",
+   "rs-fish",
+   "rs-fish2",
+   "rs-mixed",
+   "rs-amyloid",
+   "rs-algo"
+  ]
+ },
+ {
+  "id": "col-mitotic",
+  "organ": "stomach",
+  "name": "Mitotic Arrest: Colchicine and Taxane (Paclitaxel, Docetaxel) Effect",
+  "group": "Drug injury",
+  "tag": "Ring mitoses and apoptosis; mimics high-grade dysplasia",
+  "site": "Gastric antrum and duodenum are best seen; also esophagus, small bowel, colon, and other GI sites.",
+  "clinical": [
+   "Colchicine (gout, pericarditis) binds tubulin and blocks microtubule polymerization; toxicity causes abdominal pain, cramping, and diarrhea, and can cause bone marrow suppression or alopecia.",
+   "Colchicine toxicity risk rises with renal failure, liver disease, altered CYP3A4 or P-glycoprotein, and interacting drugs (calcium channel blockers, some antibiotics).",
+   "Taxanes (paclitaxel [Taxol], docetaxel [Taxotere]) stabilize microtubules and block mitosis; epithelial changes can appear without clinical toxicity; in a review of 71 patients (221 GI specimens), striking mitotic arrest was found in 5 samples, all taken 1 to 3 days after taxane administration (AJSP 2008).",
+   "Other microtubule agents (for example ixabepilone) produce similar changes.",
+   "Treatment of colchicine toxicity: withdraw the drug with supportive care."
+  ],
+  "criteria": [
+   "Numerous metaphase ('ring') mitoses in the epithelium.",
+   "Increased apoptotic bodies.",
+   "Epithelial stratification and loss of nuclear polarity, which can mimic high-grade dysplasia.",
+   "Changes sit in the proliferative zone with preserved surface maturation and no true cytologic atypia.",
+   "Colchicine and taxane effects cannot be separated by histology alone; medication history decides."
+  ],
+  "histology": [
+   "Gastric antrum or duodenum: scattered to numerous ring mitoses in glands and crypts, with apoptosis; the lamina propria is otherwise unremarkable or mildly inflamed.",
+   "Taxane effect also shows nuclear enlargement and loss of polarity in the crypt epithelium; mitotic activity stops abruptly below the surface.",
+   "Grade of arrest in the AJSP series: 0 none, 1 rare, 2 scattered, 3 striking mitotic arrest with apoptosis."
+  ],
+  "ihc": [
+   "Ki-67 stains arrested cells; p53 can be positive in cells with ring mitoses, so it should not be read as a TP53 mutation or as dysplasia.",
+   "Carboplatin causes acute inflammation and cytopathic changes (eosinophilic cytoplasm, atypia, apoptosis) but usually not mitotic arrest."
+  ],
+  "genetics": [],
+  "significance": [
+   "Report the pattern (ring mitoses with apoptosis) and suggest colchicine or taxane effect after checking the medication list; state that it is not dysplasia.",
+   "Ring mitoses without drug exposure are rare, and the changes do not necessarily indicate toxicity (taxanes) or correlate with toxicity severity.",
+   "Literature sources for the taxane content: Am J Surg Pathol 2008;32:473-477; University of Rochester 'Pathology Now' case 47 (colchicine toxicity) and case 50 (ixabepilone); ENGIP case of the month, March 2025. The lecture material is the colchicine slide (USCAP SC46, Part B)."
+  ],
+  "differential": [
+   [
+    "High-grade dysplasia",
+    "True atypia, loss of surface maturation, architectural complexity; no abrupt stop beneath the surface."
+   ],
+   [
+    "GVHD or mycophenolate injury",
+    "Apoptosis with transplant history; ring mitoses not prominent."
+   ],
+   [
+    "CMV or other viral infection",
+    "Viral inclusions; CMV immunostain."
+   ],
+   [
+    "Radiation or other chemotherapy injury",
+    "History; stromal atypia and vascular change in radiation."
+   ]
+  ],
+  "pitfalls": [
+   "Reading p53-positive ring-mitosis cells as dysplasia.",
+   "Missing the 1 to 3 day interval after taxane dosing when changes are most striking.",
+   "Calling colchicine toxicity without asking about renal or hepatic failure and interacting drugs."
+  ],
+  "figs": [
+   "colch-ring"
+  ]
+ },
+ {
+  "id": "si-rcd",
+  "organ": "small-intestine",
+  "name": "Refractory Celiac Disease and Enteropathy-Associated T-Cell Lymphoma (EATL)",
+  "group": "Immune-mediated",
+  "tag": "Persistent villous atrophy on a gluten-free diet",
+  "site": "Duodenum and small bowel.",
+  "clinical": [
+   "Persistent or recurrent symptoms and signs of malabsorption with villous atrophy despite a strict gluten-free diet for more than 12 months, with other causes excluded.",
+   "Affects 1% to 2% of patients with celiac disease."
+  ],
+  "criteria": [
+   "Type I RCD: histologically similar to celiac disease; CD3-positive, CD8-positive T cells; often needs steroids or immunosuppression.",
+   "Type II RCD: abnormal T-cell phenotype (surface CD3 negative, CD8 negative, intracellular CD3 positive); T-cell receptor analysis may show an oligoclonal expansion; steroids or immunosuppression; risk of transformation to EATL; poor prognosis."
+  ],
+  "histology": [
+   "Villous atrophy with a dense lymphoid infiltrate of epithelium and lamina propria (H&E fields from the lecture).",
+   "Immunostains used in the work-up: CD3, CD5, CD7, CD8 (lecture panel).",
+   "EATL: sheet-like atypical lymphoid infiltrate in mucosa and epithelium."
+  ],
+  "ihc": [
+   "CD3, CD8, CD5, CD7 panel; flow cytometry and T-cell receptor clonality studies where available (as listed under Type II)."
+  ],
+  "genetics": [],
+  "significance": [
+   "Distinguish Type I from Type II: prognosis and lymphoma risk differ.",
+   "Always consider refractory disease or EATL when villous atrophy persists on a strict gluten-free diet."
+  ],
+  "differential": [
+   [
+    "Gluten exposure or non-adherence",
+    "Response to strict diet; serology falls."
+   ],
+   [
+    "Collagenous sprue",
+    "Subepithelial collagen layer over 12 microns."
+   ],
+   [
+    "Other causes of villous atrophy",
+    "Autoimmune enteropathy, CVID, drugs (olmesartan, MMF), infections."
+   ],
+   [
+    "Enteropathy-associated T-cell lymphoma",
+    "Atypical lymphoid cells and architectural effacement."
+   ]
+  ],
+  "pitfalls": [
+   "Do not accept a celiac diagnosis without checking adherence to the diet.",
+   "Aberrant surface phenotype is not detectable on H&E."
+  ],
+  "figs": [
+   "rcd-he",
+   "rcd-ihc",
+   "eatl"
+  ]
+ },
+ {
+  "id": "si-parasites",
+  "organ": "small-intestine",
+  "name": "Intestinal Parasites: Giardia, Cryptosporidium, and Cystoisospora (Isospora)",
+  "group": "Inflammatory / infectious",
+  "tag": "Look at the surface; often normal villi",
+  "site": "Duodenum and small bowel.",
+  "clinical": [
+   "Giardia: watery diarrhea and abdominal pain in children and adults; normal or mildly blunted villi with increased IELs are possible.",
+   "Cryptosporidium: diarrhea in immunocompromised patients, including transplant recipients.",
+   "Cystoisospora (Isospora) belli: intracellular parasite, often in immunocompromised patients."
+  ],
+  "criteria": [
+   "Giardia: pear-shaped trophozoites with two nuclei, axostyle, and flagella lying on the surface ('falling leaves' sign).",
+   "Cryptosporidium: small blue dots on the surface of the epithelium.",
+   "Isospora belli: think 'I' for intracellular; new name Cystoisospora belli."
+  ],
+  "histology": [
+   "Giardia: normal villous architecture with increased IELs; organisms in mucus on the surface.",
+   "Cryptosporidium: round basophilic organisms at the brush border.",
+   "Cystoisospora: organisms within epithelial cells."
+  ],
+  "ihc": [
+   "Giardia: look for organisms on H&E; modified acid-fast stain for Cryptosporidium and Cystoisospora."
+  ],
+  "genetics": [],
+  "significance": [
+   "The six-things habit includes parasites: always inspect the surface of a duodenal biopsy."
+  ],
+  "differential": [
+   [
+    "Celiac disease or other IEL patterns",
+    "Organisms on the surface."
+   ],
+   [
+    "Bacterial overgrowth",
+    "No organisms on surface; clinical history."
+   ]
+  ],
+  "pitfalls": [
+   "Organisms are easy to miss when villi are normal."
+  ],
+  "figs": [
+   "giardia",
+   "crypto-iso"
+  ]
+ },
+ {
+  "id": "ibd-dys-variants",
+  "organ": "ibd",
+  "name": "IBD Dysplasia Variants: Villous and Hypermucinous Dysplasia and Low-Grade Tubuloglandular Adenocarcinoma",
+  "group": "Dysplasia / preneoplastic",
+  "tag": "Subtle 'bottom-up' dysplasia",
+  "site": "Colon and rectum with long-standing colitis.",
+  "clinical": [
+   "Villous and hypermucinous dysplasia is a very difficult diagnosis in a small, superficial biopsy.",
+   "Mucinous and signet ring cell adenocarcinomas are very common in IBD.",
+   "Low-grade tubuloglandular adenocarcinoma (Levi, Am J Surg Pathol 2006) can arise from invisible low-grade dysplasia and progress to conventional adenocarcinoma."
+  ],
+  "criteria": [
+   "Villous and hypermucinous dysplasia: villous architecture with abundant cytoplasmic mucin; 'bottom-up' pattern with very subtle nuclear change (mild hyperchromasia); atypia is greatest at the crypt bases with maturation toward the villous tips.",
+   "Low-grade tubuloglandular adenocarcinoma: very low-grade histology without significant desmoplasia."
+  ],
+  "histology": [
+   "Villous fronds lined by mucin-rich epithelium with surface maturation.",
+   "Mucinous adenocarcinoma may arise from villous and hypermucinous dysplasia.",
+   "Low-grade tubuloglandular adenocarcinoma: well-formed, small glands infiltrating without desmoplasia, including into the muscularis (pT3 example)."
+  ],
+  "ihc": [
+   "p53 can be abnormal (strong) in villous dysplasia read as low-grade on biopsy."
+  ],
+  "genetics": [],
+  "significance": [
+   "With an endoscopic lesion: suggest complete endoscopic removal.",
+   "Without an endoscopic lesion: at a minimum report 'indefinite for dysplasia with villous features' and recommend repeat colonoscopy with extensive sampling of the area."
+  ],
+  "differential": [
+   [
+    "Reactive epithelium",
+    "Mucin depletion and top-down maturation."
+   ],
+   [
+    "Sporadic villous adenoma",
+    "Occurs outside the colitis; top-down atypia."
+   ],
+   [
+    "Conventional adenocarcinoma",
+    "Desmoplasia and higher-grade cytology."
+   ]
+  ],
+  "pitfalls": [
+   "Subtle nuclear atypia leads to under-calling; use p53 as an aid.",
+   "Do not dismiss mucin-rich villous lesions in colitis as reactive."
+  ],
+  "figs": [
+   "pai-villous",
+   "pai-mucca",
+   "pai-ltga"
+  ]
+ },
+ {
+  "id": "ibd-serrated",
+  "organ": "ibd",
+  "name": "Serrated Lesions and Serrated Epithelial Change in IBD",
+  "group": "Dysplasia / preneoplastic",
+  "tag": "Significance of SEC uncertain",
+  "site": "Colon and rectum in IBD.",
+  "clinical": [
+   "Hyperplastic polyps are not associated with synchronous or metachronous dysplasia.",
+   "Sessile serrated adenoma/polyp and traditional serrated adenoma probably carry a higher risk of synchronous and metachronous visible dysplasia, especially lesions resembling TSA.",
+   "Some serrated polyps remain unclassifiable."
+  ],
+  "criteria": [
+   "Serrated epithelial change (SEC): serration at both surface and crypt bases; distorted crypts with some not reaching the muscularis mucosae; goblet cell-rich epithelium."
+  ],
+  "histology": [
+   "SEC: distorted crypts; serration at crypt bases and surface.",
+   "Hyperplastic polyp: straight crypts reaching the muscularis mucosae; serration surface to mid-crypt, not bases.",
+   "SSA/P: L-shaped or inverted T-shaped crypts reaching the muscularis mucosae; serration at crypt bases and surface.",
+   "Unclassifiable serrated polyp (? TSA) can harbor invasive adenocarcinoma."
+  ],
+  "ihc": [],
+  "genetics": [],
+  "significance": [
+   "Suggested report for SEC without dysplasia: 'Serrated epithelial changes. No evidence of dysplasia.' with the comment that the significance of SEC in IBD is uncertain (some series report later dysplasia on follow-up), correlate with endoscopic findings, and continue surveillance (Parian 2016; Johnson 2014)."
+  ],
+  "differential": [
+   [
+    "Hyperplastic polyp",
+    "Straight crypts, serration not at bases."
+   ],
+   [
+    "Sessile serrated lesion",
+    "L-shaped or inverted T-shaped crypts."
+   ],
+   [
+    "Traditional serrated adenoma",
+    "Slit-like serration, eosinophilic cells, ectopic crypts."
+   ]
+  ],
+  "pitfalls": [
+   "Do not equate SEC with SSA/P.",
+   "Dysplasia may coexist in a polypoid lesion with SEC."
+  ],
+  "figs": [
+   "pai-serr",
+   "pai-sec",
+   "pai-seccase"
+  ]
+ }
+];
+entities.push(...newEntities);
+for (const e of entities) {
+  if (extraFigs[e.id]) e.figs = [...(e.figs ?? []), ...extraFigs[e.id]];
+  if (supplements[e.id]) e.supplement = supplements[e.id];
+}
+export const panelFigs: Record<string, string[]> = {"ibd-endo": ["pai-sampling", "pai-aga", "pai-scope", "pai-resect"], "ibd-cases": ["pai-case1", "pai-case2", "pai-case3"]};
+export const xt = {
+ "resinCompare": {
+  "head": [
+   "Feature",
+   "Bile acid sequestrants (BAS)",
+   "Kayexalate (sodium polystyrene sulfonate)",
+   "Sevelamer"
+  ],
+  "rows": [
+   [
+    "Products",
+    "Colesevelam (Welchol), colestipol (Colestid), cholestyramine (LoCholest, Prevalite, Questran)",
+    "Kayexalate",
+    "Renagel, Renvela"
+   ],
+   [
+    "Target ion",
+    "Bile acids",
+    "Potassium",
+    "Phosphate"
+   ],
+   [
+    "Clinical history",
+    "Diarrhea",
+    "Chronic renal failure",
+    "Chronic renal failure"
+   ],
+   [
+    "Mucosal injury",
+    "No",
+    "Yes",
+    "Possible (dose-dependent)"
+   ],
+   [
+    "Fish scales",
+    "None (large fragments or thick sections can show them)",
+    "Yes",
+    "Yes"
+   ],
+   [
+    "H&E",
+    "Bright orange, smooth or glassy",
+    "Purple",
+    "Two-toned: pink center, yellow edges"
+   ],
+   [
+    "AFB stain",
+    "Dull yellow",
+    "Black",
+    "Magenta"
+   ]
+  ]
+ },
+ "celiacForms": {
+  "head": [
+   "Form",
+   "GI symptoms",
+   "Extraintestinal symptoms",
+   "Serology",
+   "Biopsy"
+  ],
+  "rows": [
+   [
+    "Typical",
+    "+",
+    "+/-",
+    "+",
+    "+"
+   ],
+   [
+    "Atypical",
+    "-",
+    "+",
+    "+",
+    "+"
+   ],
+   [
+    "Latent (no villous atrophy at first biopsy)",
+    "-",
+    "-",
+    "+",
+    "+/-"
+   ],
+   [
+    "Silent (found by screening)",
+    "-",
+    "-",
+    "+",
+    "+"
+   ]
+  ]
+ },
+ "marshCorazza": {
+  "head": [
+   "Marsh-Oberhuber type",
+   "Histology",
+   "Corazza-Villanacci grade"
+  ],
+  "rows": [
+   [
+    "Type 1",
+    "Normal villous and crypt architecture; 30 or more IELs per 100 enterocytes",
+    "Grade A (non-atrophic): normal villous architecture with or without crypt hyperplasia; 25 or more IELs per 100 enterocytes"
+   ],
+   [
+    "Type 2",
+    "Normal villous architecture; crypt hyperplasia; 30 or more IELs",
+    "Grade A"
+   ],
+   [
+    "Type 3a",
+    "Partial villous atrophy (villous/crypt ratio under 3:1 or 2:1); crypt hyperplasia; 30 or more IELs",
+    "Grade B1 (atrophic): villous/crypt ratio under 3:1, 2:1, or 1:1; villi still detectable; 25 or more IELs"
+   ],
+   [
+    "Type 3b",
+    "Subtotal villous atrophy (villous/crypt ratio under 1:1); crypt hyperplasia; 30 or more IELs",
+    "Grade B1"
+   ],
+   [
+    "Type 3c",
+    "Total villous atrophy (flat mucosa); marked crypt hyperplasia; 30 or more IELs",
+    "Grade B2: atrophic and completely flat; villi no longer detectable; 25 or more IELs"
+   ],
+   [
+    "Type 4",
+    "Atrophic hypoplastic lesion (flat mucosa) with few crypts and near-normal IEL counts",
+    "Deleted"
+   ]
+  ]
+ },
+ "iel2": {
+  "head": [
+   "Normal villous architecture with increased IELs",
+   "Villous atrophy with or without increased IELs"
+  ],
+  "rows": [
+   [
+    "Food hypersensitivity (cow's milk, soy, fish, egg, rice, chicken)",
+    "Infections (tropical sprue, Giardia, Whipple disease, Mycobacterium avium complex)"
+   ],
+   [
+    "Peptic duodenitis",
+    "Refractory sprue"
+   ],
+   [
+    "H. pylori-associated gastroduodenitis",
+    "Collagenous sprue"
+   ],
+   [
+    "Drugs (NSAIDs, PPIs)",
+    "Autoimmune enteropathy"
+   ],
+   [
+    "Infections (viral enteritis, Giardia, Cryptosporidium)",
+    "Immunodeficiency (CVID)"
+   ],
+   [
+    "Immune dysregulation (autoimmune diseases, autoimmune enteropathy)",
+    "GVHD"
+   ],
+   [
+    "GVHD",
+    "Crohn disease"
+   ],
+   [
+    "IBD",
+    "Drugs (MMF, colchicine, olmesartan)"
+   ],
+   [
+    "Bacterial overgrowth",
+    "Chemoradiation therapy"
+   ],
+   [
+    "Lymphocytic and collagenous colitis",
+    "Eosinophilic gastroenteritis; bacterial overgrowth; EATL; nutritional deficiency"
+   ]
+  ]
+ },
+ "barrettBiomarkers": {
+  "head": [
+   "Biomarker",
+   "Category",
+   "Status in the 2016 lecture"
+  ],
+  "rows": [
+   [
+    "Trefoil factor 3",
+    "Diagnosis",
+    "Phase 4 trial; promising data"
+   ],
+   [
+    "FISH",
+    "Risk stratification; response to therapy",
+    "Phase 3 and 4 trials; promising data"
+   ],
+   [
+    "DNA content abnormalities (aneuploidy)",
+    "Risk stratification",
+    "No clinical trial; potential biomarker"
+   ],
+   [
+    "Methylation (p16, RUNX3, MGMT, SFRP1, TIMP3, CDH13)",
+    "Risk stratification",
+    "Phase 2 to 4; inconsistent data"
+   ],
+   [
+    "MicroRNA (miR-192, -215, -194, -205, -203)",
+    "Diagnosis",
+    "Phase 2; promising data"
+   ],
+   [
+    "p53",
+    "Diagnosis; response to therapy",
+    "Phase 4; promising, but not helpful for predicting response"
+   ],
+   [
+    "Clonal diversity",
+    "Risk stratification",
+    "Phase 2; promising; computationally challenging"
+   ],
+   [
+    "Proliferation markers",
+    "Risk stratification",
+    "No trial; limited use"
+   ]
+  ]
+ },
+ "agaScenic": {
+  "head": [
+   "AGA (2010)",
+   "SCENIC (2015)"
+  ],
+  "rows": [
+   [
+    "Flat dysplasia",
+    "Invisible dysplasia"
+   ],
+   [
+    "DALM, adenoma-like",
+    "Visible dysplasia with distinct borders"
+   ],
+   [
+    "DALM, non-adenoma-like",
+    "Visible dysplasia with indistinct borders"
+   ]
+  ]
+ },
+ "reactiveLgd": {
+  "head": [
+   "Feature",
+   "Reactive changes (negative)",
+   "Low-grade dysplasia"
+  ],
+  "rows": [
+   [
+    "Shared features",
+    "Mitoses, hyperchromasia, nuclear enlargement, crowding and stratification",
+    "Mitoses, hyperchromasia, nuclear enlargement, crowding and stratification"
+   ],
+   [
+    "Surface maturation",
+    "Present",
+    "Absent"
+   ],
+   [
+    "Distribution of atypia",
+    "Uniform and diffuse",
+    "Non-uniform"
+   ],
+   [
+    "Inflammation",
+    "Active",
+    "Minimal"
+   ]
+  ]
+ },
+ "lgdHgd": {
+  "head": [
+   "Feature",
+   "Low-grade dysplasia",
+   "High-grade dysplasia"
+  ],
+  "rows": [
+   [
+    "Nuclei",
+    "Uniform atypia and polarity; limited to the basal two thirds of the cell; small nucleoli if any",
+    "Marked pleomorphism; loss of polarity; full-thickness stratification to the cell surface; prominent nucleoli may be present"
+   ],
+   [
+    "Architecture",
+    "Conforms to the shape of the background crypts; crowding and cribriform pattern not required",
+    "Crowding and cribriform pattern may occur but are not required; diagnosis can rest on cytology alone"
+   ]
+  ]
+ },
+ "secTable": {
+  "head": [
+   "Feature",
+   "Serrated epithelial change",
+   "Hyperplastic polyp",
+   "Sessile serrated adenoma/polyp"
+  ],
+  "rows": [
+   [
+    "Architecture",
+    "Distorted crypts, some not reaching the muscularis mucosae",
+    "Straight crypts reaching the muscularis mucosae",
+    "L-shaped or inverted T-shaped crypts reaching the muscularis mucosae"
+   ],
+   [
+    "Extent of serration",
+    "Crypt bases and surface",
+    "Surface to mid-crypt, not bases",
+    "Crypt bases and surface"
+   ]
+  ]
+ }
+};
+export const xb = {
+ "celiacSerology": [
+  "IgA tissue transglutaminase is the first test (patients older than 2 years); a negative result with high suspicion: check total IgA (IgG-based testing if deficient), deamidated gliadin peptides in children under 2, and consider non-atrophic and seronegative disease.",
+  "HLA-DQ2 (about 95%) or DQ8 (about 5%): not routine; a negative result essentially excludes celiac disease in equivocal cases.",
+  "Biopsy before a gluten-free diet: 4 to 6 specimens including the bulb and proximal duodenum.",
+  "Serology normalizes in 6 to 12 months of diet; histology can take up to 4 years."
+ ],
+ "celiacCount": [
+  "Older upper limit of normal: 40 IELs per 100 epithelial cells; recent: 25 per 100; borderline 25 to 29; definite increase 30 or more.",
+  "Practical count: 6 or more IELs per 20 enterocytes in 5 randomly selected villous tips of well-oriented villi.",
+  "IEL distribution: normal decrescendo (more at villus sides, few at tips); in celiac disease a diffuse, uniform increase including the tips.",
+  "Pitfalls: anastomosing villi; blunting over Brunner glands; CD3 stain not recommended routinely."
+ ],
+ "sixThings": [
+  "Villous architecture.",
+  "Intraepithelial lymphocytes.",
+  "Plasma cells (CVID).",
+  "Goblet and Paneth cells (autoimmune enteropathy).",
+  "Parasites (Giardia, Cryptosporidium, Cystoisospora).",
+  "Lymphatics (occult cancer)."
+ ],
+ "malabsMech": [
+  "Inadequate digestion: pancreatic disorders, decreased intestinal bile salt concentration.",
+  "Mucosal disorders: inflammatory or immunologic injury, microorganisms, infiltrative disorders.",
+  "Biochemical or genetic diseases: celiac disease, disaccharidase deficiency, abetalipoproteinemia, hypogammaglobulinemia.",
+  "Post-mucosal disorders: lymphatic obstruction, vascular disease, cardiac failure.",
+  "Endocrine and metabolic: diabetes mellitus, thyroid disorders, Zollinger-Ellison syndrome."
+ ],
+ "barrettPath": [
+  "Flat mucosa, negative for dysplasia: repeat biopsy in 3 to 5 years.",
+  "Indefinite for dysplasia: PPI therapy and repeat biopsy.",
+  "Confirmed LGD, HGD, or T1a adenocarcinoma: endoscopic eradication (radiofrequency ablation).",
+  "Visible nodularity: EMR or ESD; LGD, HGD, or T1a with favorable histology go to endoscopic eradication; T1a with unfavorable histology or T1b go to multidisciplinary oncology discussion (esophagectomy, neoadjuvant therapy).",
+  "Confirmation of dysplasia by an expert GI pathologist is expected (ACG and American Cancer Society)."
+ ],
+ "resinReport": [
+  "Always include resins in the pathology report.",
+  "Classic morphology and location with confirmation by the clinician or medication record: top-line the specific resin and note the risk of injury.",
+  "Kayexalate or sevelamer with significant mucosal injury: convey to the clinician emergently and document it.",
+  "Atypical morphology, atypical location, or no confirmation: descriptive top-line diagnosis (for example 'eosinophilic crystals, see note') and a note on the favored resin.",
+  "Example wording (sevelamer, no injury): 'Sevelamer resins identified in otherwise unremarkable colonic mucosa, see note' with the note that sevelamer was associated with mucosal injury in a dose-dependent manner.",
+  "Example wording (bile acid sequestrant): note yellow color on AFB and that BAS have no established role in mucosal damage."
+ ],
+ "ibdCases": [
+  "Case 1: visible sessile polypoid lesion in long-standing UC (piecemeal removal): 'Low-grade dysplasia arising in active chronic colitis (see comment)'; comment on the endoscopic impression, no dysplasia in adjacent mucosa, and need for endoscopic correlation to ensure complete removal.",
+  "Case 2: 0.7 cm polyp in UC with complete mucosal healing: 'Polypoid low-grade dysplasia (sporadic tubular adenoma versus colitis-associated low-grade dysplasia)'; both are treated by complete endoscopic removal with continued surveillance.",
+  "Case 3: random sigmoid biopsy: 'High-grade colitis-associated dysplasia' arising in quiescent chronic colitis; require endoscopic correlation and a second pathologist's agreement.",
+  "Case 4: 15 mm resectable sessile lesion in quiescent UC: 'Serrated epithelial changes, no evidence of dysplasia'; comment that significance in IBD is uncertain and surveillance continues."
+ ]
+};
+export const panelLinks: Record<string, [string, string][]> = {"foreign": [["p-resin", "Resin comparison table"]], "esophagus": [["p-barrett-bio", "Barrett biomarkers table"], ["p-barrett-path", "Barrett 2016 pathway"]], "small-intestine": [["p-celiac-forms", "Celiac clinical forms"], ["p-celiac-testing", "Celiac testing and IEL counts"], ["p-marsh", "Marsh vs Corazza table"], ["p-iel2", "IEL differential"], ["p-six", "Six things to check"]], "ibd": [["p-ibd-aga", "AGA vs SCENIC table"], ["p-ibd-lgd", "LGD vs reactive and HGD"], ["p-ibd-sec", "SEC vs HP vs SSL"], ["p-ibd-endo", "Surveillance images"], ["p-ibd-cases", "Reporting cases"]]};
+glance["foreign"].push(
+  "Medication resins: bile acid sequestrants (bright orange, inert), Kayexalate (purple, fish scales, can injure), sevelamer (two-toned); AFB stain colors: yellow, black, magenta. Color, fish scales, and shape are unreliable alone.",
+);
+glance["esophagus"].push(
+  "Barrett esophagus: biopsy at least 8 times per endoscopy for goblet cells; 2016 pathway: nodularity leads to EMR or ESD; confirmed LGD, HGD, or T1a leads to endoscopic eradication; EMR needs orientation, actin for duplicated muscularis mucosae.",
+);
+glance["stomach"].push(
+  "Mitotic arrest (colchicine, taxanes): ring mitoses with apoptosis and loss of polarity, but surface maturation is preserved; it mimics high-grade dysplasia and needs the medication history.",
+);
+glance["small-intestine"].push(
+  "Celiac disease: IgA tTG first, HLA-DQ2/DQ8 only to exclude; 25 to 29 IELs per 100 is borderline and 30 or more is definite; Marsh and Corazza classifications; refractory disease (Type II) can progress to EATL.",
+  "Look for six things in every duodenal biopsy: villi, IELs, plasma cells, goblet and Paneth cells, parasites, lymphatics.",
+);
+glance["ibd"].push(
+  "IBD dysplasia: SCENIC descriptors (visible with distinct or indistinct borders, invisible); the endoscopic appearance and resectability drive therapy; invisible dysplasia needs a second pathologist.",
+  "Reactive versus low-grade dysplasia: surface maturation, uniform atypia, and active inflammation favor reactive change. Villous and hypermucinous dysplasia is 'bottom-up'; p53 helps in difficult cases.",
+);
