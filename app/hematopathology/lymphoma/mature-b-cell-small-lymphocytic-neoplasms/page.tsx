@@ -1477,6 +1477,40 @@ const subtypeRows = [
   },
 ];
 
+const IMG_BASE = "/images/small-b-cell/";
+
+type Fig = { file: string; caption: string; credit: string };
+
+const extras: Record<string, { id: string; short: string; extra: string[]; figs: Fig[] }> = {
+  "Monoclonal B-Cell Lymphocytosis (MBL)": { id: "mbl", short: "MBL", extra: ["WHO5: progression to CLL/SLL occurs in about 0.5–2% per year in CLL/SLL-type MBL; risk is higher when the clonal B-cell count is >3 × 10⁹/L and very low when <1–1.5 × 10⁹/L.", "WHO5: unmutated IGHV and serum B2M >3.5 g/L predict a shorter time to first treatment.", "WHO5: no molecular abnormality is diagnostic; del(13q14) is common in CLL/SLL-type MBL and MYD88 mutation in non-CLL/SLL-type MBL.", "WHO5: sensitive flow cytometry detects CLL/SLL-type clones in up to 5% of people aged 40–50 and 5–25% of those aged 65–80.", "WHO5: bone marrow and lymph node biopsy are not indicated for MBL; if a node is sampled for another reason, it is <15 mm with preserved architecture."], figs: [] },
+  "Chronic Lymphocytic Leukemia / Small Lymphocytic Lymphoma (CLL/SLL)": { id: "cll", short: "CLL/SLL", extra: ["WHO5: IGHV somatic hypermutation status is recommended for all patients before therapy; germline identity ≥98% = unmutated, <98% = mutated.", "WHO5: del(13q) occurs in 50–60% (sole del(13q) is indolent), del(11q) in 10–20%; trisomy 12 is more frequent in SLL presentations (37%) than in CLL (15–20%). At least one of del(11q), del(13q), del(17p), or trisomy 12 is found by FISH in >80%.", "WHO5: TP53 disruption — about 60% have both del(17p) and mutation, about 30% have mutation without del(17p). Test both before therapy; del(17p)/TP53 mutation has the strongest prognostic and predictive impact.", "WHO5: trisomy 12 and del(17p) are more frequent in cases with enlarged proliferation centers.", "(lecture) ZAP-70 is a surrogate for IGHV status. Proliferation centers broader than a 20× field, with Ki-67 >40% or increased mitoses, flag more aggressive behavior.", "(lecture) Recurrent mutations in a minority: NOTCH1 (~12%), MYD88 (~3%), XPO1 (~2%), KLHL6 (~2%). Richter transformation occurs in roughly 5%."], figs: [{"file": "f-cll.jpg", "caption": "CLL/SLL in lymph node: low-power view (left) and intermediate- and high-power views of the small lymphocyte infiltrate (right).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 8, 9. Original image source not stated on the slide."}] },
+  "Hairy Cell Leukemia (HCL)": { id: "hcl", short: "HCL", extra: ["WHO5: about 2% of all leukemias; incidence 0.28–0.3 per 100,000 person-years; M:F about 4:1; median age about 60 years.", "WHO5: BRAF p.V600E is present in >95% and is the founding clonal event; it is absent in SDRPL."], figs: [] },
+  "Splenic Marginal Zone Lymphoma (SMZL)": { id: "smzl", short: "SMZL", extra: ["WHO5: age-standardized incidence 1.7 per million person-years; median age in the seventh decade.", "WHO5: IGHV1-2*04 is used in about 30% of cases, suggesting antigen selection.", "WHO5: two genetic clusters — NNK (~60%; NF-κB, NOTCH, KLF2 mutations) and DMT (~30%).", "WHO5: NOTCH2 and KLF2 mutations, frequent in SMZL, are rare in SDRPL.", "(lecture) del(7q22-36) in roughly 30–40%; NOTCH2 ~25% and KLF2 ~40% in the lecture series."], figs: [{"file": "f-smzl.jpg", "caption": "Splenic marginal zone lymphoma: white-pulp nodule with expanded marginal zone; the inset shows the cytology.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 78. Original image source not stated on the slide."}] },
+  "Splenic Diffuse Red Pulp Small B-Cell Lymphoma (SDRPL)": { id: "sdrpl", short: "SDRPL", extra: ["WHO5: accounts for <1% of non-Hodgkin lymphomas, about 10% of lymphomas diagnosed on spleen specimens, and 0.5% of chronic lymphoid malignancies with blood involvement.", "WHO5: biased IGHV repertoire (IGHV3-23 and IGHV4-34) with somatic hypermutation; BRAF V600E is absent."], figs: [] },
+  "Splenic B-Cell Lymphoma/Leukemia with Prominent Nucleoli": { id: "sblpn", short: "SBLPN", extra: ["WHO5: a provisional entity absorbing cases formerly called HCL variant and CD5-negative B-prolymphocytic leukemia.", "WHO5: about 0.4% of chronic lymphoid malignancies; median age 71; M:F 1.6:1 (much less male-predominant than HCL).", "WHO5: IGHV4-34 usage is over-represented."], figs: [] },
+  "Lymphoplasmacytic Lymphoma (LPL)": { id: "lpl", short: "LPL", extra: ["WHO5: MYD88 p.L265P is present in 93–97% of LPL/WM; a negative result may be a false negative with low tumor burden, and its presence favors LPL over MZL.", "WHO5: CXCR4 C-terminal truncating mutations occur in up to 40%, usually together with MYD88; 6q deletions occur in 40–50% of WM.", "WHO5: risk factors include a preexisting IgM MGUS and a history of HCV infection in some regions.", "WHO5: the WM International Prognostic Scoring System uses age >65, hemoglobin ≤11.5 g/dL, platelets ≤100 × 10⁹/L, B2M >3 mg/L, and monoclonal protein >7.0 g/dL.", "(lecture) Association with hepatitis C and type II cryoglobulinemia."], figs: [{"file": "f-lpl1.jpg", "caption": "Lymphoplasmacytic lymphoma, H&E: low-power view (upper left), at intermediate power with arrows (upper right), and high-power small lymphocytes, plasmacytoid cells, and plasma cells (lower).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 83, 84, 85. Original image source not stated on the slide."}, {"file": "f-lpl2.jpg", "caption": "Lymphoplasmacytic lymphoma: CD20 and CD5 immunostains with kappa and lambda staining, kappa-restricted in this case.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 86. Original image source not stated on the slide."}] },
+  "Extranodal Marginal Zone Lymphoma of Mucosa-Associated Lymphoid Tissue (MALT Lymphoma)": { id: "malt", short: "MALT / EMZL", extra: ["WHO5: 5–8% of B-cell lymphomas; the most common low-grade B-cell lymphoma in China and the Republic of Korea.", "WHO5: 5- and 10-year overall survival about 90% and 80%; the MALT-IPI stratifies patients into three risk groups.", "WHO5: t(11;18)/BIRC3::MALT1 is found in about 24% of gastric and 40% of pulmonary cases; it is associated with more widespread disease and a poorer response to H. pylori eradication.", "WHO5: exclude other small B-cell lymphomas by absence of CD10, BCL6, CD5, cyclin D1, and LEF1. IgA is over-represented in thymic EMZL; IgG4 is seen in dural and cutaneous cases.", "(lecture) Gastric MALT lymphoma is strongly associated with H. pylori; t(14;18) IGH::MALT1 and t(1;14) BCL10 are rarer translocations."], figs: [{"file": "f-malt1.jpg", "caption": "Extranodal marginal zone lymphoma of MALT (gastric biopsy case): low-power mucosal infiltrate (left) and high-power cytology (right).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 64, 66. Original image source not stated on the slide."}, {"file": "f-malt2.jpg", "caption": "Same gastric EMZL case: H&E and immunostains CD20, CD3, CD5 (left); CD21, BCL6, BCL2, and cyclin D1 (right). BIRC3::MALT1 fusion was positive by FISH.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 67, 68. Original image source not stated on the slide."}, {"file": "f-malt3.jpg", "caption": "Gastric EMZL with plasma cell differentiation: plasma cells around a gland (left); kappa (upper right) and lambda (lower right) staining, kappa predominant.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 71. Original image source not stated on the slide."}] },
+  "Primary Cutaneous Marginal Zone Lymphoma (PCMZL)": { id: "pcmzl", short: "PCMZL", extra: ["WHO5: etiology is usually unknown; chronic antigenic stimulation (tattoo pigment, vaccines, tick-borne Borrelia) has been proposed.", "WHO5: IgG4 expression can be seen in PCMZL."], figs: [] },
+  "Nodal Marginal Zone Lymphoma (NMZL)": { id: "nmzl", short: "NMZL", extra: ["WHO5: age-adjusted incidence about 6 per million person-years, increasing exponentially with age.", "WHO5: recurrent mutations affect KMT2D, PTPRD, KLF2, CARD11, FAS, TNFAIP3, CREBBP, TET2, and TBL1XR1, but none is specific.", "(lecture) IgD can help separate primary nodal MZL and SMZL (IgD+) from MALT lymphoma (IgD−)."], figs: [{"file": "f-nmzl.jpg", "caption": "Nodal marginal zone lymphoma: low-power nodal architecture (left) and cytology (right).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 73. Original image source not stated on the slide."}] },
+  "Paediatric Nodal Marginal Zone Lymphoma": { id: "pnmzl", short: "Pediatric NMZL", extra: ["WHO5: <2% of pediatric non-Hodgkin lymphomas; most often otherwise healthy adolescent boys (median age 16 years); rare in adults."], figs: [] },
+  "In Situ Follicular B-Cell Neoplasm (ISFN)": { id: "isfn", short: "ISFN", extra: ["WHO5: prevalence 2.1–2.3% in the general population in two large studies (median age 67 in one); there are no reliable incidence data because it is an incidental finding.", "WHO5: carries t(14;18)/IGH::BCL2 with AID-mediated mutation imprints but few of the other genetic alterations of classic FL.", "WHO5: progression to overt FL is documented in about 5–10% over up to 12 years of follow-up."], figs: [{"file": "f-isfn.jpg", "caption": "In situ follicular B-cell neoplasm: strong BCL2 staining confined to scattered germinal centers in an architecturally preserved node (left, low power; right, higher power).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 47. Original image source not stated on the slide."}] },
+  "Follicular Lymphoma (Classic FL)": { id: "fl", short: "Classic FL", extra: ["WHO5: grading (FL1/2/3A/3B) is no longer mandated; FL1/2 and 3A together form classic FL (cFL), about 90% of FLs. Grading is optional (FL1/2: 0–15 centroblasts per HPF; FL3A: >15).", "WHO5: follicular large B-cell lymphoma (FLBCL) largely corresponds to the former grade 3B. If centrocytes are scarce, FLBCL must be excluded, which may require more tissue.", "WHO5: two further subtypes — FL with a predominantly diffuse growth pattern (dFL) and FL with unusual cytological features (blastoid cells or large centrocytes).", "WHO5: dFL is typically inguinal, CD23+, usually CD10+, has few or no FDC networks, weak or absent BCL2, STAT6 mutations (more often than cFL), limited-stage presentation, and a favorable prognosis.", "WHO5: excisional biopsy is strongly recommended; for small biopsies with no discernible follicles but features of cFL, use “FL, likely cFL.”", "WHO5: 10–15% of cFL lack BCL2 rearrangement. EZH2 mutation has a favorable prognostic impact with immunochemotherapy (excluding bendamustine-based regimens); TP53 mutation, 2p gain, 9p21 deletion, and 17p deletion suggest adverse outcome.", "(lecture) If BCL2 is negative with one clone, repeat with an alternate clone (e.g., EP36 or SP66) before calling the case BCL2-negative.", "(lecture) Median age about 55; about 80% present with stage III–IV disease; paratrabecular marrow involvement is typical."], figs: [{"file": "f-fl1.jpg", "caption": "Follicular lymphoma, H&E: low power (left); high-power cytology and BCL2 immunostain (right).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 32, 33. Original image source not stated on the slide."}, {"file": "f-fl2.jpg", "caption": "Follicular lymphoma, grade 3A (upper) and 3B (lower) in the former grading scheme; in WHO5, grade 3B corresponds to follicular large B-cell lymphoma.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 34. Original image source not stated on the slide."}, {"file": "f-fl3.jpg", "caption": "Bone marrow involvement by follicular lymphoma: paratrabecular aggregates, highlighted by CD20.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 35. Original image source not stated on the slide."}, {"file": "f-fl4.jpg", "caption": "Follicular lymphoma with a predominantly diffuse growth pattern (lecture case): H&E with CD20, CD3, CD21, CD23, CD10, BCL6, BCL2, and Ki-67.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 42. Original source not stated on the slide (the preceding slide cites Katzenberger 2009 and Siddiqui 2017)."}] },
+  "Paediatric-Type Follicular Lymphoma (PTFL)": { id: "ptfl", short: "PTFL", extra: ["WHO5: low genomic complexity; lacks BCL2, BCL6, and MYC translocations; mutations in epigenetic modifiers (EP300, CREBBP, EZH2, KMT2D, ARID1A) are rare; survival exceeds 95%.", "(lecture) MAPK pathway alterations: MAP2K1 (~43%), TNFRSF14 (~29%), MAPK1 (~9%), RRAS (~4%)."], figs: [{"file": "f-ptfl1.jpg", "caption": "Paediatric-type follicular lymphoma: expansile follicles with medium-sized blastoid cells (left); tonsillar case with CD20, CD10, Ki-67, BCL6, MUM1, and BCL2 (right).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 52, 53. Original source not stated on the slide (the preceding slide cites Liu 2013 and Louissaint 2012). Original image: Liu Q et al., Am J Surg Pathol 2013;37:333-343, as cited on the slide."}, {"file": "f-ptfl2.jpg", "caption": "Nodal paediatric-type follicular lymphoma: CD20, CD10, Ki-67, BCL2, and CD3 immunostains.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 54. Original image: Louissaint A et al., Blood 2012;120:2395-2404, as cited on the slide."}] },
+  "Duodenal-Type Follicular Lymphoma": { id: "dtfl", short: "Duodenal FL", extra: ["WHO5: about 4% of GI lymphomas; found in 1 in 3,000–7,000 gastroduodenoscopies; median age 52–65 years in larger series.", "(lecture) AID is not expressed, and the FDC network lies at the periphery of the neoplastic follicles."], figs: [{"file": "f-dtfl.jpg", "caption": "Duodenal-type follicular lymphoma: mucosal follicle with H&E, CD20, and CD10 (left); CD21, BCL6, and BCL2 (right).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 49, 50. Original image source not stated on the slide."}] },
+  "Primary Cutaneous Follicle Center Lymphoma (PCFCL)": { id: "pcfcl", short: "PCFCL", extra: ["WHO5: infiltrates may be follicular, follicular and diffuse, or diffuse, sparing the epidermis. Histological grading does not apply."], figs: [] },
+  "In Situ Mantle Cell Neoplasm (ISMCN)": { id: "ismcn", short: "ISMCN", extra: ["WHO5: prevalence 0.35% in unselected reactive lymph nodes; median age 66; no sex predilection.", "WHO5: CCND1 rearrangement alone is insufficient to cause MCL (clonal CCND1-rearranged B cells occur in blood of healthy individuals)."], figs: [] },
+  "Mantle Cell Lymphoma (MCL)": { id: "mcl", short: "MCL", extra: ["WHO5: 3–10% of B-cell lymphomas; median age 68–69; M:F about 3–4:1. t(11;14) is present in ≥95%; cryptic IGK/IGL::CCND1 rearrangements explain some FISH-negative, cyclin D1-positive cases.", "WHO5: in a case with typical morphology and immunophenotype, uniform nuclear cyclin D1 is sufficient for diagnosis; if features deviate, demonstrate CCND1 rearrangement and extend the panel.", "WHO5: cyclin D1-negative MCL — about half carry CCND2 rearrangements; the rest express cyclin D2 or D3 by other mechanisms.", "WHO5: cytological variants are blastoid, pleomorphic, small cell, and marginal zone-like; proliferative variants become more frequent at relapse.", "WHO5: most frequently mutated genes: ATM (41–61%), TP53 (14–31%), CCND1 (14–34%), KMT2D (12–23%). TP53 mutation, Ki-67, p53 staining, and cytomorphology define high-risk disease; MIPI defines risk groups but does not govern therapy.", "(lecture) Ki-67 >30% is adverse; IGHV-hypermutated cases fare better."], figs: [{"file": "f-mcl1.jpg", "caption": "Mantle cell lymphoma, H&E: low-power diffuse growth (upper left), monotonous small cells with irregular nuclei (upper right), and high-power cytology with a mitotic figure (lower).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 17, 18, 19. Original image source not stated on the slide."}, {"file": "f-mcl2.jpg", "caption": "Mantle cell lymphoma immunostains: CD3 (few reactive T cells), CD20, CD5, and cyclin D1 positive in the lymphoma cells.", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slide 20. Original image source not stated on the slide."}, {"file": "f-mcl3.jpg", "caption": "Blastoid mantle cell lymphoma (BMCL), H&E (left); cytology with cyclin D1 nuclear staining (right).", "credit": "Eric Hsi, MD (Cleveland Clinic), \"The Small B-cell Non-Hodgkin Lymphomas\" (Las Vegas lecture), slides 21, 22. Original image source not stated on the slide."}] },
+  "Leukemic Non-Nodal Mantle Cell Lymphoma (nnMCL)": { id: "nnmcl", short: "nnMCL", extra: ["WHO5: bone marrow is always involved, often with minimal infiltrate (about 1–10%) and an interstitial or sinusoidal pattern; SOX11 is low or negative.", "WHO5: more favorable than conventional MCL (median survival about 79 vs 30 months in one study), but TP53 aberrations may accompany an aggressive course with blastoid or pleomorphic progression."], figs: [] },
+  "Transformations of Indolent B-Cell Lymphomas": { id: "transf", short: "Transformation", extra: ["WHO5: transformation is defined as an aggressive lymphoma clonally related to a preceding or synchronous indolent B-cell lymphoma. Report as the aggressive entity “transformed from” the indolent one.", "WHO5: clonally unrelated aggressive lymphomas (about 10–20% of aggressive lymphomas arising in indolent lymphoma) are excluded from the transformation category; they are often EBV-associated or occur with immune dysregulation.", "WHO5: transformed cells often keep CD10/BCL6 (from FL) or CD5/CD23 (from CLL/SLL); Richter transformation more often expresses PD1."], figs: [] },
+};
+
+const figNumber: Record<string, number> = (() => {
+  const m: Record<string, number> = {};
+  let n = 0;
+  for (const e of entities) for (const f of extras[e.name]?.figs ?? []) m[f.file] = ++n;
+  return m;
+})();
+
 const groups = ["All", ...Array.from(new Set(entities.map((e) => e.group)))];
 
 function Section({
@@ -1537,6 +1571,15 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
       ),
     [query, group],
   );
+  const jump = (name: string) => {
+    setGroup("All");
+    setQuery("");
+    setOpen((v) => (v.includes(name) ? v : [...v, name]));
+    const id = "ent-" + extras[name].id;
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
   const allOpen =
     filtered.length > 0 && filtered.every((e) => open.includes(e.name));
   const toggle = (name: string) =>
@@ -1560,6 +1603,42 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
           findings, and reciprocal differential diagnosis.
         </p>
       </header>
+
+      <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="text-lg font-bold text-slate-950">At a Glance</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          One-line identifiers for every entity. Select a chip to jump to its
+          card. A camera icon marks entities with representative images.
+        </p>
+        <div className="mt-4 space-y-4">
+          {Array.from(new Set(entities.map((e) => e.group))).map((g) => (
+            <div key={g}>
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+                {g}
+              </h3>
+              <div className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
+                {entities
+                  .filter((e) => e.group === g)
+                  .map((e) => (
+                    <button
+                      key={e.name}
+                      onClick={() => jump(e.name)}
+                      className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-left hover:border-teal-400 hover:bg-teal-50"
+                    >
+                      <span className="inline-block rounded-full bg-teal-700 px-2.5 py-0.5 text-xs font-bold text-white">
+                        {extras[e.name].short}
+                        {extras[e.name].figs.length > 0 ? " 📷" : ""}
+                      </span>
+                      <span className="mt-1.5 block text-sm leading-5 text-slate-700">
+                        {e.clue}
+                      </span>
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="mb-8 rounded-2xl border border-teal-200 bg-teal-50/70 p-5">
         <h2 className="text-lg font-bold text-teal-950">
@@ -1609,8 +1688,8 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
         </div>
       </section>
 
-      <section className="mb-8 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
           <h2 className="font-bold text-slate-900">
             Major Small B-Cell Neoplasms: Cell of Origin and Core Profile
           </h2>
@@ -1640,7 +1719,7 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
             </table>
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
           <h2 className="font-bold text-slate-900">
             Subtype Map: Location, Histology, and IHC
           </h2>
@@ -1743,6 +1822,17 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
         </p>
       </section>
 
+      <section className="mb-8 rounded-xl border border-slate-200 bg-white p-4">
+        <h2 className="font-bold text-slate-900">Practical Testing Toolbox</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700">
+          <li>CLL/SLL: LEF1 and CD200 support the diagnosis; WHO5 recommends IGHV mutation status and TP53 (FISH del(17p) plus sequencing) before therapy.</li>
+          <li>MCL: nuclear cyclin D1 (and SOX11 in cyclin D1-negative cases); CCND1 FISH when morphology or phenotype is atypical; CCND2 rearrangement in cyclin D1-negative MCL; Ki-67 and p53 for risk.</li>
+          <li>FL: CD10, BCL6, and BCL2 (use an alternate BCL2 clone if negative); BCL2 and BCL6 FISH when needed; excisional biopsy for subtyping.</li>
+          <li>MZL and LPL: exclusion of CD5, CD10, cyclin D1, and LEF1; MYD88 L265P supports LPL; BRAF V600E identifies HCL.</li>
+          <li>Clonality: IG gene rearrangement studies on FFPE tissue can help in subtle cases and in proving clonal relationship in transformation.</li>
+        </ul>
+      </section>
+
       <section className="mb-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -1785,7 +1875,8 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
             return (
               <article
                 key={e.name}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+                id={"ent-" + extras[e.name].id}
+                className="scroll-mt-28 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
               >
                 <button
                   onClick={() => toggle(e.name)}
@@ -1811,6 +1902,22 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
                 </button>
                 {isOpen && (
                   <div className="border-t border-slate-200 px-4 pb-5">
+                    {extras[e.name].figs.length > 0 && (
+                      <Section title="Representative Images">
+                        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                          {extras[e.name].figs.map((f) => (
+                            <figure key={f.file} className="rounded-lg border border-slate-200 bg-slate-50 p-2">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={IMG_BASE + f.file} alt={f.caption} loading="lazy" className="h-auto w-full rounded" />
+                              <figcaption className="mt-2 text-xs leading-5 text-slate-700">
+                                <strong>Figure {figNumber[f.file]}.</strong> {f.caption}
+                                <span className="mt-1 block text-slate-500">Source: {f.credit}</span>
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      </Section>
+                    )}
                     <Section title="Clinical Profile">
                       <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700">
                         {e.clinical.map((x, i) => (
@@ -1881,6 +1988,13 @@ export default function MatureBCellSmallLymphocyticNeoplasmsPage() {
                         </ul>
                       </Section>
                     )}
+                    <Section title="Additional Points (WHO5 and Lecture)">
+                      <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700">
+                        {extras[e.name].extra.map((x, i) => (
+                          <li key={i}>{x}</li>
+                        ))}
+                      </ul>
+                    </Section>
                   </div>
                 )}
               </article>
