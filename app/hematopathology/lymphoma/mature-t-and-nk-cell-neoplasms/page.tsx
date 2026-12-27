@@ -616,6 +616,569 @@ const cutaneousRows = [
       "Use only after excluding MF, CD30+ LPD, γδ, aggressive CD8+ and systemic lymphomas.",
   },
 ];
+type Fig = { n: number; file: string; caption: string; credit: string };
+type Extra = { id: string; short: string; glance: string; extra: string[]; figs: Fig[] };
+const IMG_BASE = "/images/t-nk-lymphomas/";
+const extras: Record<string, Extra> = {
+ "T-Cell Prolymphocytic Leukemia": {
+  "id": "tpll",
+  "short": "T-PLL",
+  "glance": "Aggressive leukemia of older adults with TCL1A/MTCP1 rearrangement; prolymphocytes with blebs.",
+  "extra": [
+   "WHO5: about 2% of mature lymphoid leukemias in adults >30 years; median age 65 (range 30–94); M:F 1.33:1.",
+   "WHO5: clonal TRB/TRG rearrangements plus TCL1 family (TCL1A, MTCP1) rearrangements with TRA/TRD loci in all cases.",
+   "WHO5: usually aggressive, but 20–30% have initially stable disease that almost always becomes active within 1–2 years; median overall survival about 21 months.",
+   "(lecture) Hsi: in lymph node, suspect T-PLL when there is a monotonous infiltrate of T cells; TCL1 is expressed in about 77% of cases (Herling et al, Blood 2008); always check the peripheral blood."
+  ],
+  "figs": [
+   {
+    "n": 1,
+    "file": "tp1.jpg",
+    "caption": "T-cell prolymphocytic leukemia involving a lymph node (lecture case): low-power H&E and high-power H&E with inset.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slides 61, 62. Original image source not stated on the slide."
+   },
+   {
+    "n": 2,
+    "file": "tp2.jpg",
+    "caption": "Same case: CD3, CD8, CD20, and CD4 immunostains.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 63. Original image source not stated on the slide."
+   },
+   {
+    "n": 3,
+    "file": "tp3.jpg",
+    "caption": "Same case: TCL1 immunostain.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 64. Original image source not stated on the slide."
+   }
+  ]
+ },
+ "T-Cell Large Granular Lymphocytic Leukemia": {
+  "id": "tlgl",
+  "short": "T-LGLL",
+  "glance": "Indolent clonal CD8+ cytotoxic expansion with cytopenias; STAT3/STAT5B mutations.",
+  "extra": [
+   "WHO5: <5% of lymphoproliferative disorders (5–6% in Asia); incidence 0.02 per 100,000 person-years; median age 60.",
+   "WHO5 essential criteria: increased circulating cytotoxic T cells (often ≥2 × 10⁹/L but may be lower); aberrant phenotype (usually CD8+, down-regulated CD5 and/or CD7, or abnormal CD16/NK receptors); T-cell clonality. Three essential criteria, or two plus one desirable, are sufficient.",
+   "WHO5 desirable: intrasinusoidal cytotoxic infiltrate in marrow; STAT3 or STAT5B mutation.",
+   "WHO5 prognosis: generally good; most need treatment for cytopenias (methotrexate, cyclophosphamide, or ciclosporin). Neutropenia, transfusion-dependent anemia, and STAT3 mutation are adverse."
+  ],
+  "figs": []
+ },
+ "NK-Cell Large Granular Lymphocytic Leukemia": {
+  "id": "nklgl",
+  "short": "NK-LGLL",
+  "glance": "Persistent NK expansion (sCD3−, CD16+) with restricted KIR; no TR clone; STAT3 and TET2 mutations.",
+  "extra": [
+   "WHO5: median age 60; no sex predilection; unlike aggressive NK-cell leukemia, no racial, geographic, or genetic predisposition.",
+   "WHO5 essential criteria: circulating NK cells typically >2 × 10⁹/L for >6 months; uniform sCD3−/CD16+ NK population by flow cytometry; restricted KIR expression (dominant KIR or lack of KIRs). If criteria 2 and 3 are met, persistence need not be documented.",
+   "WHO5: STAT3 mutations in about 30% and TET2 in 25–30%; no clonal T-cell population.",
+   "WHO5 prognosis: indolent in over half and may regress spontaneously; treatment is driven by cytopenias, as in T-LGLL."
+  ],
+  "figs": []
+ },
+ "Adult T-Cell Leukemia/Lymphoma": {
+  "id": "atll",
+  "short": "ATLL",
+  "glance": "HTLV-1-driven CD4+/CD25+ neoplasm with flower cells; clinical subtype determines outcome.",
+  "extra": [
+   "WHO5: endemic in southwestern Japan, the Caribbean, intertropical Africa, the Middle East, South America, and Papua New Guinea. HTLV-1 spreads by breastfeeding, sexual intercourse, and blood transfusion.",
+   "WHO5: median age varies (Jamaica 43, USA 47, Latin America 57; Japan 68 now, 10 years older than in the 1980s).",
+   "WHO5 essential criteria: mature T-cell neoplasm with proven HTLV-1 carriership. Desirable: convoluted, lobulated nuclei; monoclonal HTLV-1 integration.",
+   "WHO5 prognosis: stage matters, but outcome correlates most closely with clinical subtype (acute, lymphomatous, chronic, smoldering)."
+  ],
+  "figs": []
+ },
+ "Sézary Syndrome": {
+  "id": "ss",
+  "short": "SS",
+  "glance": "Erythroderma with a clonal circulating CD4+ T-cell population, CD7/CD26 loss.",
+  "extra": [
+   "WHO5: incidence 0.36 per 100,000 person-years; 2–3% of cutaneous T-cell lymphomas; typically >60 years; male predominance.",
+   "WHO5 essential criteria: erythroderma >80% of body surface; blood involvement by a clonal neoplastic T-cell population; plus one of: Sézary cell count ≥1000/μL, CD4:CD8 ratio >10, or CD4+/CD7− ≥40% or CD4+/CD26− ≥30%.",
+   "WHO5 prognosis: aggressive; median survival 32 months and 5-year overall survival 10–30% depending on stage; most die of opportunistic infection."
+  ],
+  "figs": []
+ },
+ "Aggressive NK-Cell Leukemia": {
+  "id": "ankl",
+  "short": "ANKL",
+  "glance": "Fulminant EBV+ NK leukemia of young to middle-aged adults, mostly Asian.",
+  "extra": [
+   "WHO5: more prevalent in Asian populations; median age 40; no sex predilection.",
+   "WHO5 essential criteria: fever and constitutional symptoms with leukemic blood picture; systemic multiorgan involvement by NK-cell phenotype cells; no TCR protein expression and/or no clonal TR rearrangement. Desirable: EBER (about 90%), hemophagocytic lymphohistiocytosis.",
+   "WHO5: TR genes are in germline configuration, supporting NK lineage.",
+   "WHO5 prognosis: fulminant, median survival in months; poor chemotherapy response, though L-asparaginase regimens can work in some; allogeneic transplant in responders may help."
+  ],
+  "figs": []
+ },
+ "Primary Cutaneous CD4-Positive Small/Medium T-Cell Lymphoproliferative Disorder": {
+  "id": "pccd4",
+  "short": "PC CD4+ LPD",
+  "glance": "Solitary head/neck nodule with small/medium CD4+ TFH-phenotype cells and B cells; excellent prognosis.",
+  "extra": [
+   "WHO5: 6–7.5% of primary cutaneous lymphomas, the second most common cutaneous T-cell LPD after mycosis fungoides.",
+   "WHO5 essential criteria: asymptomatic solitary skin lesion; nodular/diffuse or band-like pattern; predominance of CD4+ small/medium pleomorphic T cells admixed with B cells; TFH phenotype with strong PD1 (± ICOS, BCL6, CXCL13) but CD10 negative.",
+   "WHO5: TR clonal in about 70% (no prognostic effect); a coexisting B-cell clone occurs in 26%.",
+   "WHO5 prognosis: excellent with rare recurrence and no long-term risk of secondary lymphoma; spontaneous regression after biopsy in 32%; intralesional steroids, excision, or radiotherapy."
+  ],
+  "figs": []
+ },
+ "Primary Cutaneous Acral CD8-Positive T-Cell Lymphoproliferative Disorder": {
+  "id": "pccd8",
+  "short": "PC acral CD8+ LPD",
+  "glance": "Solitary acral nodule of CD8+ cells with Golgi dot-like CD68; EBV-negative; indolent.",
+  "extra": [
+   "WHO5: <1% of primary cutaneous lymphomas; median age 56; M:F 2:1; no pediatric cases.",
+   "WHO5 essential criteria: dense, predominantly dermal, non-epidermotropic infiltrate of atypical small/medium CD8+ cytotoxic T cells; typical solitary acral nodule; no extracutaneous disease at diagnosis.",
+   "WHO5 desirable: characteristic Golgi dot-like CD68; clonal TR; no immunodeficiency; EBV always negative.",
+   "WHO5 prognosis: excellent; no fatal outcomes reported; complete remission after excision or local radiotherapy is the rule, with occasional recurrence."
+  ],
+  "figs": []
+ },
+ "Mycosis Fungoides": {
+  "id": "mf",
+  "short": "MF",
+  "glance": "Most common cutaneous T-cell lymphoma; patches/plaques with epidermotropic cerebriform T cells.",
+  "extra": [
+   "WHO5: more than 50% of cutaneous T-cell lymphomas; incidence 5.8 per million person-years; peak in the late fifties; 4–11% in children and adolescents; M:F 2:1.",
+   "WHO5 essential criteria (early stage): persistent/progressive patches and plaques, especially in sun-protected areas; small/medium atypical T cells with hyperchromatic, cerebriform nuclei preferentially in the epidermis. Tumor stage requires concurrent or preceding characteristic patches/plaques.",
+   "WHO5: clonality must be interpreted in context (clones occur in some elderly individuals and in chronic dermatoses; early MF can be falsely negative). Desirable: loss of pan-T antigens.",
+   "WHO5 prognosis: TNMB stage is the key factor; limited disease has a survival similar to the general population; tumor stage and blood, node, or visceral involvement are adverse."
+  ],
+  "figs": [
+   {
+    "n": 4,
+    "file": "mf1.jpg",
+    "caption": "Lymph node involved by mycosis fungoides: H&E with high-power inset (as labeled on the slide).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 60. Original image source not stated on the slide."
+   }
+  ]
+ },
+ "Lymphomatoid Papulosis": {
+  "id": "lyp",
+  "short": "LyP",
+  "glance": "Recurrent self-healing papules with CD30+ atypical cells; excellent prognosis.",
+  "extra": [
+   "WHO5: incidence 1.2–1.9 per million person-years; M:F 2–3:1; median onset 35–45 years; children can be affected.",
+   "WHO5 essential criteria: medium-sized atypical CD30+ T cells with variable inflammatory background; waxing and waning papulonodular lesions; spontaneous regression within weeks to months; exclusion of other lymphomas.",
+   "WHO5: TR clones in 22–80% (most helpful in type A).",
+   "WHO5 prognosis: excellent, but increased risk of secondary MF or primary cutaneous ALCL (before, during, or after LyP) and of some nonhematologic malignancies.",
+   "(lecture) Hsi: DUSP22 is rearranged in about 3% of LyP, versus about 20% of primary cutaneous ALCL and 30% of ALK-negative systemic ALCL."
+  ],
+  "figs": []
+ },
+ "Primary Cutaneous Anaplastic Large Cell Lymphoma": {
+  "id": "pcalcl",
+  "short": "PC ALCL",
+  "glance": "Skin-limited CD30+ (>75%) large-cell lymphoma; excellent 10-year survival.",
+  "extra": [
+   "WHO5: second most common cutaneous T-cell lymphoma; median age 60; M:F 2–3:1.",
+   "WHO5 essential criteria: skin and/or mucosa only; anaplastic, pleomorphic, or immunoblastic cells; CD30 in >75% of tumor cells; no MF history (exclude MF with CD30+ transformation); no waxing/waning lesions (exclude LyP).",
+   "WHO5 prognosis: favorable, 10-year disease-related survival about 90%; multifocal skin lesions or regional nodes do not change it; worse with extensive leg lesions or age >60."
+  ],
+  "figs": []
+ },
+ "Subcutaneous Panniculitis-Like T-Cell Lymphoma": {
+  "id": "sptcl",
+  "short": "SPTCL",
+  "glance": "αβ CD8+ cytotoxic lymphoma rimming adipocytes; EBV-negative; HAVCR2 and HLH risk.",
+  "extra": [
+   "WHO5: about 1.5 per 10 million person-years in the USA, more common in Asia; M:F 1:2–3; median age about 35 with many pediatric and adolescent cases; autoimmune comorbidity in at least 25%.",
+   "WHO5 essential criteria: lobular subcutaneous infiltrate of atypical lymphocytes rimming adipocytes; TCRαβ and CD8 expression; no TCRγδ; no EBV/EBER in atypical cells.",
+   "WHO5 prognosis: good, responds to steroids, ciclosporin, or methotrexate (chemotherapy if these fail); 20–30%, especially with HAVCR2 germline mutations, develop life-threatening hemophagocytic syndrome."
+  ],
+  "figs": []
+ },
+ "Primary Cutaneous Gamma-Delta T-Cell Lymphoma": {
+  "id": "pcgd",
+  "short": "PC γδ TCL",
+  "glance": "Clonal CD3+/TCRγδ+ cytotoxic skin lymphoma; aggressive.",
+  "extra": [
+   "WHO5: <1% of primary cutaneous lymphomas; incidence 0.05 per million person-years; median age 63; male predominance.",
+   "WHO5 essential criteria: monoclonal CD3+/TCRγδ+ T-cell proliferation in skin or subcutis; exclusion of LyP and classic MF; EBV-negative. Desirable: CD4−/CD8− or CD4−/CD8+; a cytotoxic marker.",
+   "WHO5 prognosis: generally aggressive, median survival <2 years; worse with panniculitic involvement, HLH, metastatic disease, or infection; poor chemotherapy response (allogeneic transplant may be the best option)."
+  ],
+  "figs": []
+ },
+ "Primary Cutaneous CD8-Positive Aggressive Epidermotropic Cytotoxic T-Cell Lymphoma": {
+  "id": "pcaetl",
+  "short": "PC CD8+ AECTCL",
+  "glance": "Pagetoid/adnexotropic CD8+ αβ cytotoxic lymphoma with ulcerated plaques; median survival about 12 months.",
+  "extra": [
+   "WHO5: <1% of cutaneous T-cell lymphomas; adults; male predilection.",
+   "WHO5 essential criteria: epidermotropic and adnexotropic diffuse infiltrate of pleomorphic cytotoxic TCRαβ+ T cells; ulcerated or erosive plaques and tumors without spontaneous resolution. Desirable: activating mutations or fusions of JAK2 pathway genes.",
+   "WHO5 prognosis: aggressive, median survival 12 months, regardless of cell size or extent."
+  ],
+  "figs": []
+ },
+ "Primary Cutaneous Peripheral T-Cell Lymphoma, NOS": {
+  "id": "pcptcl",
+  "short": "PC PTCL-NOS",
+  "glance": "Diagnosis of exclusion for skin-limited mature T-cell lymphoma; poor prognosis.",
+  "extra": [
+   "WHO5: exceedingly rare; mostly sixth decade; M:F 3:1.",
+   "WHO5 essential criteria: diffuse or nodular dermal infiltrate of atypical T cells; no extracutaneous disease at diagnosis; does not meet criteria for any defined cutaneous T-cell lymphoma.",
+   "WHO5 prognosis: poor, mean overall survival 27 months to 5.6 years; solitary lesions may fare better (radiotherapy rationale); B symptoms, multifocal lesions, and systemic involvement are unfavorable."
+  ],
+  "figs": []
+ },
+ "Indolent T-Cell Lymphoma of the Gastrointestinal Tract": {
+  "id": "itcl",
+  "short": "iTCL-GI",
+  "glance": "Non-destructive small-cell T infiltrate of GI mucosa; Ki-67 <10%; chronic course.",
+  "extra": [
+   "WHO5: median age 51 (CD4+) and 45 (CD8+); M:F 1.5–2:1; rare in adolescents.",
+   "WHO5 essential criteria: non-destructive, predominantly non-epitheliotropic infiltrate of small mature lymphocytes confined to GI mucosa ± submucosa; TCRαβ T lineage (CD4+, CD8+, double-positive, or double-negative); Ki-67 <10%.",
+   "WHO5 prognosis: multifocal, relapsing or persistent; poor chemotherapy response but prolonged survival with conservative management; transformation or extra-GI spread can occur decades later."
+  ],
+  "figs": []
+ },
+ "Indolent NK-Cell Lymphoproliferative Disorder of the Gastrointestinal Tract": {
+  "id": "inkl",
+  "short": "iNK-LPD",
+  "glance": "Superficial mucosal NK-cell proliferation, EBV-negative, lesions often regress spontaneously.",
+  "extra": [
+   "WHO5: rare; men and women in their third to eighth decades.",
+   "WHO5 essential criteria: atypical small lymphoid cells with NK phenotype confined to the superficial GI mucosa (rarely lymph nodes); EBV-negative. Desirable: no clonal TR rearrangement.",
+   "WHO5 prognosis: lesions usually regress in months, with persistent or recurrent lesions in some; no durable chemotherapy response is needed; progression has not been reported."
+  ],
+  "figs": []
+ },
+ "Enteropathy-Associated T-Cell Lymphoma": {
+  "id": "eatl",
+  "short": "EATL",
+  "glance": "Pleomorphic intestinal T-cell lymphoma arising in celiac disease; very poor prognosis.",
+  "extra": [
+   "WHO5: about 3% of PTCLs and two thirds of primary intestinal T-cell lymphomas in Europe and the USA, extremely rare in Asia; median age 61. All patients have the genetic background of celiac disease.",
+   "WHO5 essential criteria: bulk of disease in the GI tract; pleomorphic medium to large cells with variable inflammation (eosinophils, histiocytes); uninvolved mucosa shows celiac features (villous atrophy, crypt hyperplasia, intraepithelial lymphocytosis); T lineage, often CD4−/CD8−.",
+   "WHO5 desirable: CD30 in large/anaplastic cases; JAK1 and/or STAT3 SH2 hotspot mutations help separate EATL from MEITL.",
+   "WHO5 prognosis: median overall survival <10 months; de novo EATL does better than RCD2-related EATL; EPI outperforms IPI and PIT."
+  ],
+  "figs": []
+ },
+ "Monomorphic Epitheliotropic Intestinal T-Cell Lymphoma": {
+  "id": "meitl",
+  "short": "MEITL",
+  "glance": "Monotonous epitheliotropic CD8+/CD56+ intestinal lymphoma without celiac disease.",
+  "extra": [
+   "WHO5: EATL and MEITL together are 2%, 6%, and 9% of PTCLs in Asia, North America, and Europe; MEITL outnumbers EATL in Asia, the reverse in Europe.",
+   "WHO5 essential criteria: bulk in the GI tract; dense monotonous medium-sized cells, typically without necrosis or inflammation; epitheliotropism common; no celiac features in uninvolved mucosa; cytotoxic T-cell lineage.",
+   "WHO5: EBER negative (EBV in 3 of 38 cases in one series is unresolved; consider ENKTL). Desirable: JAK3/STAT5 mutations and/or SETD2 inactivation.",
+   "WHO5 prognosis: poor; median overall survival 7 months; perforation, local recurrence, and CHOP resistance."
+  ],
+  "figs": []
+ },
+ "Intestinal T-Cell Lymphoma, NOS": {
+  "id": "itclnos",
+  "short": "ITCL-NOS",
+  "glance": "Exclusion diagnosis for intestinal T-cell lymphoma not fitting EATL, MEITL, or indolent entities.",
+  "extra": [
+   "WHO5: low frequency in the USA and Europe; 18–63% of intestinal T-cell lymphomas in Asia; median age 49.",
+   "WHO5 essential criteria: bulk in GI tract; medium to large cells; proven T lineage; exclusion of defined primary GI T/NK entities.",
+   "WHO5 prognosis: poor (median survival 35 months in one report; 5-year overall survival 23%); high stage and large-cell morphology are worse."
+  ],
+  "figs": []
+ },
+ "Hepatosplenic T-Cell Lymphoma": {
+  "id": "hstcl",
+  "short": "HSTCL",
+  "glance": "Sinusoidal γδ (or αβ) T-cell lymphoma with isochromosome 7q; hepatosplenomegaly and cytopenias.",
+  "extra": [
+   "WHO5: 1.4–2% of PTCLs; early series median age in the fourth decade, but 51% were >60 in a recent study; γδ subtype shows male predominance.",
+   "WHO5 essential criteria: sinusoidal involvement of liver, spleen, and marrow; small to intermediate cells without granules; cytotoxic T lineage. Desirable: CD4−, CD5−/+, CD8−/+, CD56+/−, isochromosome 7q, trisomy 8.",
+   "WHO5: i(7q) in up to two thirds and trisomy 8 in about half; clonal TR rearrangement.",
+   "WHO5 prognosis: poor, median survival <2 years; TCRαβ subtype may be worse; aggressive regimens and/or allogeneic transplant may improve outcome."
+  ],
+  "figs": []
+ },
+ "ALK-Positive Anaplastic Large Cell Lymphoma": {
+  "id": "alkp",
+  "short": "ALK+ ALCL",
+  "glance": "Children and young adults; hallmark cells, uniform CD30 and ALK; favorable outcome.",
+  "extra": [
+   "WHO5: 10–15% of pediatric and adolescent NHL and about 3% of adult NHL; M:F 3:1; median age 30.",
+   "WHO5 essential criteria: large pleomorphic cells with lobated nuclei and distinct nucleoli, including hallmark cells (other morphologies acceptable); uniform strong CD30 and ALK; EBV-negative. Desirable: T-cell and cytotoxic markers (often lost) and clonal TR.",
+   "WHO5: most cases are diagnosed by ALK immunohistochemistry; genetic testing is optional (variant translocations).",
+   "WHO5 prognosis: long-term survival about 80%; treatment failure about 30%; only 25% of patients who progress survive, even with aggressive salvage.",
+   "(lecture) Hsi: ALK translocation partners and staining patterns — NPM1 (t(2;5)) gives cytoplasmic, nuclear, and nucleolar staining; other partners (TPM3, TFG, CLTC, ATIC, MSN) give cytoplasmic, granular, or membranous patterns.",
+   "(lecture) Hsi: morphologic variants include small cell, neutrophil-rich, and sarcomatoid patterns; all should contain hallmark cells (eccentric horseshoe or kidney-shaped nuclei with a paranuclear eosinophilic region)."
+  ],
+  "figs": [
+   {
+    "n": 5,
+    "file": "alk1.jpg",
+    "caption": "ALCL, low-power H&E (lecture case).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 12. Original image source not stated on the slide."
+   },
+   {
+    "n": 6,
+    "file": "alk2.jpg",
+    "caption": "ALCL, H&E: large pleomorphic cells; the inset shows a hallmark cell.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 15. Original image source not stated on the slide."
+   },
+   {
+    "n": 7,
+    "file": "alk3.jpg",
+    "caption": "ALCL, H&E with CD43, CD30, and EMA immunostains (as labeled on the slide).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 17. Original image source not stated on the slide."
+   },
+   {
+    "n": 8,
+    "file": "alk4.jpg",
+    "caption": "ALK immunostain (ALK1) in ALK-positive ALCL.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 18. Original image source not stated on the slide."
+   },
+   {
+    "n": 9,
+    "file": "alk5.jpg",
+    "caption": "ALCL, small cell variant: H&E (two fields) and ALK-1 immunostain.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 20. Credit on the slide: Courtesy S.H. Kroft."
+   },
+   {
+    "n": 10,
+    "file": "alk6.jpg",
+    "caption": "ALCL, neutrophil-rich pattern, H&E.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 21. Original image source not stated on the slide."
+   },
+   {
+    "n": 11,
+    "file": "alk7.jpg",
+    "caption": "ALK-positive ALCL, sarcomatoid pattern: H&E, CD30, and ALK1.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 23. Original image source not stated on the slide."
+   },
+   {
+    "n": 12,
+    "file": "alk8.jpg",
+    "caption": "ALK-positive ALCL with MSN-ALK: H&E and ALK1 immunostain with a membranous pattern.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 26. Original image source not stated on the slide."
+   }
+  ]
+ },
+ "ALK-Negative Anaplastic Large Cell Lymphoma": {
+  "id": "alkn",
+  "short": "ALK− ALCL",
+  "glance": "ALK-negative, uniformly CD30+ ALCL of adults; test DUSP22 and TP63; better than PTCL-NOS.",
+  "extra": [
+   "WHO5: 5.5–15% of mature T-cell neoplasms; median age 54; M:F 1.6:1.",
+   "WHO5 essential criteria: as in ALK+ ALCL but with no ALK protein or rearrangement; uniform strong CD30; EBV-negative.",
+   "WHO5: clonal TR in about 80%; DUSP22 rearrangement 20–30%, TP63 about 5%, JAK1 and STAT3 mutations about 30%.",
+   "WHO5 prognosis: 5-year overall survival about 50%, worse than ALK+ ALCL but better than PTCL-NOS; better with brentuximab vedotin plus chemotherapy.",
+   "(lecture) Hsi: ALCL ALK− should be investigated for DUSP22 and TP63 rearrangements for prognostic information; TP63 rearrangements were found in 12.5% of ALK− ALCL (Vasmatzis et al, Blood 2012).",
+   "(lecture) Hsi: CD15 can be expressed in PTCL and ALCL; in the lecture case of a 60-year-old man with an axillary node, CD30+, CD15+, clusterin+, with PAX5− and ALK1−, supported ALK− ALCL over classic Hodgkin lymphoma."
+  ],
+  "figs": [
+   {
+    "n": 13,
+    "file": "akn1.jpg",
+    "caption": "ALK-negative ALCL (lecture case; axillary lymph node of a 60-year-old man), H&E: large pleomorphic cells among small lymphocytes.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 100. Original image source not stated on the slide."
+   },
+   {
+    "n": 14,
+    "file": "akn2.jpg",
+    "caption": "Same case: CD3, CD20, CD15, and CD30 immunostains.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 101. Original image source not stated on the slide."
+   },
+   {
+    "n": 15,
+    "file": "akn3.jpg",
+    "caption": "Same case: CD30, PAX5, clusterin, and TIA1 immunostains.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 102. Original image source not stated on the slide."
+   },
+   {
+    "n": 16,
+    "file": "akn4.jpg",
+    "caption": "Same case: ALK1 immunostain is negative.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 103. Original image source not stated on the slide."
+   }
+  ]
+ },
+ "Nodal T Follicular Helper Cell Lymphoma, Angioimmunoblastic Type": {
+  "id": "aitl",
+  "short": "nTFHL-AI",
+  "glance": "Most common nodal PTCL; TFH phenotype, HEV proliferation, extrafollicular FDC expansion, EBV+ B cells; RHOA G17V.",
+  "extra": [
+   "WHO5: middle-aged and elderly patients; slight male predilection; the commonest type of node-based PTCL worldwide.",
+   "WHO5 essential criteria: nodal disease; CD4+ (occasionally CD4−), CD8− atypical cells; extrafollicular FDC expansion and HEV hyperplasia (mild in tumor cell-rich cases).",
+   "WHO5 desirable: at least two TFH markers including strong PD1; clonal TR and/or RHOA p.G17V or IDH2 p.R172; EBV+ B cells.",
+   "WHO5: RHOA G17V in about 70%; EBV viral load in blood can track secondary EBV+ B-cell proliferations. Clones may be undetectable when tumor cell content is low.",
+   "WHO5 prognosis: usually dismal (3-year overall survival about 50%) with occasional long-term survivors; male sex and TET2, DNMT3A, and IDH2 mutations are adverse; PIAI is more discriminative than IPI.",
+   "(lecture) Hsi: Attygalle patterns — pattern 1 (20%) hyperplastic follicles present, pattern 2 (30%) regressed follicles, pattern 3 (50%) complete effacement; mixed and serially progressive patterns occur.",
+   "(lecture) Hsi: median survival <2 years, though some cases remit spontaneously or respond to steroids; progression to EBV+ DLBCL may occur. Differential includes atypical hyperplasia with AITL-like features (needs CD21/CD23, CD3, CD5, CD10, EBER and gene rearrangement), PTCL-NOS lacking FDCs and TFH markers, and EBV+ DLBCL."
+  ],
+  "figs": [
+   {
+    "n": 17,
+    "file": "ai1.jpg",
+    "caption": "Angioimmunoblastic-type nodal TFH-cell lymphoma (AITL), H&E at low and high power with CD3, CD4, CD7, and CD20 immunostains.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 48. Original image source not stated on the slide."
+   },
+   {
+    "n": 18,
+    "file": "ai2.jpg",
+    "caption": "AITL, high-power H&E with CD21 immunostain (inset).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 49. Original image source not stated on the slide."
+   },
+   {
+    "n": 19,
+    "file": "ai3.jpg",
+    "caption": "AITL case: CD3, CD20, CD10, CD21, PD1, and EBER.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 51. Original image source not stated on the slide."
+   },
+   {
+    "n": 20,
+    "file": "ai4.jpg",
+    "caption": "AITL histologic pattern I/II (left) versus relapse pattern III (right): H&E, CD21, and CD10.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 46. Original figure: Attygalle A et al, Am J Surg Pathol 2007, as cited on the slide."
+   }
+  ]
+ },
+ "Nodal T Follicular Helper Cell Lymphoma, Follicular Type": {
+  "id": "tfhf",
+  "short": "nTFHL-F",
+  "glance": "Follicle-colonizing TFH lymphoma resembling FL or PTGC; no extrafollicular FDC expansion; ITK::SYK.",
+  "extra": [
+   "WHO5: 1.8–2.6% of non-cutaneous PTCLs; median age 60–65; M:F 1.05:1.",
+   "WHO5 essential criteria: nodal disease; follicular growth (FL-like or PTGC-like); no extrafollicular FDC expansion; CD4+, CD8− atypical T cells with at least two TFH markers including strong PD1. Desirable: no polymorphous infiltrate or HEV hyperplasia; clonal TR.",
+   "WHO5 molecular: strategies as for nTFHL-AI, plus t(5;9)(q33;q22)/ITK::SYK where indicated.",
+   "WHO5 prognosis: uncertain; 2-year overall survival 50–60% in two series.",
+   "(lecture) Hsi: pattern 1 resembles follicular lymphoma and pattern 2 resembles PTGC with IgD+ mantle cells surrounding lymphoma nodules; EBER+ large B cells or RS-like cells in about 50%; ITK-SYK in about 20% of follicular-pattern cases. In the lecture case (65-year-old woman with mesenteric lymphadenopathy), neoplastic cells inside follicles expressed CD3, CD4, CD57, BCL6, and CD10."
+  ],
+  "figs": [
+   {
+    "n": 21,
+    "file": "fo1.jpg",
+    "caption": "Follicular T-cell lymphoma: H&E (D), IgD (E), and CD3 with CXCL13 inset (F).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 76. Original figure: Huang et al, Am J Surg Pathol 2009, as cited on the slide."
+   },
+   {
+    "n": 22,
+    "file": "fo2.jpg",
+    "caption": "Follicular T-cell lymphoma (lecture case; 65-year-old woman with mesenteric lymphadenopathy): H&E at 4x and high power inside a follicle.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 78. Original image source not stated on the slide."
+   },
+   {
+    "n": 23,
+    "file": "fo3.jpg",
+    "caption": "Same case: CD20, CD3, CD4, CD57, BCL6, and CD10 immunostains.",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 79. Original image source not stated on the slide."
+   }
+  ]
+ },
+ "Nodal T Follicular Helper Cell Lymphoma, NOS": {
+  "id": "tfhn",
+  "short": "nTFHL-NOS",
+  "glance": "Nodal CD4+ T-cell lymphoma with ≥2 TFH markers but without AI or follicular architecture.",
+  "extra": [
+   "WHO5: true incidence unknown; limited clinical data, with survival not clearly different from nTFHL-AI.",
+   "WHO5 essential criteria: nodal disease; effaced architecture or T-zone involvement by atypical or aberrant CD4+, CD8− T cells with at least two TFH markers including strong PD1; no extrafollicular FDC hyperplasia, perifollicular distribution, or follicular growth.",
+   "WHO5: RHOA G17V in up to 60% supports nTFHL over PTCL-NOS; clonal TR is desirable.",
+   "(lecture) Hsi: 2016 WHO provisional entity (“PTCL with TFH phenotype”): CD4 plus at least 2, preferably 3, of PD1, CD10, BCL6, CXCL13, ICOS, SAP; diffuse growth without vascular or FDC proliferation or polymorphous background; shares TET2, DNMT3A, and RHOA mutations with AITL."
+  ],
+  "figs": []
+ },
+ "Peripheral T-Cell Lymphoma, NOS": {
+  "id": "ptcl",
+  "short": "PTCL-NOS",
+  "glance": "Exclusion diagnosis of nodal/extranodal mature T-cell lymphoma; ≤1 TFH marker; EBER only in scattered B cells.",
+  "extra": [
+   "WHO5: as many as 35% of T-cell neoplasms (20% Asia, 28% France, 35% North America); adults; male predominance.",
+   "WHO5 essential criteria: aberrant/clonal T-cell infiltrate; tumor cells negative for or expressing only one TFH marker; EBER only in scattered B cells; exclusion of other defined nodal and extranodal entities. Desirable: clonal TR; PTCL-TBX21 or PTCL-GATA3 designation.",
+   "WHO5: RHOA G17V and IDH2 R172 are usually negative.",
+   "WHO5 prognosis: aggressive with poor therapy response; 5-year overall and failure-free survival 32% and 20%; adverse factors include high IPI, GATA3 subtype, cytotoxic profile, many transformed cells, and CD30 in most cells.",
+   "(lecture) Hsi: M:F 2:1; age 50–70; pan-T antigen loss in up to 80% of cases; about 75% CD4; CD30 in 30% (strong uniform in <5%); EBER in tumor cells 1% and background cells 15%.",
+   "(lecture) Hsi: GATA3 is expressed in about 45% (>10% considered positive) and predicts poor outcome (Wang et al, Blood 2014); gene expression profiling reclassified 14% of PTCL-NOS as AITL (Iqbal et al, Blood 2014).",
+   "(lecture) Hsi: differential includes drug effect, classic Hodgkin lymphoma, T/histiocyte-rich large B-cell lymphoma, AITL, ATLL, T-PLL, and myeloid sarcoma. Expert review matters: in one study 36% of referred nodal T-cell lymphoma patients were reclassified (Herrera et al, Cancer 2014)."
+  ],
+  "figs": [
+   {
+    "n": 24,
+    "file": "pn1.jpg",
+    "caption": "PTCL, NOS, low-power H&E (lecture case).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 56. Original image source not stated on the slide."
+   },
+   {
+    "n": 25,
+    "file": "pn2.jpg",
+    "caption": "PTCL, NOS, high-power H&E (lecture case).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 57. Original image source not stated on the slide."
+   },
+   {
+    "n": 26,
+    "file": "pn3.jpg",
+    "caption": "PTCL, NOS: CD3, CD7, CD20, and CD4 immunostains (lecture case).",
+    "credit": "Eric D. Hsi, MD (Cleveland Clinic), \"The Nodal T-cell Non-Hodgkin Lymphomas\" (Las Vegas 2018 lecture), slide 58. Original image source not stated on the slide."
+   }
+  ]
+ },
+ "EBV-Positive Nodal T- and NK-Cell Lymphoma": {
+  "id": "ebvnodal",
+  "short": "EBV+ nodal T/NK",
+  "glance": "Primarily nodal EBER+ cytotoxic T or NK lymphoma in older adults, mostly East Asia; poor outcome.",
+  "extra": [
+   "WHO5: rare; mostly eastern Asia; median age 61–64; M:F 1.5–3.8:1.",
+   "WHO5 essential criteria: primarily nodal with a limited number of extranodal sites (no nasal involvement); cytotoxic T-cell or NK-cell lymphoma; EBER in the majority of neoplastic cells; exclusion of IDD-associated lymphoproliferative disease, ENKTL, systemic EBV+ LPD of childhood, and others.",
+   "WHO5: monoclonal TR supports T lineage and is negative in NK lineage.",
+   "WHO5 prognosis: median overall survival 2.5–8.0 months, worse than ENKTL (26–76) and PTCL-NOS (16–20)."
+  ],
+  "figs": []
+ },
+ "Extranodal NK/T-Cell Lymphoma": {
+  "id": "enktl",
+  "short": "ENKTL",
+  "glance": "EBER+ angiocentric/angiodestructive NK or cytotoxic T-cell lymphoma, mostly nasal in East Asia and Latin America.",
+  "extra": [
+   "WHO5: predominantly eastern Asia and Indigenous peoples of Central and South America; median age 35–58; male predilection; HLA-DPB1, HLA-DRB1, and IL18RAP susceptibility.",
+   "WHO5 essential criteria: extranodal infiltrate with variable morphology; NK or cytotoxic T-cell phenotype; EBER in the majority of tumor cells. Desirable: angiocentric growth and necrosis.",
+   "WHO5 prognosis: early-stage 5-year overall survival >70% with non-anthracycline chemoradiotherapy; L-asparaginase regimens give about 80% response in advanced disease; PINK-E predicts risk; PD1/PD-L1 inhibitors are promising in relapsed disease."
+  ],
+  "figs": []
+ },
+ "Severe Mosquito Bite Allergy": {
+  "id": "smba",
+  "short": "SMBA",
+  "glance": "Child with high fever and severe bite-site reactions; EBER+ NK (or T) cell infiltrate.",
+  "extra": [
+   "WHO5: extremely rare; East Asia, Mexico, and Central/South America; mostly before age 20 (mostly <10); no sex predilection.",
+   "WHO5 essential criteria: high fever and severe skin reactions after mosquito bites; bite-site biopsy with NK (less often T) lymphoid infiltrate; EBER positivity. Desirable: high circulating EBV DNA; clonality is not required.",
+   "WHO5 prognosis: protracted; risk of HLH, CAEBV, ANKL, and ENKTL; onset >9 years and BZLF1 expression predict poor outcome."
+  ],
+  "figs": []
+ },
+ "Hydroa Vacciniforme Lymphoproliferative Disorder": {
+  "id": "hvlpd",
+  "short": "HV-LPD",
+  "glance": "Photo-exacerbated papulovesicular eruption with varioliform scars and EBER+ cytotoxic T/NK cells.",
+  "extra": [
+   "WHO5: children and adolescents from Asia and Indigenous populations of Latin America; median age 16 (range 4–60); M:F 2:1; rare in White populations.",
+   "WHO5 essential criteria: papulovesicular eruption healing with varioliform scars; perivascular and periadnexal cytotoxic T/NK infiltrate; EBER positivity. Classic HV-LPD lacks persistent systemic manifestations; the systemic form has them.",
+   "WHO5 prognosis: variable; classic disease often relapses and resolves by adolescence or adulthood, especially in White patients; onset >9 years and BZLF1 expression predict a poor course; clonality and EBV load do not correlate."
+  ],
+  "figs": []
+ },
+ "Systemic Chronic Active EBV Disease": {
+  "id": "caebv",
+  "short": "CAEBV",
+  "glance": "Mononucleosis-like illness for >3 months with EBV-infected T or NK cells and high EBV DNA.",
+  "extra": [
+   "WHO5: mostly children and young adults in eastern Asia (also Central/South America); uncommon in adults; no sex predilection.",
+   "WHO5 essential criteria: infectious mononucleosis-like symptoms for >3 months; increased blood EBV DNA or EBER+ cells in organs, with T- or NK-cell infection; exclusion of known immunodeficiency, malignancy, or autoimmune disorders.",
+   "WHO5 prognosis: generally poor, though some are indolent; monomorphic and monoclonal proliferations do worse than polymorphic polyclonal ones; HLH and transformation cause death."
+  ],
+  "figs": []
+ },
+ "Systemic EBV-Positive T-Cell Lymphoma of Childhood": {
+  "id": "sebvt",
+  "short": "Systemic EBV+ T-cell (child)",
+  "glance": "Fulminant EBV+ T-cell proliferation with multiorgan infiltration and HLH.",
+  "extra": [
+   "WHO5: mostly Asia, also Mexico, Central/South America, USA, and Europe; children and young adults; no sex predilection.",
+   "WHO5 essential criteria: acute fever and systemic symptoms; multiorgan infiltration by atypical T cells; EBV positivity; no known immunodeficiency. Desirable: clonal TR, HLH, hepatosplenomegaly.",
+   "WHO5 prognosis: fulminant, usually fatal within days to weeks; some respond to HLH-type protocols (etoposide, dexamethasone) or multiagent chemotherapy followed by allogeneic transplant."
+  ],
+  "figs": []
+ }
+};
+
 function toPoints(value: string) {
   return value
     .split(/(?<=[.!?])\s+|;\s+/)
@@ -654,6 +1217,16 @@ export default function TAndNKCellLymphomasPage() {
     setExpanded((v) => (v.includes(n) ? v.filter((x) => x !== n) : [...v, n]));
   const allOpen =
     filtered.length > 0 && filtered.every((e) => expanded.includes(e.name));
+  const jump = (name: string) => {
+    setGroup("All");
+    setQuery("");
+    setExpanded((v) => (v.includes(name) ? v : [...v, name]));
+    setTimeout(() => {
+      document
+        .getElementById("ent-" + extras[name].id)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 text-slate-800">
       <header className="mb-8">
@@ -670,6 +1243,45 @@ export default function TAndNKCellLymphomasPage() {
           and molecular findings.
         </p>
       </header>
+      <section className="mb-8 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 className="text-xl font-semibold">At a Glance</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Select an entity to jump to its card. WHO 5th edition (WHO5) is the
+          primary source; items tagged “(lecture)” are supplementary teaching
+          points. 📷 = representative images with source credits.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {entities.map((e) => {
+            const x = extras[e.name];
+            return (
+              <button
+                key={e.name}
+                onClick={() => jump(e.name)}
+                className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-900 hover:bg-sky-100"
+              >
+                {x.short}
+                {x.figs.length > 0 ? " 📷" : ""}
+              </button>
+            );
+          })}
+        </div>
+        <ul className="mt-4 grid grid-cols-1 gap-2 md:grid-cols-2">
+          {entities.map((e) => (
+            <li
+              key={e.name}
+              className="min-w-0 rounded-lg bg-slate-50 p-3 text-sm leading-6"
+            >
+              <button
+                onClick={() => jump(e.name)}
+                className="text-left font-semibold text-sky-800 hover:underline"
+              >
+                {extras[e.name].short}
+              </button>
+              <span className="text-slate-700"> — {extras[e.name].glance}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="mb-8 rounded-xl border border-slate-200 p-5">
         <h2 className="text-xl font-semibold">
           Lineage Assignment: B Cells vs T Cells vs NK Cells
@@ -799,7 +1411,7 @@ export default function TAndNKCellLymphomasPage() {
             {allOpen ? "Collapse all" : "Expand all"}
           </button>
         </div>
-        <div className="mt-4 grid gap-3 md:grid-cols-[1fr_280px]">
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-[1fr_280px]">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -809,7 +1421,7 @@ export default function TAndNKCellLymphomasPage() {
           <select
             value={group}
             onChange={(e) => setGroup(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
           >
             {groups.map((g) => (
               <option key={g}>{g}</option>
@@ -820,7 +1432,8 @@ export default function TAndNKCellLymphomasPage() {
           {filtered.map((e) => (
             <article
               key={e.name}
-              className="overflow-hidden rounded-xl border border-slate-200"
+              id={"ent-" + extras[e.name].id}
+              className="scroll-mt-28 overflow-hidden rounded-xl border border-slate-200"
             >
               <button
                 onClick={() => toggle(e.name)}
@@ -858,6 +1471,45 @@ export default function TAndNKCellLymphomasPage() {
                       Differential Diagnosis
                     </h3>
                     <PointList value={e.diff} />
+                  </section>
+                  <section className="min-w-0 md:col-span-2">
+                    <h3 className="font-semibold">
+                      Additional Points (WHO5 and Lecture)
+                    </h3>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">
+                      {extras[e.name].extra.map((x, i) => (
+                        <li key={i}>{x}</li>
+                      ))}
+                    </ul>
+                    {extras[e.name].figs.length > 0 && (
+                      <>
+                        <h3 className="mt-4 font-semibold">
+                          Representative Images
+                        </h3>
+                        <div className="mt-2 grid grid-cols-1 gap-4 lg:grid-cols-2">
+                          {extras[e.name].figs.map((f) => (
+                            <figure
+                              key={f.file}
+                              className="min-w-0 rounded-lg border border-slate-200 bg-white p-2"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={IMG_BASE + f.file}
+                                alt={f.caption}
+                                loading="lazy"
+                                className="h-auto w-full rounded"
+                              />
+                              <figcaption className="mt-2 text-xs leading-5 text-slate-700">
+                                <strong>Figure {f.n}.</strong> {f.caption}
+                                <span className="mt-1 block text-slate-500">
+                                  Source: {f.credit}
+                                </span>
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </section>
                 </div>
               )}
