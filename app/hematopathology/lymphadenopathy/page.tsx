@@ -208,16 +208,17 @@ export default function LymphadenopathyPage() {
         aria-label="Sections"
         className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 py-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 md:px-8"
       >
-        <a href="#glance" className="rounded-xl bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-slate-900">
+        <a href="#glance" style={{ color: "#fff" }} className="rounded-xl bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-slate-900">
           At a glance
         </a>
-        <a href="#normal" className="rounded-xl bg-slate-600 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700">
+        <a href="#normal" style={{ color: "#fff" }} className="rounded-xl bg-slate-600 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700">
           Normal lymph node
         </a>
         {patterns.map((p) => (
           <a
             key={p.id}
             href={`#pattern-${p.id}`}
+            style={{ color: "#fff" }}
             className={`rounded-xl px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition ${tone[p.id].chip}`}
           >
             {p.title}
