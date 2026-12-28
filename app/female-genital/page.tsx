@@ -49,16 +49,8 @@ export default function FemaleGenitalDirectoryPage() {
           title: "Lower Genital Tract and Other Topics",
           items: [
             {
-              title: "Vaginal Epithelial Tumors",
-              href: "/female-genital/vagina/epithelial-tumors",
-            },
-            {
-              title: "Vulvar Epithelial Tumors",
-              href: "/female-genital/vulva/epithelial-tumors",
-            },
-            {
-              title: "Vulvar Mesenchymal Tumors",
-              href: "/female-genital/vulva/mesenchymal-tumors",
+              title: "Vulva and Vaginal Tumors",
+              href: "/female-genital/vulva-vagina/tumors",
             },
             {
               title: "Gestational Trophoblastic Disease",
