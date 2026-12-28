@@ -25,7 +25,7 @@ export default function HematopathologyDirectoryPage() {
           ],
         },
         {
-          title: "B-Cell Lymphomas and Lymphoid Neoplasms",
+          title: "Lymphomas",
           items: [
             {
               title: "Large B-Cell Lymphomas",
@@ -51,17 +51,6 @@ export default function HematopathologyDirectoryPage() {
               description:
                 "Selected virus-associated, immune deficiency/dysregulation-associated, and Hodgkin lymphoid neoplasms.",
             },
-            {
-              title: "Tumor-Like Lymphocytic Lesions",
-              href: "/hematopathology/lymphoma/tumor-like-lymphocytic-lesions",
-              description:
-                "Reactive and non-neoplastic lymphoid proliferations that may mimic lymphoma.",
-            },
-          ],
-        },
-        {
-          title: "T-Cell and NK-Cell Neoplasms",
-          items: [
             {
               title: "Mature T- and NK-Cell Neoplasms",
               href: "/hematopathology/lymphoma/mature-t-and-nk-cell-neoplasms",
@@ -122,7 +111,7 @@ export default function HematopathologyDirectoryPage() {
               title: "Reactive Lymphadenopathies",
               href: "/hematopathology/lymphadenopathy",
               description:
-                "Benign causes of lymph node enlargement by pattern: causes, histology, immunohistochemistry, and molecular findings.",
+                "Normal lymph node, benign causes of lymph node enlargement by pattern, and tumor-like lymphoid lesions that mimic lymphoma (IgG4-related disease, Castleman disease, ALPS, and others): causes, histology, immunohistochemistry, and molecular findings.",
             },
           ],
         },

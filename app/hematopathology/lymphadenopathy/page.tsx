@@ -6,17 +6,21 @@ import {
   glanceRules,
   normalIhc,
   normalNode,
+  orientation,
+  corePrinciple,
   patterns,
   pearls,
   type Entity,
   type Figure,
   type PatternId,
+  type WhoBlock,
+  whoBlocks,
 } from "./data";
 
 export const metadata: Metadata = {
   title: "Reactive Lymphadenopathies",
   description:
-    "Normal lymph node and benign lymph node enlargement: architecture, causes, histology, immunohistochemistry and molecular findings, with annotated lecture images.",
+    "Normal lymph node, benign lymph node enlargement by pattern, and tumor-like lymphoid lesions that mimic lymphoma (WHO 5th ed.): causes, histology, immunohistochemistry and molecular findings, with annotated lecture images.",
 };
 
 const FIG_DIR = "/images/lymphadenopathy/";
@@ -50,6 +54,13 @@ const tone: Record<PatternId, { chip: string; soft: string; bar: string; head: s
     bar: "border-rose-600",
     head: "text-rose-800",
     num: "bg-rose-700",
+  },
+  tumorlike: {
+    chip: "bg-fuchsia-700 hover:bg-fuchsia-800",
+    soft: "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-900 hover:bg-fuchsia-100",
+    bar: "border-fuchsia-600",
+    head: "text-fuchsia-800",
+    num: "bg-fuchsia-700",
   },
 };
 
@@ -102,6 +113,31 @@ function Figures({ figures }: { figures: Figure[] }) {
   );
 }
 
+const whoTitles: [keyof WhoBlock, string][] = [
+  ["clinical", "Clinical profile"],
+  ["criteria", "Essential / desirable criteria"],
+  ["histology", "Histopathology"],
+  ["ihc", "Immunophenotype"],
+  ["molecular", "Molecular / cytology"],
+  ["differential", "Differential diagnosis"],
+  ["prognosis", "Prognosis"],
+];
+
+function WhoBox({ w }: { w: WhoBlock }) {
+  return (
+    <div className="mt-5 rounded-xl border border-fuchsia-200 bg-fuchsia-50/40 p-4">
+      <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-fuchsia-800">
+        WHO 5th edition: tumor-like lesions
+      </h4>
+      <div className="mt-3 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {whoTitles.map(([k, t]) =>
+          w[k] && w[k]!.length > 0 ? <Outline key={k} title={t} items={w[k]!} /> : null,
+        )}
+      </div>
+    </div>
+  );
+}
+
 function EntityCard({ e, n }: { e: Entity; n: number }) {
   const t = tone[e.pattern];
   const figs = entityFigures[e.id] ?? [];
@@ -119,6 +155,9 @@ function EntityCard({ e, n }: { e: Entity; n: number }) {
           {n}
         </span>
         <div className="min-w-0">
+          {e.group && (
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-fuchsia-800">{e.group}</p>
+          )}
           <h3 className="text-lg font-bold leading-snug tracking-tight text-slate-900">{e.name}</h3>
           <p className="mt-1 text-sm leading-6 text-slate-600">{e.clue}</p>
         </div>
@@ -131,6 +170,8 @@ function EntityCard({ e, n }: { e: Entity; n: number }) {
         <Outline title="Histology" items={e.histology} />
         <Outline title="IHC & molecular" items={e.ihc} />
       </div>
+
+      {whoBlocks[e.id] && <WhoBox w={whoBlocks[e.id]} />}
 
       {extra && extra.length > 0 && (
         <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
@@ -157,7 +198,7 @@ export default function LymphadenopathyPage() {
           </h1>
           <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">
             The normal lymph node, then benign causes of lymph node enlargement grouped by
-            predominant architectural pattern. Each entity is a short outline of causes,
+            predominant architectural pattern, followed by tumor-like lesions that mimic lymphoma (WHO 5th edition). Each entity is a short outline of causes,
             histology, and immunohistochemical and molecular findings, with annotated images.
           </p>
         </div>
@@ -165,7 +206,7 @@ export default function LymphadenopathyPage() {
 
       <nav
         aria-label="Sections"
-        className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 py-5 sm:grid-cols-3 lg:grid-cols-6 md:px-8"
+        className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 py-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 md:px-8"
       >
         <a href="#glance" className="rounded-xl bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-slate-900">
           At a glance
@@ -362,6 +403,43 @@ export default function LymphadenopathyPage() {
               <h2 className="text-xl font-bold tracking-tight text-slate-900">{p.title}</h2>
               <p className="mt-1 text-sm text-slate-600">{p.blurb}</p>
             </div>
+            {p.id === "tumorlike" && (
+              <section
+                id="orientation"
+                className="mb-4 scroll-mt-24 rounded-2xl border border-fuchsia-200 bg-fuchsia-50/50 p-5 shadow-sm md:p-6"
+              >
+                <h3 className="text-lg font-bold tracking-tight text-fuchsia-950">
+                  Diagnostic orientation: when to consider these lesions
+                </h3>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="bg-white">
+                        <th className="border border-fuchsia-100 p-3">Clinical / morphologic clue</th>
+                        <th className="border border-fuchsia-100 p-3">Consider</th>
+                        <th className="border border-fuchsia-100 p-3">Key discriminator</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {orientation.map(([clue, consider, disc, id]) => (
+                        <tr key={id} className="align-top odd:bg-white even:bg-fuchsia-50/40">
+                          <td className="border border-fuchsia-100 p-3 leading-6">{clue}</td>
+                          <td className="border border-fuchsia-100 p-3 font-semibold leading-6">
+                            <a href={`#${id}`} className="text-fuchsia-900 hover:underline">
+                              {consider}
+                            </a>
+                          </td>
+                          <td className="border border-fuchsia-100 p-3 leading-6">{disc}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-3 text-sm leading-6 text-fuchsia-950">
+                  <strong>Core principle:</strong> {corePrinciple}
+                </p>
+              </section>
+            )}
             <div className="space-y-4">
               {numbered
                 .filter(({ e }) => e.pattern === p.id)
@@ -387,7 +465,8 @@ export default function LymphadenopathyPage() {
 
         <p className="text-xs leading-5 text-slate-500">
           Sources: Hsi ED, Schnitzer B. The Reactive Lymphadenopathies. In: Jaffe, Hematopathology,
-          Chapter 9 (outlines). Lecture material and images: Zenggang Pan, MD, PhD (Yale University
+          Chapter 9 (outlines). Tumor-like lesions: WHO Classification of Haematolymphoid Tumours, 5th ed.
+          (chapter “Tumour-like lesions with B-cell predominance” and T-cell-predominant lesions). Lecture material and images: Zenggang Pan, MD, PhD (Yale University
           School of Medicine), “Normal Lymph Node” (2018) and “Lymph Node/Lymphoid Pathology” (2018);
           Lawrence M. Weiss, MD, “Histiocytic and Dendritic Proliferations.” Each figure carries its
           own source line. This page is an educational summary; correlate with clinical,

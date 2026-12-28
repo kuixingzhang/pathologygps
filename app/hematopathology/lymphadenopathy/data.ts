@@ -1,4 +1,4 @@
-export type PatternId = "follicular" | "sinus" | "interfollicular" | "diffuse";
+export type PatternId = "follicular" | "sinus" | "interfollicular" | "diffuse" | "tumorlike";
 
 export type Pattern = { id: PatternId; title: string; blurb: string };
 
@@ -13,6 +13,8 @@ export type Entity = {
   causes: string[];
   histology: string[];
   ihc: string[];
+  /** optional sub-group label (tumor-like lesions) */
+  group?: string;
 };
 
 export const patterns: Pattern[] = [
@@ -35,6 +37,12 @@ export const patterns: Pattern[] = [
     id: "diffuse",
     title: "Diffuse pattern",
     blurb: "Diffuse paracortical proliferation; the hardest to separate from lymphoma.",
+  },
+  {
+    id: "tumorlike",
+    title: "Tumor-like lesions (WHO 5th ed.)",
+    blurb:
+      "Non-neoplastic lymphoid lesions that can mimic lymphoma, grouped as in the WHO classification of hematolymphoid tumors (5th ed.): B-cell-predominant reactive proliferations, IgG4-related disease, Castleman disease, and T-cell-predominant lesions. Kikuchi lymphadenitis is in the interfollicular pattern above; its WHO outline is included on that card.",
   },
 ];
 
@@ -740,6 +748,188 @@ export const entities: Entity[] = [
       "DDX tuberculosis: large granulomas with central caseation, epithelioid cells, Langhans giant cells; few AFB in the necrosis."
     ],
   },
+  /* ------------------------------------------------- tumor-like lesions (WHO 5th ed.) */
+  {
+    "id": "reactive-b-cell-rich",
+    "name": "Reactive B-Cell-Rich Lymphoid Proliferations Mimicking Lymphoma",
+    "pattern": "tumorlike",
+    "group": "Reactive Lymphoid Proliferations",
+    "clue": "Consider this category when an atypical or architecturally distorted lymphoid proliferation is polymorphous, clinically reactive, and lacks convincing evidence of a clonal lymphoma.",
+    "mimic": "Follicular lymphoma, NLPHL, classic Hodgkin lymphoma, large B-cell lymphoma, B-lymphoblastic lymphoma",
+    "causes": [
+      "Variable age; nodal or extranodal disease.",
+      "Patients may have lymphadenopathy, tonsillar or salivary-gland enlargement, mucosal ulceration, or symptoms related to infection, autoimmunity, drugs, or immunodeficiency."
+    ],
+    "histology": [
+      "Florid follicular hyperplasia: follicles are variably sized and widely spaced, with polarized germinal centers and tingible-body macrophages.",
+      "Progressive transformation of germinal centers: large, sharply circumscribed nodules show mantle-zone B cells progressively infiltrating and dismantling germinal centers.",
+      "Female genital-tract lymphoma-like lesion: superficial polymorphous infiltrate, often with epithelial erosion, polytypic plasma cells, and neutrophils; a mass and sclerosis are typically absent.",
+      "Infectious mononucleosis: paracortical expansion with a polymorphous mixture of small lymphocytes, plasma cells, and numerous immunoblasts; architecture is often incompletely effaced.",
+      "Hematogone hyperplasia: small precursor B cells involve paracortex and/or medulla, particularly in children."
+    ],
+    "ihc": [
+      "Florid follicular hyperplasia: germinal-center B cells are BCL2 negative with a high Ki-67 index and preserved polarization.",
+      "Progressive transformation: CD20-positive mantle-zone B cells express IgD and BCL2; germinal-center cells are admixed; lymphocyte-predominant cells and PD1-positive rosettes are absent.",
+      "Genital-tract lymphoma-like lesions: large cells are predominantly B cells; plasma cells are polytypic.",
+      "Infectious mononucleosis: immunoblasts are usually MUM1 positive, CD10 negative, and BCL6 negative; light chains are polytypic. HRS-like cells usually retain CD45 and lack CD15.",
+      "Infectious mononucleosis typically has a CD8-predominant T-cell background; classic Hodgkin lymphoma more often has an increased CD4:CD8 ratio.",
+      "Hematogones show an orderly spectrum of B-cell maturation by flow cytometry rather than a uniform aberrant blast population."
+    ]
+  },
+  {
+    "id": "igg4-related-disease",
+    "name": "IgG4-Related Disease",
+    "pattern": "tumorlike",
+    "group": "IgG4-Related Disease",
+    "clue": "Think of IgG4-RD in an adult with tumefactive, often multiorgan disease and a lymphoplasmacytic infiltrate accompanied by storiform fibrosis; isolated IgG4-rich lymphadenopathy is not sufficient.",
+    "mimic": "Idiopathic MCD, Rosai–Dorfman disease, lymphoma or plasma cell neoplasm, ANCA-associated vasculitis",
+    "causes": [
+      "Usually adults in the fifth or sixth decade, with male predominance.",
+      "Pancreas, biliary tract, salivary glands, orbit, retroperitoneum, aorta, and lymph nodes are common sites; mass effect or organ-specific dysfunction is typical."
+    ],
+    "histology": [
+      "Extranodal lesions show a lymphoplasmacytic and eosinophil-rich infiltrate with storiform fibrosis; the inflammatory component may predominate early and fibrosis later.",
+      "Obliterative phlebitis is a characteristic supportive feature; an elastic stain can highlight obliterated veins.",
+      "Reactive lymphoid follicles are common, particularly in head and neck lesions.",
+      "Nodal patterns include Castleman-like changes, follicular hyperplasia, interfollicular expansion, progressive transformation of germinal centers, and inflammatory pseudotumor-like fibrosis.",
+      "Nodal inflammatory pseudotumor-like fibrosis with IgG4-positive plasma cells and eosinophils in fibrotic/interfollicular areas is more specific than isolated intrafollicular IgG4-positive cells.",
+      "Necrosis, abscesses, neutrophilic infiltrates, granulomas, and necrotizing vasculitis are atypical and should prompt another diagnosis."
+    ],
+    "ihc": [
+      "IgG4-positive plasma cells are increased, with an IgG4:IgG ratio greater than 40% in the appropriate morphologic and clinical setting.",
+      "Plasma cells should be polytypic for kappa and lambda.",
+      "Nodal germinal centers may show BCL2-negative germinal-center B cells; interfollicular plasma cells are polytypic.",
+      "No single immunostain establishes IgG4-RD; correlate with fibrosis, phlebitis, organ distribution, and laboratory findings."
+    ]
+  },
+  {
+    "id": "unicentric-castleman",
+    "name": "Unicentric Castleman Disease",
+    "pattern": "tumorlike",
+    "group": "Castleman Disease",
+    "clue": "Consider UCD when imaging shows a solitary enlarged lymph node or one nodal station, especially a hypervascular mediastinal, cervical, abdominal, or retroperitoneal mass.",
+    "mimic": "Follicular, mantle cell and marginal zone lymphomas; follicular hyperplasia",
+    "causes": [
+      "Any age, typically the fourth decade, with slight female predominance.",
+      "Usually an incidental solitary nodal mass; symptoms may reflect compression.",
+      "Mixed/plasmacytic cases can produce inflammatory symptoms."
+    ],
+    "histology": [
+      "Hyaline-vascular: numerous follicles with regressed, lymphocyte-depleted germinal centers and radially penetrating hyalinized vessels (lollipop follicles).",
+      "Mantle zones form concentric onion-skin rings; twinning of germinal centers within a single mantle zone may occur.",
+      "Interfollicular zones contain prominent high endothelial venules, plasmacytoid dendritic-cell clusters, and fibrosis; sinuses are compressed or obliterated.",
+      "Mixed/plasmacytic: architecture is often better preserved, with expanded interfollicular zones containing groups or sheets of mature plasma cells.",
+      "The mixed/plasmacytic subtype may have less conspicuous hyaline-vascular follicles than the classic subtype."
+    ],
+    "ihc": [
+      "Follicular dendritic-cell networks are expanded and highlight with CD21, CD23, and CD35; CD106/VCAM1 is often positive.",
+      "Residual germinal-center B cells express CD10 and BCL6 and are BCL2 negative; mantle-zone B cells express IgD and BCL2, sometimes dim CD5.",
+      "Interfollicular plasma cells are usually polytypic.",
+      "Interfollicular plasmacytoid dendritic cells may express CD123, TCL1, and CD68.",
+      "KSHV/HHV8 LANA is negative; EBER is negative or highlights only rare bystander lymphocytes."
+    ]
+  },
+  {
+    "id": "idiopathic-mcd",
+    "name": "Idiopathic Multicentric Castleman Disease",
+    "pattern": "tumorlike",
+    "group": "Castleman Disease",
+    "clue": "Think of iMCD in a patient with lymphadenopathy in at least two nodal stations plus systemic inflammation, cytopenias, hypoalbuminemia, edema, or organ dysfunction after exclusion of HHV8 and other mimics.",
+    "mimic": "KSHV/HHV8-MCD, UCD, POEMS-associated MCD, IgG4-related lymphadenopathy, lymphoma",
+    "causes": [
+      "Any age, median around 50 years, with similar frequency in men and women.",
+      "Multistation cervical, mediastinal, axillary, and abdominal lymphadenopathy; fever, fatigue, edema/anasarca, effusions, hepatosplenomegaly, renal dysfunction, and laboratory inflammation are common."
+    ],
+    "histology": [
+      "Nodal architecture is variably distorted, with regressed or hyperplastic follicles and prominent interfollicular expansion.",
+      "Regressed germinal centers may be penetrated by hyalinized vessels and surrounded by expanded mantle zones.",
+      "Interfollicular regions show increased vascularity, mature plasma cells, immunoblasts, and variable fibrosis.",
+      "Plasmacytic areas may contain sheets or aggregates of mature plasma cells; TAFRO cases may show marrow reticulin fibrosis and megakaryocytic hyperplasia."
+    ],
+    "ihc": [
+      "CD20-positive B cells and CD3-positive T cells retain recognizable compartmental distribution, although regressed germinal centers are B-cell depleted.",
+      "Interfollicular plasma cells are usually polytypic.",
+      "LANA is negative; this is essential to exclude KSHV/HHV8-associated MCD.",
+      "Phospho-S6 and phospho-4EBP1 may be increased in interfollicular cells, supporting mTOR-pathway activation but are not required for diagnosis.",
+      "No convincing aberrant T-cell phenotype or clonal B-/T-cell population should be identified."
+    ]
+  },
+  {
+    "id": "hhv8-mcd",
+    "name": "KSHV/HHV8-Associated Multicentric Castleman Disease",
+    "pattern": "tumorlike",
+    "group": "Castleman Disease",
+    "clue": "Consider HHV8-MCD in a patient—often with HIV or another immunodeficiency—with episodic fever, generalized lymphadenopathy, inflammatory laboratory abnormalities, and plasmablasts in mantle zones.",
+    "mimic": "Idiopathic MCD, plasmablastic lymphoma, classic Hodgkin lymphoma, HIV lymphadenopathy",
+    "causes": [
+      "Usually adults; most patients are HIV-positive, with male predominance.",
+      "HIV-negative patients tend to be older.",
+      "Generalized lymphadenopathy, fever, fatigue, weight loss, hepatosplenomegaly, edema, effusions, anemia, and hypoalbuminemia are typical; Kaposi sarcoma may coexist."
+    ],
+    "histology": [
+      "Nodal and splenic morphology resembles iMCD, usually plasmacytic or mixed pattern.",
+      "Plasmablasts are medium to large cells with one or two nucleoli and moderate amphophilic cytoplasm.",
+      "Plasmablasts are concentrated in mantle zones but may occur within or around follicles; they may be scattered or form aggregates.",
+      "Kaposi sarcoma foci may be present in the same specimen."
+    ],
+    "ihc": [
+      "LANA shows nuclear positivity in infected plasmablasts and is the key diagnostic stain.",
+      "Plasmablasts express MUM1/IRF4 and BLIMP1 and often show cytoplasmic IgM-lambda restriction.",
+      "CD20 and other B-cell markers are dim or negative; CD138 is typically negative; T-cell markers are negative.",
+      "vIL-6 is expressed in a subset; EBV is generally negative in HHV8-infected plasmablasts.",
+      "Background interfollicular plasma cells are usually polytypic and HHV8 negative."
+    ]
+  },
+  {
+    "id": "alps",
+    "name": "Autoimmune Lymphoproliferative Syndrome",
+    "pattern": "tumorlike",
+    "group": "Immune Dysregulation-Associated Proliferations",
+    "clue": "Consider ALPS in a child or young adult with chronic noninfectious lymphadenopathy, splenomegaly, autoimmune cytopenias, and expanded peripheral-blood αβ double-negative T cells.",
+    "mimic": "T-cell lymphoma, Castleman disease, IgG4-related disease, Rosai–Dorfman disease",
+    "causes": [
+      "Usually recognized in early childhood in germline FAS disease; somatic FAS disease can present across a broad age range.",
+      "Persistent lymphadenopathy, hepatosplenomegaly, autoimmune cytopenias, and increased lymphoma risk are characteristic."
+    ],
+    "histology": [
+      "Lymph nodes show reactive follicular hyperplasia with prominent pale paracortical expansion.",
+      "Expanded paracortical areas contain double-negative T cells and polytypic plasma cells.",
+      "Progressive transformation of germinal centers, Castleman-like changes, or marked plasmacytosis may obscure the underlying pattern.",
+      "Rosai-Dorfman-like histiocytic changes may coexist; similar reactive infiltrates can involve spleen and bone marrow."
+    ],
+    "ihc": [
+      "DNT cells are CD45RA positive and CD45RO negative.",
+      "DNT cells express cytotoxic markers including perforin, TIA1, and CD57.",
+      "The proliferating population should be correlated with flow cytometry demonstrating αβ TCR-positive CD4−/CD8− T cells.",
+      "Immunohistochemistry alone cannot establish ALPS; peripheral blood flow cytometry and clinical/genetic criteria are central."
+    ]
+  },
+  {
+    "id": "it-lbp",
+    "name": "Indolent T-Lymphoblastic Proliferation",
+    "pattern": "tumorlike",
+    "group": "Immature T-Cell Proliferations",
+    "clue": "Consider iT-LBP when TdT-positive T-cell clusters are found in an otherwise indolent lymph node or around another tumor, especially Castleman disease, without marrow disease or destructive atypia.",
+    "mimic": "T-lymphoblastic leukemia/lymphoma, ectopic thymic tissue",
+    "causes": [
+      "Usually adults in the fourth or fifth decade, with possible slight male predominance; children can be affected.",
+      "Often an incidental nodal or extranodal finding in an otherwise indolent clinical course, sometimes associated with Castleman disease or carcinoma."
+    ],
+    "histology": [
+      "Overall nodal architecture is preserved, with clusters or confluent sheets in interfollicular and paracortical regions.",
+      "Cells are small to medium sized, with open immature chromatin, inconspicuous nucleoli, and no significant atypia.",
+      "Mitoses may be frequent; scattered histiocytes are common.",
+      "In Castleman disease, lymphoblasts are usually interfollicular; in association with carcinoma, they may be interspersed among malignant epithelial cells."
+    ],
+    "ihc": [
+      "Cells express TdT and CD3; most are CD4/CD8 double positive, although double-negative cases occur.",
+      "CD2, CD5, and CD7 are usually present but may show decreased intensity.",
+      "CD1a, CD10, and CD99 are variable; CD34 is frequently negative.",
+      "LMO2 is negative in iT-LBP and is often positive in T-lymphoblastic leukemia/lymphoma.",
+      "B-cell markers and cytokeratin are negative; cytokeratin helps exclude ectopic thymic epithelial cells.",
+      "Ki-67 may be high (approximately 40–90%) and does not by itself establish malignancy."
+    ]
+  },
 ];
 
 export const pearls = [
@@ -753,6 +943,12 @@ export const pearls = [
   "Thick lymph node capsule: think syphilis, Rosai–Dorfman disease and nodular sclerosis Hodgkin lymphoma.",
   "Necrosis with no neutrophils suggests Kikuchi lymphadenitis; suppurative granulomas suggest cat scratch disease, LGV or Yersinia; sheets of foamy histiocytes in HIV suggest MAC.",
   "Never diagnose large B-cell lymphoma in the tonsil of a young adult without considering infectious mononucleosis.",
+  "Architectural distortion, a high Ki-67 index, immunoblasts or limited antigen loss do not by themselves establish lymphoma; confirm that the atypical cells are neoplastic and that the clinical distribution fits.",
+  "IgG4-related lymphadenopathy can be diagnosed only in the setting of IgG4-RD (IgG4+ plasma cells > 400/mm² and IgG4:IgG ratio > 40%, polytypic); isolated IgG4+ plasma cells in a node are not enough.",
+  "Castleman disease is several unrelated diseases: LANA separates KSHV/HHV8-MCD from idiopathic MCD; UCD requires one nodal station; iMCD requires clinical and laboratory criteria and exclusion of mimics.",
+  "ALPS needs peripheral blood αβ double-negative T cells (> 1.5% of lymphocytes or > 2.5% of CD3+ cells) and a FAS-pathway defect; node DNT cells and a restricted TCRVβ repertoire do not by themselves mean lymphoma.",
+  "Kikuchi lymphadenitis can lose CD2, CD5 or CD7 and rarely shows oligoclonal TR rearrangement; do not diagnose T-cell lymphoma without a destructive atypical population.",
+  "TdT+ T cells that are bland, CD4/CD8 double positive, LMO2-negative and polyclonal for TR, in an indolent setting (often with Castleman disease), are an indolent T-lymphoblastic proliferation, not T-lymphoblastic lymphoma."
 ];
 
 export type Figure = { file: string; alt: string; caption: string; credit: string };
@@ -1268,6 +1464,7 @@ export const entityFigures: Record<string, Figure[]> = {
 /** Additional points from the lectures (Pan; Weiss), shown after the chapter-based outline. */
 export const entityExtras: Record<string, string[]> = {
   "follicular-hyperplasia": [
+    "WHO 5th ed.: florid follicular hyperplasia is seen with rheumatoid arthritis, SLE and HIV infection (particularly before HIV-specific treatment); follicles are widely spaced, uneven in size and shape, with polarized germinal centers; BCL2− germinal center cells with high Ki-67.",
     "Florid or geographic germinal centers (large, irregular, serpiginous; mantles preserved or attenuated) occur in HIV, CMV and other infections and can be diagnostically challenging.",
     "Early reactive germinal centers may consist mostly of centroblasts. This is not lymphoma.",
     "Follicular lymphoma: neoplastic follicles are more solid, mostly centrocytes, with fewer macrophages, T cells and dendritic cells, no dark and light zones, usually no mantles, strong BCL2 and often weak or absent tingible-body macrophages.",
@@ -1275,6 +1472,8 @@ export const entityExtras: Record<string, string[]> = {
     "Scattered bright BCL2+ cells in an otherwise benign-looking germinal center suggest in situ follicular neoplasia."
   ],
   "hyaline-vascular-castleman": [
+    "WHO 5th ed.: nearly all unicentric Castleman disease is hyaline-vascular; HV-UCD has well-defined pathology and probably represents a stromal (FDC-derived) neoplasm with abundant reactive lymphoid tissue. Multicentric forms (KSHV/HHV8-MCD, idiopathic MCD) are separate, etiologically unrelated diseases. See the Unicentric Castleman disease card in the tumor-like section for the full WHO outline.",
+    "WHO 5th ed.: in HV-UCD, LANA (KSHV/HHV8) is negative and EBER is negative or highlights only rare bystander lymphocytes. Where the lecture statements above about multicentric disease (HIV/HHV8 frequency, POEMS, prognosis) differ from the WHO 5th ed. cards (idiopathic MCD, KSHV/HHV8-MCD), follow the WHO cards.",
     "Typical age about 30 years; mostly mediastinal, asymptomatic; excellent prognosis and curative resection. Associated with follicular dendritic cell sarcoma.",
     "Localized plasma cell type: wide age range, M=F, mostly abdominal nodes; amyloidosis and renal insufficiency association; follicles hyperplastic, normal or atrophic; marked interfollicular plasmacytosis, sometimes with plasmacytoid immunoblasts.",
     "Multicentric plasma cell type: median age 50s; often HIV and HHV8 related (all HIV+ cases HHV8+; 40% of HIV− cases); several node groups, splenomegaly; malaise, fevers, night sweats; pancytopenia, hypoalbuminemia, raised IL-6, hypergammaglobulinemia; about 15% have POEMS; prognosis usually poor."
@@ -1286,6 +1485,7 @@ export const entityExtras: Record<string, string[]> = {
     "In situ mantle cell neoplasia: extremely rare, incidental; scattered cyclin D1+ cells in the inner mantle layer."
   ],
   "ptgc": [
+    "WHO 5th ed.: PTGC most often affects cervical nodes of children and young adults; rarely mimics NLPHL (may precede, co-occur with, or follow it), floral variant follicular lymphoma, or mantle cell lymphoma, excluded by immunohistochemistry. Full WHO outline: see the reactive B-cell-rich proliferations card in the tumor-like section.",
     "Commonly young males; usually one asymptomatic cervical or axillary node.",
     "Nodules at least twice the size of normal follicles, sharply demarcated, predominantly small lymphocytes, no L&H cells, usually on a background of follicular hyperplasia.",
     "Sequence: follicular hyperplasia, blurring of the mantle/germinal center junction, follicular lysis, PTGC.",
@@ -1336,6 +1536,7 @@ export const entityExtras: Record<string, string[]> = {
     "DDX lupus lymphadenitis: follicular hyperplasia, extensive necrosis, hematoxylin bodies, plasma cells and neutrophils, ANA+."
   ],
   "infectious-mononucleosis": [
+    "WHO 5th ed.: IM immunoblasts have a post-germinal-center phenotype (MUM1+, CD10−, BCL6−) with polytypic light chains; HRS-like cells are usually CD30+, CD45+, CD15−, and include both B and T immunoblasts. EBV is positive in a range of cells (not only large cells) in IM, whereas in classic Hodgkin lymphoma it is in the HRS cells. IM has a CD8-predominant background; CHL has an elevated CD4:CD8 ratio. See the reactive B-cell-rich proliferations card in the tumor-like section.",
     "Children and teenagers: fever, pharyngitis, tonsillar enlargement, splenomegaly; atypical lymphocytes in blood and heterophile antibody.",
     "Partial effacement, often with necrosis; paracortical expansion by small and large lymphocytes, immunoblasts, plasma cells, histiocytes and eosinophils. Immunoblast sheets may mimic DLBCL or Reed–Sternberg cells.",
     "Immunoblasts: CD30+, CD15−, CD45+. EBV is found in large and small cells (uniform in DLBCL or Hodgkin lymphoma).",
@@ -1350,7 +1551,13 @@ export const entityExtras: Record<string, string[]> = {
   ],
   "vascular-transformation": [
     "Also called nodal angiomatosis; incidental and benign."
-  ]
+  ],
+  "inflammatory-pseudotumor": [
+    "WHO 5th ed.: an inflammatory pseudotumor-like pattern with IgG4+ plasma cells and eosinophils in fibrotic or interfollicular zones is relatively specific for IgG4-related lymphadenopathy (type V); see the IgG4-related disease card in the tumor-like section.",
+  ],
+  "rosai-dorfman": [
+    "WHO 5th ed.: Rosai–Dorfman disease is found in about a quarter of ALPS lymph nodes and is a listed mimic of IgG4-related disease (see the tumor-like section).",
+  ],
 };
 
 export const glanceRules: string[] = [
@@ -1361,5 +1568,442 @@ export const glanceRules: string[] = [
   "Immunoblasts (infectious mononucleosis, drug reaction) can mimic Hodgkin or large B-cell lymphoma; judge by the company they keep.",
   "Sheets of sinus histiocytes: exclude carcinoma and melanoma; large S100+ cells with emperipolesis suggest Rosai–Dorfman disease.",
   "Thick capsule: syphilis, Rosai–Dorfman disease, nodular sclerosis Hodgkin lymphoma.",
-  "Necrosis: Kikuchi (no neutrophils) versus suppurative granulomas (cat scratch, LGV, Yersinia) versus mycobacteria."
+  "Necrosis: Kikuchi (no neutrophils) versus suppurative granulomas (cat scratch, LGV, Yersinia) versus mycobacteria.",
+  "Tumor-like lesions (WHO 5th ed.): polymorphous B-cell-rich proliferations, IgG4-related disease, Castleman disease (UCD, iMCD, KSHV/HHV8-MCD), ALPS and indolent T-lymphoblastic proliferation can all mimic lymphoma; see the orientation table in that section.",
+  "Do not call lymphoma on architectural distortion, high Ki-67, immunoblasts or limited antigen loss alone."
 ];
+
+export type WhoBlock = {
+  clinical?: string[];
+  histology?: string[];
+  ihc?: string[];
+  molecular?: string[];
+  criteria?: string[];
+  differential?: string[];
+  prognosis?: string[];
+};
+
+/** WHO 5th ed. outline (tumor-like lesions chapter), keyed by entity id. */
+export const whoBlocks: Record<string, WhoBlock> = {
+  "reactive-b-cell-rich": {
+    "clinical": [
+      "Definition: non-neoplastic nodal or extranodal lymphoid proliferations that may resemble B-cell lymphoma; this group is new to the WHO classification of hematolymphoid tumors (5th ed.).",
+      "Presentation: lymphadenopathy, enlarged tonsils or salivary glands, and/or mucosal ulceration, sometimes with necrosis; manifestations may be more severe in immunodeficient patients.",
+      "Pathogenesis: infectious agents, drugs/toxins, or autoimmune phenomena.",
+      "Florid follicular hyperplasia occurs with rheumatoid arthritis, systemic lupus erythematosus and HIV infection (particularly before HIV-specific treatment).",
+      "Progressive transformation of germinal centers (PTGC): unknown etiology; most often cervical nodes of children and young adults on a background of reactive follicular hyperplasia.",
+      "Female genital tract lymphoma-like lesion: cervix, less often endometrium and vulva; usually reproductive age; abnormal vaginal bleeding or incidental. Associations: EBV, Chlamydia trachomatis, HIV, HPV, intrauterine devices, prior surgery.",
+      "Infectious mononucleosis: EBV in adolescents and young adults with lymphadenopathy and tonsillar enlargement.",
+      "Indolent B-lymphoblastic proliferations (hematogone hyperplasia): most frequent in reactive nodes and tonsils of children."
+    ],
+    "histology": [
+      "WHO grouping of mimics: nodal follicular/nodular (florid follicular hyperplasia, PTGC); extranodal follicular/nodular (genital tract lymphoma-like lesion); nodal/extranodal immunoblastic (infectious mononucleosis; EBV-positive mucocutaneous ulcer); other (indolent B-lymphoblastic proliferations).",
+      "Florid follicular hyperplasia: follicles widely spaced, of uneven size and shape, with prominent polarized germinal centers and tingible-body macrophages.",
+      "PTGC: large, well-circumscribed nodules; mantle zone B cells infiltrate the germinal centers with gradual dismantling. Rarely mimics NLPHL (may precede, co-occur with, or follow it), floral variant of follicular lymphoma, or mantle cell lymphoma.",
+      "Genital tract lesion: superficial, erosion of the overlying epithelium, no mass; polymorphous small and large lymphoid cells, often with polytypic plasma cells and neutrophils; large cells mostly B cells; sclerosis absent.",
+      "Infectious mononucleosis, later stages: paracortical expansion with architectural distortion and many immunoblasts among small lymphocytes and plasma cells; a diffuse immunoblastic proliferation, including HRS-like cells, may mimic large B-cell lymphoma or classic Hodgkin lymphoma.",
+      "Hematogone hyperplasia: small TdT+ B lymphoblasts in the paracortex and/or medulla; B-lymphoblastic lymphoma has larger blasts with uniform TdT and B-cell marker expression."
+    ],
+    "ihc": [
+      "PTGC: CD20+ germinal centers without lymphocyte-predominant cells or PD1+ rosettes; nodules are IgD+/BCL2+ mantle B cells admixed with germinal center B cells.",
+      "Infectious mononucleosis versus classic Hodgkin lymphoma: IM shows incomplete effacement, a mixed infiltrate and CD8+ predominance; CHL has an elevated CD4:CD8 ratio.",
+      "IM immunoblasts: post-germinal-center phenotype (IRF4/MUM1+, CD10−, BCL6−), polytypic light chains; HRS-like cells are usually CD30+ and CD45+, CD15−, and include both B and T immunoblasts.",
+      "EBV: positive in HRS cells in CHL; in IM positive in a range of cells, including large immunoblasts and background small lymphocytes."
+    ],
+    "molecular": [
+      "IGH or TR gene-rearrangement studies may help in equivocal cases, but occasional clonal or oligoclonal results can occur in otherwise reactive lesions, particularly genital-tract lymphoma-like lesions and infectious/inflammatory settings.",
+      "EBER or pathogen-specific molecular testing may identify an infectious trigger.",
+      "WHO: gene rearrangement studies help show the absence of a clonal B- or T-cell population when distortion or atypia raises the question of lymphoma.",
+      "Clonal IGH rearrangement is not uncommon in genital tract lymphoma-like lesions, although patients remain free of lymphoma on follow-up.",
+      "Genetic techniques can help identify certain infectious agents.",
+      "FNA: distinction from B-cell lymphoma is challenging; flow cytometry for light chain monotypia may be supportive."
+    ],
+    "criteria": [
+      "Identify the dominant reactive pattern: florid follicular hyperplasia, progressive transformation of germinal centers, genital-tract lymphoma-like lesion, EBV-associated immunoblastic proliferation, or hematogone hyperplasia.",
+      "Evaluate architecture, cytology, distribution of cell populations, and the clinical setting together.",
+      "Use flow cytometry, immunohistochemistry, EBER, microbiology, and/or immunoglobulin or T-cell receptor gene-rearrangement studies as indicated.",
+      "Do not diagnose lymphoma solely because of architectural distortion, large immunoblasts, or an occasional clonal/oligoclonal rearrangement.",
+      "Establish an underlying infection, autoimmune disease, immunodeficiency, or drug-related trigger whenever possible.",
+      "WHO desirable: identification of an infectious agent (IHC, special stains, culture or molecular methods) where appropriate.",
+      "WHO desirable: recognition of an underlying autoimmune disease, immunodeficiency or other disease by clinical or laboratory criteria.",
+      "WHO essential: appropriate histologic features plus ancillary documentation of the nature of the proliferation, with no diagnostic evidence of lymphoma or another neoplasm."
+    ],
+    "differential": [
+      "Follicular lymphoma: monotonous crowded follicles, loss of polarization/tingible-body macrophages, and aberrant BCL2 expression in germinal centers.",
+      "Nodular lymphocyte-predominant B-cell lymphoma: LP cells and PD1-positive T-cell rosettes are absent in progressive transformation of germinal centers.",
+      "Classic Hodgkin lymphoma: HRS cells typically lack CD45 and express CD15 in many cases; EBV is concentrated in HRS cells rather than a broad spectrum of immunoblasts.",
+      "B-lymphoblastic lymphoma: larger, more uniform blasts with a coherent immature B-cell phenotype and often aberrant antigen expression; correlate with flow cytometry and clinical course."
+    ],
+    "prognosis": [
+      "Outcome depends on the underlying disease and available therapy.",
+      "Most infection-related cases resolve spontaneously or respond to antibiotics; outcome in autoimmune disease or immunodeficiency is variable."
+    ]
+  },
+  "igg4-related-disease": {
+    "clinical": [
+      "ICD-O 9760/1. Not recommended terms: IgG4-related autoimmune disease; IgG4-related sclerosing disease.",
+      "Any organ can be involved; pancreas, salivary glands and orbit are most common. Multiorgan disease is typical (three organs on average).",
+      "Four patterns: pancreas/liver/biliary, retroperitoneum/aorta, head and neck, and systemic.",
+      "About 30–60% have lymphadenopathy (> 10 mm): mediastinal, intra-abdominal, axillary and cervical nodes. Nodes are usually non-tender and < 30 mm, without necrosis or perinodal infiltration on imaging. Bone marrow involvement is rare.",
+      "IgG4-related lymphadenopathy commonly occurs with IgG4-RD but may precede extranodal disease; it usually involves nodes regional to the extranodal site.",
+      "Serum IgG4 generally correlates with activity but is not specific. Eosinophilia, IgE, ESR, ANA and rheumatoid factor are often elevated; complement is low; LDH, IgA and IgM are normal; CRP and IL-6 are typically normal (except aortitis/periaortitis). FDG-avid on PET.",
+      "Pancreatic/hepatobiliary and retroperitoneal/aortic disease is more common in White patients and men; head and neck disease is more common in patients of Asian descent and women. Pediatric cases are rare.",
+      "Pathogenesis: chronic antigenic stimulation and a breach of tolerance lead to oligoclonal plasmablasts and CD4+ cytotoxic T cells; follicular helper T cells drive IgG4 class switching; M2 macrophages and cytotoxic T cells produce profibrotic cytokines.",
+      "Gross: lymph nodes rubbery to firm or fibrotic with tan-white cut surface; extranodal lesions are firm and non-circumscribed."
+    ],
+    "histology": [
+      "Unifying features: IgG4+ plasma cell-rich lymphoplasmacytic and eosinophilic infiltrate plus storiform fibrosis; inflammation predominates early, fibrosis late. Both the absolute IgG4+ count (site-dependent) and an IgG4:IgG ratio > 40% are required.",
+      "Nodal type I (multicentric Castleman disease-like): hyperplastic and regressed follicles with plasma cells, small lymphocytes and eosinophils.",
+      "Nodal type II (follicular hyperplasia): many IgG4+ plasma cells in germinal centers or the interfollicular zone.",
+      "Nodal type III (interfollicular expansion): many high endothelial venules, small lymphocytes, immunoblasts, plasmablasts, plasma cells and eosinophils; separated from angioimmunoblastic T-cell lymphoma by the absence of atypical T cells and irregularly expanded FDC meshworks.",
+      "Nodal type IV (PTGC): transformed follicles two to four times normal size with thickened mantles and many IgG4+ plasma cells in germinal centers.",
+      "Nodal type V (inflammatory pseudotumor-like): least common; focal to extensive fibrosclerosis with IgG4+ plasma cells and eosinophils.",
+      "A node may show combined patterns. Type V with increased IgG4+ cells and ratio, and eosinophils in fibrotic or interfollicular zones, is relatively specific; isolated intrafollicular IgG4+ cells, Castleman-like, follicular hyperplasia and PTGC patterns are less specific.",
+      "Perifollicular ring-like granulomas and phlebitis are useful but nonspecific; obliterative phlebitis is rare in nodes.",
+      "Hyper-IL-6 syndrome (e.g., MCD, rheumatoid arthritis) can look similar, but sheet-like mature plasma cells and frequent hemosiderin are not seen in IgG4-related lymphadenopathy; patients have constitutional symptoms and elevated IL-6, CRP, IgA and IgM."
+    ],
+    "ihc": [
+      "IgG4+ plasma cells are polyclonal; kappa/lambda immunostaining or in situ hybridization is recommended in all potential cases to exclude an IgG4-expressing lymphoma with plasmacytic differentiation or a plasma cell neoplasm. Rare oligoclonal expansions occur."
+    ],
+    "molecular": [
+      "No defining molecular test is required.",
+      "WHO: no diagnostic molecular test. FNA of extranodal sites is low in cellularity: fibrous fragments with lymphoplasmacytic infiltrate; ducts enveloped by collagen in exocrine glands."
+    ],
+    "criteria": [
+      "For extranodal disease, identify a lymphoplasmacytic infiltrate rich in IgG4-positive plasma cells, an IgG4:IgG plasma-cell ratio greater than 40%, and storiform fibrosis.",
+      "Exclude well-defined mimics, including ANCA-associated vasculitis, rheumatoid arthritis, multicentric Castleman disease, Rosai-Dorfman disease, infection, lymphoma, and plasma-cell neoplasia.",
+      "For a primary nodal diagnosis, require established extranodal IgG4-RD (prior, concurrent, or subsequent), polytypic IgG4-positive plasma cells exceeding 400/mm², and an IgG4:IgG ratio greater than 40%.",
+      "Interpret IgG4 counts and ratios in the context of organ site and morphology; serum IgG4 elevation is supportive but not specific.",
+      "Demonstrate polytypic plasma cells with kappa/lambda studies.",
+      "WHO nodal presentation, essential: extranodal IgG4-RD (prior, synchronous or subsequent); polytypic IgG4+ plasma cells > 400/mm² and IgG4:IgG ratio > 40%; exclusion of mimics, hyper-IL-6 syndrome and syphilis.",
+      "WHO nodal, desirable: IgG4+ plasma cells and eosinophils in fibrotic and/or interfollicular zones.",
+      "WHO extranodal, desirable: obliterative phlebitis; IgG4-RD at other sites, elevated serum IgG4, response to steroids or rituximab.",
+      "Necrosis, abscess, neutrophilic infiltration, necrotizing vasculitis and granulomas are atypical and should prompt another diagnosis.",
+      "IgG4-related lymphadenopathy can be confidently diagnosed only in the context of IgG4-RD, sometimes retrospectively; the nature of isolated lymphadenopathy with increased IgG4+ plasma cells is uncertain, and nodes in established IgG4-RD may show no specific change."
+    ],
+    "differential": [
+      "Idiopathic multicentric Castleman disease: prominent systemic inflammation, elevated IL-6/CRP, anemia, hypoalbuminemia, and often sheet-like plasma cells; storiform fibrosis and obliterative phlebitis favor IgG4-RD.",
+      "Rosai-Dorfman disease: S100/OCT2-positive histiocytes with emperipolesis rather than an IgG4-rich fibrosing lymphoplasmacytic lesion.",
+      "Lymphoma or plasma-cell neoplasm: assess architecture, cytologic atypia, light-chain restriction, and clonality; IgG4 expression does not exclude malignancy.",
+      "ANCA-associated vasculitis: necrotizing vasculitis and granulomatous inflammation are not typical of IgG4-RD."
+    ],
+    "prognosis": [
+      "Highly steroid-responsive but remitting and relapsing; can cause organ dysfunction or death if untreated.",
+      "Relapse risk factors: multiorgan disease, high baseline IgG4 and IgE, peripheral eosinophilia. Maintenance steroids, immunomodulators or rituximab are used with variable success.",
+      "An increased incidence of carcinoma and lymphoma has been suggested, but causality is unclear."
+    ]
+  },
+  "unicentric-castleman": {
+    "clinical": [
+      "WHO subtypes: hyaline-vascular UCD (HV-UCD) and mixed/plasmacytic UCD. Involves one node or one nodal station (mediastinum, neck, abdomen, retroperitoneum); rarely extranodal.",
+      "UCD is 50–70% of Castleman disease; incidence 16–19 per million person-years; 70–80% are HV-UCD.",
+      "Median age fourth decade; slight female predominance; usually asymptomatic and found by imaging.",
+      "About 5% of HV-UCD have autoimmune or paraneoplastic disease; 15–20% of UCD have complications (paraneoplastic pemphigus, bronchiolitis obliterans, follicular dendritic cell sarcoma, lymphoma).",
+      "Mixed/plasmacytic UCD (rarely HV-UCD) may have an MCD-like inflammatory syndrome; AA amyloidosis can occur in the mixed/plasmacytic subtype.",
+      "Pathogenesis: HV-UCD is probably a benign clonal neoplasm of lymph node stromal cells (possibly FDCs); PDGFRB mutations in a subset; no IG or TR rearrangements. Mixed/plasmacytic UCD: unknown, IL-6 dysregulation.",
+      "Gross: nodes 20–200 mm; HV-UCD firm, white, nodular, sometimes calcified; mixed/plasmacytic nodes are smaller and less firm."
+    ],
+    "histology": [
+      "HV-UCD: increased follicles throughout; germinal centers depleted of lymphocytes and enriched in FDCs (occasionally dysplastic); twinning; interfollicular area may predominate, with sclerotic high endothelial venules, plasmacytoid dendritic cell clusters and fibrosis; sinuses compressed or obliterated; thickened fibrotic capsule and sclerotic bands.",
+      "Mixed/plasmacytic: architecture usually preserved; interfollicular groups and sheets of mature plasma cells with prominent vessels; follicles large and hyperplastic to small and regressed; hyaline-vascular follicles less well formed."
+    ],
+    "ihc": [
+      "Germinal center B cells CD10+, BCL6+, BCL2−; mantle cells IgD+, BCL2+, may be dim CD5+; interfollicular vessels CD31+.",
+      "Plasmacytoid dendritic cells CD68+, CD123+, TCL1+.",
+      "TdT+ cells may be present and rarely numerous (concomitant indolent T-lymphoblastic proliferation). Interfollicular FDC hyperplasia or SMA+ spindle cells (angiomyoid areas) can occur.",
+      "Rare monotypic plasma cells: exclude POEMS syndrome, lymphoplasmacytic lymphoma, marginal zone lymphoma and plasmacytoma. LANA negative; EBER negative or rare bystanders."
+    ],
+    "molecular": [
+      "Molecular testing is generally not required. A subset of hyaline-vascular UCDs harbor stromal-cell alterations, including PDGFRB mutations.",
+      "WHO: molecular testing is typically not required. Cytology shows characteristic features but is usually not specific enough for a definitive diagnosis."
+    ],
+    "criteria": [
+      "Confirm involvement of a single lymph node or multiple nodes confined to one lymph-node station by clinical and radiologic correlation.",
+      "Hyaline-vascular subtype: regressed germinal centers, hyalinized vessels penetrating follicles, expanded mantle zones, and hypervascular fibrotic stroma.",
+      "Mixed/plasmacytic subtype: dense interfollicular plasma-cell aggregates extending toward the cortex, with variable follicular hyperplasia or regression.",
+      "Demonstrate polytypic plasma cells in most cases; investigate rare monotypic cases for an associated plasma-cell or lymphoid neoplasm.",
+      "Exclude HHV8-associated disease and systemic multicentric Castleman disease.",
+      "WHO essential, HV-UCD: one node or one station (clinical/radiographic correlation); hyaline-vascular follicles; fibrotic, hypervascular stroma with sinus compression.",
+      "WHO essential, mixed/plasmacytic: one node or one station; dense interfollicular plasma cell sheets extending to the cortex; polytypic (rarely monotypic) plasmacytosis; variably sized follicles, some regressed."
+    ],
+    "differential": [
+      "Idiopathic multicentric Castleman disease: two or more nodal stations with systemic inflammation and characteristic laboratory abnormalities.",
+      "KSHV/HHV8-associated MCD: LANA-positive plasmablasts in mantle zones and systemic inflammatory flares.",
+      "Follicular lymphoma: neoplastic follicles with aberrant BCL2 expression and loss of normal germinal-center compartmentalization.",
+      "Mantle cell lymphoma: cyclin D1/SOX11 and/or CCND1 rearrangement with mantle-zone expansion by neoplastic cells.",
+      "Nodal marginal zone lymphoma: monocytoid B-cell expansion, follicular colonization, and clonal B-cell population.",
+      "WHO differential, HV-UCD: follicular hyperplasia and nodular lymphomas (follicular, mantle cell, nodal marginal zone). Mixed/plasmacytic: rheumatoid arthritis and other autoimmune disease, infection, IgG4-related lymphadenopathy, Hodgkin lymphoma, plasmacytoma."
+    ],
+    "prognosis": [
+      "Complete excision is adequate in most cases regardless of subtype; recurrence is rare.",
+      "Unresectable disease: observe if asymptomatic; radiation, immunochemotherapy or embolization for compression; anti-IL-6 therapy (siltuximab, tocilizumab) for inflammatory symptoms.",
+      "Paraneoplastic pemphigus, bronchiolitis obliterans, FDC sarcoma or lymphoma worsens the prognosis."
+    ]
+  },
+  "idiopathic-mcd": {
+    "clinical": [
+      "WHO definition: lymphoproliferative disorder with two or more nodal sites, systemic inflammatory symptoms and organ dysfunction from hypercytokinemia; requires morphologic, clinical and laboratory criteria and exclusion of HIV, KSHV/HHV8 and other forms of Castleman disease. Obsolete term: angiofollicular lymph node hyperplasia.",
+      "Subtypes: iMCD-TAFRO (thrombocytopenia, anasarca, fever/inflammation, renal dysfunction or marrow reticulin fibrosis, organomegaly) and iMCD-NOS.",
+      "More than 80% have systemic symptoms. TAFRO: thrombocytopenia and fluid overload; NOS: thrombocytosis and polyclonal hypergammaglobulinemia. TAFRO is more aggressive with shorter survival.",
+      "Median age about 50 years; M:F about 1:1. Incidence about 3–3.5 per million person-years in the USA; TAFRO may be more common in Japan.",
+      "Etiology unknown (inflammatory, neoplastic or viral proposed; no virus or recurrent genomic alteration found). Disease is driven by cytokines (IL-6, IL-2R, VEGF) with T-cell activation and PI3K/AKT/mTOR, MAPK and JAK/STAT pathway changes.",
+      "Nodes must be ≥ 10 mm (short axis) in at least two stations; NOS nodes tend to be larger than TAFRO nodes. Spleen may be involved."
+    ],
+    "histology": [
+      "WHO grading: five features each scored 0–3 in a lymph node biopsy: regressed germinal centers, FDC prominence, vascularity, hyperplastic follicles, plasmacytosis. Grade 2 or 3 regressed germinal centers or plasmacytosis is required.",
+      "Spectrum from hypervascular to mixed to plasmacytic; overlaps with UCD, POEMS-associated MCD and KSHV/HHV8-MCD.",
+      "TAFRO: more atrophic follicles, more high endothelial venules, fewer interfollicular plasma cells. NOS: more interfollicular plasma cells, fewer atrophic follicles.",
+      "Compared with UCD: dysplastic FDCs are uncommon, sinuses usually patent, penetrating vessels less sclerotic.",
+      "Bone marrow: NOS shows plasmacytosis and increased megakaryocytes; TAFRO is hypercellular with megakaryocytic hyperplasia and clustering and increased reticulin."
+    ],
+    "ihc": [
+      "Increased phosphorylated S6 and phosphorylated 4EBP1 in the interfollicular area (mTOR activation). Atrophic germinal centers are B-cell depleted. LANA must be negative."
+    ],
+    "molecular": [
+      "Antigen-receptor gene rearrangements are typically polyclonal; molecular testing is not a defining diagnostic test.",
+      "WHO: typically no monoclonal antigen receptor gene rearrangement. Cytology (small branching vessels, small lymphocytes, plasma cells, FDCs) is suggestive but not diagnostic."
+    ],
+    "criteria": [
+      "Document enlarged lymph nodes in at least two nodal stations.",
+      "Biopsy must show compatible Castleman-like morphology, particularly grade 2–3 regressed germinal centers and/or plasmacytosis.",
+      "Fulfill the required clinical and laboratory criteria for iMCD and exclude HIV, KSHV/HHV8, autoimmune disease, infection, lymphoma, POEMS-associated MCD, and other causes of cytokine-driven lymphadenopathy.",
+      "Recognize iMCD-TAFRO when thrombocytopenia, anasarca, fever/inflammation, renal dysfunction or marrow reticulin fibrosis, and organomegaly predominate; otherwise classify as iMCD-NOS.",
+      "Correlate histology with systemic findings; morphology alone is insufficient.",
+      "WHO essential: enlarged nodes in at least two sites; grade 2 or 3 regressed germinal centers or plasmacytosis; clinical, laboratory and exclusion criteria fulfilled."
+    ],
+    "differential": [
+      "KSHV/HHV8-associated MCD: LANA-positive plasmablasts and viral association.",
+      "UCD: disease restricted to one nodal station, often without systemic inflammatory syndrome.",
+      "IgG4-related lymphadenopathy: polytypic IgG4-rich plasma cells and compatible extranodal IgG4-RD; clinical inflammatory profile differs.",
+      "POEMS-associated MCD: neuropathy, organomegaly, endocrinopathy, monoclonal plasma-cell disorder, and skin changes.",
+      "Lymphoma: evaluate for destructive clonal populations, aberrant phenotype, and disease-specific molecular findings.",
+      "WHO differential adds: POEMS-associated MCD, HIV-related lymphadenopathy, autoimmune lymphadenopathy, IgG4-related disease, Hodgkin and non-Hodgkin lymphomas; use LANA, light chains, IgG/IgG4, CD30 and IG/TR studies."
+    ],
+    "prognosis": [
+      "Anti-IL-6 therapy (siltuximab or tocilizumab) is first-line for all patients; about one third respond. Non-responders may receive steroids, chemotherapy, rituximab, immunomodulators, IVIG or thalidomide; mTOR inhibitors may be an option.",
+      "iMCD-TAFRO has significantly worse survival than iMCD-NOS. Risk of hematolymphoid and solid malignancies may be increased."
+    ]
+  },
+  "hhv8-mcd": {
+    "clinical": [
+      "Acceptable term: HHV8-positive multicentric Castleman disease. Not recommended: plasmablastic multicentric Castleman disease.",
+      "Nodes (axillary, abdominal, pelvic, mediastinal, cervical) and spleen; bone marrow involvement reported.",
+      "Fever, fatigue, weight loss, myalgias; elevated CRP, anemia, hypoalbuminemia; diffuse lymphadenopathy, often hepatosplenomegaly, effusions, edema; some have autoimmune hemolytic anemia or hemophagocytic lymphohistiocytosis.",
+      "Recurrent flares correlate with KSHV/HHV8 viral load and cytokines (human IL-6, IL-10, viral IL-6).",
+      "Most patients have Kaposi sarcoma; 10–20% have a concurrent or later lymphoma, often KSHV/HHV8-related.",
+      "About 80% are HIV-positive (M:F 8:1, median age 40–45 years, low or undetectable HIV load, CD4 usually 150–300/µL). HIV-negative patients are older (median about 65 years; M:F 2.4:1). Incidence is rising in HIV-positive patients; likely underreported in sub-Saharan Africa.",
+      "KSHV/HHV8 is the etiologic agent; immunosuppression and genetic factors contribute. Viral IL-6 promotes proliferation, angiogenesis and human IL-6 secretion; B-cell depletion with rituximab works."
+    ],
+    "histology": [
+      "Nodes and splenic white pulp resemble iMCD, usually plasmacytic or mixed. Plasmablasts (medium to large, one or two nucleoli, amphophilic cytoplasm) lie mainly in mantle zones, may extend into intrafollicular and perifollicular areas, and may form aggregates (formerly “microlymphomas”). Kaposi sarcoma foci are common."
+    ],
+    "ihc": [
+      "Plasmablasts: LANA+ (ORF73), subset vIL-6+, IRF4/MUM1+, Blimp1+, cytoplasmic IgM-lambda; dim to negative CD20; CD138−; T-cell antigens negative; EBV generally negative. Despite lambda restriction they are polyclonal by molecular studies. Interfollicular KSHV/HHV8-negative polytypic plasma cells are numerous and usually IgM-negative."
+    ],
+    "molecular": [
+      "KSHV/HHV8 infection is etiologic; viral molecular testing is not usually required when LANA immunohistochemistry is diagnostic.",
+      "WHO: molecular studies are not necessary. FNA cannot diagnose HHV8-MCD with certainty (reactive-appearing; branching capillaries near germinal center cells)."
+    ],
+    "criteria": [
+      "Identify multicentric Castleman-like nodal morphology in a patient with systemic inflammatory symptoms.",
+      "Demonstrate KSHV/HHV8-infected plasmablasts by nuclear LANA immunostaining.",
+      "Recognize plasmablasts in mantle zones, with possible intrafollicular/perifollicular extension and occasional aggregates.",
+      "Correlate with HIV/immunosuppression, viral load, systemic inflammatory flares, and associated Kaposi sarcoma.",
+      "Do not equate monotypic cytoplasmic IgM-lambda expression with a clonal B-cell neoplasm; these plasmablasts may be polyclonal by molecular studies.",
+      "WHO essential: lymph node with iMCD-type histology and LANA+ KSHV/HHV8 plasmablasts in a patient with the clinical and laboratory findings of MCD."
+    ],
+    "differential": [
+      "iMCD: LANA negative and lacks HHV8-infected mantle-zone plasmablasts.",
+      "Plasmablastic lymphoma: destructive sheets of plasmablasts, usually strong plasma-cell phenotype and often EBV-positive; assess clinical context and HHV8 status.",
+      "Classic Hodgkin lymphoma: HRS cells are scattered in a characteristic inflammatory background and show a different immunophenotype; LANA identifies HHV8-MCD plasmablasts.",
+      "HIV-associated reactive lymphadenopathy: lacks the characteristic LANA-positive plasmablast population.",
+      "WHO differential adds: HIV-associated lymphadenopathy (mixed follicular hyperplasia/involution, follicular involution), POEMS-associated MCD, autoimmune lymphadenopathy, classic Hodgkin lymphoma, follicular lymphoma with small hypocellular follicles. Helpful: clinical correlation, IG/TR studies, light chains, IgM, IgG, IgG4, CD30, LANA."
+    ],
+    "prognosis": [
+      "Relapsing and remitting with flares (symptoms, cytokines, viral load, lymphadenopathy); increased lymphoma risk and other KSHV/HHV8-associated diseases.",
+      "Historically overall survival was ≤ 2 years; rituximab (with liposomal doxorubicin if Kaposi sarcoma) and antiretroviral therapy in HIV-positive patients greatly improve survival and lower lymphoma risk."
+    ]
+  },
+  "alps": {
+    "clinical": [
+      "WHO definition: inborn or acquired error of immunity (germline or somatic defects in FAS-mediated apoptosis) with lymphadenopathy, hepatosplenomegaly, autoimmune cytopenias, increased lymphoma risk and accumulation of αβ CD4/CD8 double-negative T (DNT) cells. Not recommended: Canale–Smith syndrome.",
+      "Subtypes: ALPS-FAS (germline, homozygous or heterozygous), ALPS-sFAS (somatic), other FAS-pathway germline (FASLG, CASP10, CASP8, FADD), ALPS-U (unknown).",
+      "Lymph nodes and spleen; less often extranodal sites including bone marrow. ALPS-FAS is diagnosed in early childhood; ALPS-sFAS across a broad age range. High risk of sepsis after splenectomy; IgG4-RD may coexist; PET features overlap with lymphoma.",
+      "FAS mutations account for 85% of cases (87% of these germline). Pathogenesis: failure of lymphocyte apoptosis with persistence of CD38+, CD45RA+, IL-10+ T-cell populations; failed FAS-dependent T-cell surveillance and FAS-deficient germinal center B cells may predispose to lymphoma.",
+      "Gross: enlarged, homogeneous nodes and spleen; sample firm, fleshy or necrotic areas to exclude lymphoma."
+    ],
+    "histology": [
+      "Rosai–Dorfman disease is found in about a quarter of ALPS lymph nodes. Similar infiltrates occur in spleen and bone marrow."
+    ],
+    "ihc": [
+      "DNT cells: CD45RA+, CD45RO−, positive for cytotoxic markers (perforin, TIA1, CD57)."
+    ],
+    "molecular": [
+      "Evaluate germline and/or somatic FAS-pathway alterations, including FAS, FASLG, CASP8, FADD, and CASP10.",
+      "DNT cells may show a restricted TCRVβ repertoire; restricted repertoire alone should not be mistaken for lymphoma clonality.",
+      "WHO: assess germline and acquired mutations per diagnostic guidelines. Similar FAS death-domain mutations also occur in lymphoma. DNT cells have a restricted TCRVβ repertoire, raising the risk of false-positive T-cell clonality."
+    ],
+    "criteria": [
+      "Document chronic, noninfectious lymphadenopathy and/or splenomegaly for more than six months.",
+      "Peripheral-blood flow cytometry must show αβ double-negative T cells exceeding 1.5% of total lymphocytes or 2.5% of CD3-positive lymphocytes.",
+      "Demonstrate a pathogenic defect in FAS-mediated apoptosis, commonly involving FAS; other genes include FASLG, CASP8, FADD, and CASP10.",
+      "Assess autoimmune cytopenias, polyclonal hypergammaglobulinemia, family history, vitamin B12, soluble FAS ligand, and IL-10 as supportive findings.",
+      "Do not substitute lymph-node DNT-cell expansion for the required peripheral-blood flow-cytometric assessment.",
+      "WHO essential: > 6 months of benign, non-infectious adenopathy and/or splenomegaly; peripheral blood flow cytometry with normal or increased lymphocytes and αβ DNT cells > 1.5% of total or > 2.5% of CD3+ lymphocytes; FAS, FASLG, CASP8, FADD or CASP10 mutation.",
+      "WHO desirable: probable diagnosis when typical lymph node findings are present (node DNT expansion does not substitute for blood flow); elevated vitamin B12, serum FASL and IL-10; autoimmune cytopenias with polyclonal hypergammaglobulinemia; compatible family history."
+    ],
+    "differential": [
+      "RAS-associated leukoproliferative disease: overlapping immune dysregulation phenotype; distinguish by the underlying RAS-pathway defect and clinical/genetic criteria.",
+      "iMCD/UCD: Castleman-like histology may overlap, but ALPS is defined by chronic immune dysregulation and expanded peripheral αβ DNT cells.",
+      "Lymphoma: destructive atypical clonal population and disease-specific phenotype/genetics; ALPS carries increased lymphoma risk, so a new focal or progressive lesion requires evaluation.",
+      "IgG4-related disease and Rosai-Dorfman disease may coexist with ALPS rather than simply mimic it.",
+      "WHO differential: RAS-associated leukoproliferative disease, UCD (mixed/plasmacytic) and iMCD, IgG4-related disease, Rosai–Dorfman disease, lymphoma. IgG4-RD and RDD can coexist with ALPS; KSHV/HHV8-negative MCD is definitionally excluded in ALPS.",
+      "ALPS may mimic T-cell lymphoma (high proliferation index, unusual phenotype, extranodal and marrow involvement); bone marrow benign lymphoproliferation must not be overinterpreted as lymphoma. Many ALPS-like primary immune regulation disorders share the phenotype."
+    ],
+    "prognosis": [
+      "Increased risk of B-cell lymphomas (classic Hodgkin, NLPHL, DLBCL, Burkitt, follicular) and, rarely, T-cell lymphoma and histiocytic sarcoma."
+    ]
+  },
+  "it-lbp": {
+    "clinical": [
+      "WHO definition: extrathymic non-clonal expansion of T lymphoblasts, alone or with other disorders such as Castleman disease.",
+      "Sites: mandibular, cervical, supraclavicular, abdominal, retroperitoneal or oropharyngeal nodes and upper aerodigestive tract lymphoid tissue; not in bone marrow. Reported with myasthenia gravis, Castleman disease, hepatocellular carcinoma, FDC sarcoma, nodal TFH-cell lymphoma (angioimmunoblastic type) and acinic cell carcinoma.",
+      "Often isolated lymphadenopathy or a mass in a healthy individual; may persist for years or resolve; diffuse lymphadenopathy is described. More frequent with paraneoplastic autoimmune multiorgan syndrome in FDC sarcoma.",
+      "Reported with increasing frequency; slight male predominance; fourth or fifth decade, pediatric cases reported.",
+      "Etiology unknown. Hypotheses: thymic T lymphoblasts homing to extrathymic sites, or an altered cytokine milieu (IL-6, IL-7) stimulating rare TdT+ T cells (small numbers of TdT+ T cells are normal in reactive lymphoid tissue).",
+      "Gross: frequently a firm, pink-tan, fleshy mass; necrosis reported with hepatocellular carcinoma."
+    ],
+    "histology": [
+      "Mitoses are frequent. With carcinoma, lymphoblasts are interspersed or clustered between malignant epithelial cells."
+    ],
+    "ihc": [
+      "Immature thymocyte phenotype (CD3+, TdT+); most CD4/CD8 double-positive, double-negative cases occur. CD34 frequently negative; CD33 rarely positive. LMO2 negative (positive in most T-lymphoblastic leukemia). Cytokeratin negative, unlike ectopic thymic epithelium."
+    ],
+    "molecular": [
+      "TR gene-rearrangement studies show a polyclonal population; a clonal TR rearrangement supports T-lymphoblastic neoplasia in the appropriate context.",
+      "WHO: TR gene rearrangement testing shows a polyclonal population."
+    ],
+    "criteria": [
+      "Identify confluent clusters or sheets of TdT-positive T cells without cytologic atypia or tissue destruction.",
+      "Demonstrate a developmentally appropriate immature thymocyte phenotype, most often CD4/CD8 double positive.",
+      "Establish an indolent clinical course and absence of clinical evidence for precursor T-cell neoplasia.",
+      "Show polyclonal TR gene rearrangements; bone marrow involvement is generally absent.",
+      "Distinguish from T-lymphoblastic leukemia/lymphoma before considering treatment.",
+      "WHO essential: clinically indolent disease; no evidence of precursor T-cell neoplasia; confluent TdT+ T cells without atypia or tissue destruction; normal precursor thymocyte phenotype (usually cortical, CD4+/CD8+); no clonal TR rearrangement. Desirable: no bone marrow involvement."
+    ],
+    "differential": [
+      "T-lymphoblastic leukemia/lymphoma: cytologic atypia, aberrant antigen expression (e.g., CD34, CD33, or CD79a), loss of normal T-cell markers, clonal TR rearrangement, and often marrow involvement or rapid progression.",
+      "Ectopic thymic tissue: contains thymic epithelial cells highlighted by cytokeratin; iT-LBP lymphoblasts are cytokeratin negative.",
+      "Reactive thymocyte-like T cells: assess whether there are organized confluent aggregates and whether the clinical setting supports a persistent proliferation.",
+      "WHO differential: T-lymphoblastic leukemia shows atypia, aberrant antigens (CD34, CD33, CD79a) or loss of T-cell markers, clonal TR and rapid progression, often with marrow involvement."
+    ],
+    "prognosis": [
+      "Indolent; needs no specific treatment. It must be distinguished from T-lymphoblastic leukemia to avoid unnecessary aggressive therapy."
+    ]
+  },
+  "kikuchi-lymphadenitis": {
+    "clinical": [
+      "Young adults, median age approximately 23–30 years, with female predominance; pediatric cases more often affect boys.",
+      "Usually unilateral cervical lymphadenopathy with fever, fatigue, weight loss, rash, or arthralgia.",
+      "WHO definition: self-limiting disorder with paracortical immunoblast proliferation, histiocytes with characteristic nuclear features, and apoptosis or necrosis with abundant nuclear debris. Acceptable terms: histiocytic necrotizing lymphadenitis; Kikuchi disease; Kikuchi lymphadenitis.",
+      "Acute or subacute, mostly unilateral cervical lymphadenopathy; fever (may be prolonged), asthenia, weight loss, rash, arthromyalgia. Rare concurrent skin lesions.",
+      "Anemia (55%), leukopenia (9–58%); ESR (32–56%), LDH (32–81%) and aminotransferases (24–27%) may be elevated.",
+      "Rare associations: systemic lupus erythematosus, Graves disease, meningoencephalitis, myocarditis, hemophagocytic lymphohistiocytosis. High FDG uptake on PET-CT can mimic lymphoma.",
+      "Young adults (median age 23–30 years), female predominance (boys more often in children); high prevalence in Asian populations (HLA-DPA1 and HLA-DPB1 alleles) but seen in all ethnicities.",
+      "Etiology unclear; infection and autoimmunity are postulated triggers; a causal role for EBV, parvovirus B19 or human herpesviruses has not been shown.",
+      "Pathogenesis: exuberant T cell-mediated response; CD8+ cytotoxic T cells induce apoptosis via FAS and perforin; plasmacytoid dendritic cells produce type I interferon; interferon-γ, IL-6 and IL-18 are elevated. An IgD+/CD38+ small B-cell population is seen in KFD and SLE."
+    ],
+    "histology": [
+      "Paracortical lesions are non-expansile, circumscribed, pale, and sometimes wedge-shaped.",
+      "Proliferative phase: abundant karyorrhectic debris with crescentic or twisted histiocytes, immunoblasts, and plasmacytoid dendritic cells.",
+      "Necrotizing phase: discrete or confluent coagulative necrosis among the cellular infiltrate and nuclear debris.",
+      "Xanthomatous phase: foamy macrophages become prominent.",
+      "Neutrophils and eosinophils are absent or strikingly inconspicuous; plasma cells are scarce.",
+      "Circumscribed, non-expansile, sometimes wedge-shaped, pale paracortical karyorrhectic foci; three phases: proliferative, necrotizing (coagulative necrosis), xanthomatous (foamy macrophages).",
+      "Granulocytes and eosinophils are notably absent; plasma cells scarce. Abundant immunoblasts with irregular nuclear folds may mimic lymphoma."
+    ],
+    "ihc": [
+      "Histiocytes express CD68, CD163, CD4, and characteristically myeloperoxidase.",
+      "Plasmacytoid dendritic cells express CD123, TCL1, TCF4, CD4, and CD68 and often cluster around necrotic foci.",
+      "The lymphoid component is predominantly CD8-positive cytotoxic T cells; CD30 may be expressed.",
+      "Partial or complete loss of CD2, CD5, or CD7 may occur and is not by itself evidence of T-cell lymphoma.",
+      "Histiocytes: CD68+, CD163+, CD4+ and characteristically myeloperoxidase (MPO)+.",
+      "Plasmacytoid dendritic cells: CD123+, TCL1+, TCF4+, CD4+, CD68+; cluster around proliferative or necrotic areas; characteristic but not specific.",
+      "Lymphocytes: mostly CD8+ cytotoxic T cells, may express CD30; majority TCRβ+, minority TCRγ+.",
+      "Partial or complete loss of CD2, CD5 or CD7 is not uncommon and may lead to misdiagnosis as T-cell lymphoma."
+    ],
+    "molecular": [
+      "TR gene rearrangements are usually polyclonal; occasional monoclonal or oligoclonal results have been reported and must be interpreted cautiously.",
+      "WHO: uncommonly, monoclonal or oligoclonal TR gene rearrangements are found; do not overdiagnose T-cell lymphoma.",
+      "Cytology: karyorrhectic debris, phagocytic histiocytes with crescentic nuclei and pDCs."
+    ],
+    "criteria": [
+      "Identify circumscribed paracortical foci of karyorrhexis, apoptosis, and variable necrosis.",
+      "Recognize a mixed population of crescentic histiocytes, plasmacytoid dendritic cells, immunoblasts, and predominantly CD8-positive T cells.",
+      "Granulocytes are notably absent and plasma cells are sparse.",
+      "Exclude infection, lymphoma, and autoimmune disease—particularly systemic lupus erythematosus—using clinical and ancillary findings.",
+      "Do not overcall T-cell lymphoma based solely on partial loss of CD5/CD7 or an occasional oligoclonal T-cell receptor rearrangement.",
+      "WHO essential: lymphadenopathy; discrete paracortical karyorrhectic foci with histiocytes, pDCs and immunoblasts; no granulocytes and few plasma cells; exclusion of mimics (relevant infections, lymphomas, autoimmune diseases).",
+      "WHO desirable: histiocytes with crescentic nuclei and phagocytosed debris."
+    ],
+    "differential": [
+      "Lupus lymphadenitis: hematoxylin bodies, plasma cells, vascular changes, and clinical/serologic lupus support; correlate with ANA and other studies.",
+      "Infectious lymphadenitis: neutrophils, granulomas, organisms, or pathogen-specific studies may identify infection.",
+      "Peripheral T-cell lymphoma: atypical destructive T-cell population, aberrant phenotype, and convincing clonality favor lymphoma.",
+      "Hodgkin lymphoma: diagnostic HRS cells and characteristic microenvironment; KFD instead shows karyorrhexis with crescentic histiocytes and no granulocytes."
+    ],
+    "prognosis": [
+      "Resolves spontaneously in most patients; 3–21% recur. Rare deaths from pulmonary hemorrhage, hemophagocytic syndrome or heart failure.",
+      "Recurrent disease involves multiple nodal sites (73%) and is associated with autoimmune disease (32%)."
+    ]
+  }
+};
+
+/** Diagnostic orientation table: clue, consider, key discriminator, entity id to link. */
+export const orientation: [string, string, string, string][] = [
+  [
+    "Polymorphous B-cell-rich infiltrate; reactive follicles or immunoblasts",
+    "Reactive B-cell-rich proliferation",
+    "Preserved maturation/polarization, polytypic cells, pathogen or immune trigger",
+    "reactive-b-cell-rich"
+  ],
+  [
+    "Multiorgan mass lesions with lymphoplasmacytic inflammation and fibrosis",
+    "IgG4-related disease",
+    "Storiform fibrosis, obliterative phlebitis, increased IgG4+ plasma cells and IgG4:IgG ratio",
+    "igg4-related-disease"
+  ],
+  [
+    "Single nodal station with lollipop follicles / onion-skin mantle zones",
+    "Unicentric Castleman disease",
+    "Hyaline-vascular follicles and vascular/fibrotic stroma",
+    "unicentric-castleman"
+  ],
+  [
+    "Multistation nodes plus systemic inflammation, edema, cytopenias",
+    "iMCD or HHV8-MCD",
+    "LANA separates HHV8-MCD from iMCD; clinical/lab criteria establish iMCD",
+    "idiopathic-mcd"
+  ],
+  [
+    "Young adult with tender cervical nodes and paracortical necrosis",
+    "Kikuchi-Fujimoto disease",
+    "Karyorrhexis, crescentic MPO+ histiocytes, pDCs; absence of neutrophils",
+    "kikuchi-lymphadenitis"
+  ],
+  [
+    "Chronic adenopathy, splenomegaly, autoimmune cytopenias",
+    "ALPS",
+    "Peripheral blood αβ double-negative T cells and FAS-pathway defect",
+    "alps"
+  ],
+  [
+    "TdT+ T-cell clusters in a bland node or around another tumor",
+    "Indolent T-lymphoblastic proliferation",
+    "Maturely patterned thymocyte phenotype, polyclonal TR, indolent course",
+    "it-lbp"
+  ]
+];
+
+export const corePrinciple =
+  "Architectural distortion, high Ki-67, immunoblasts, or limited antigen loss do not independently establish lymphoma. Confirm whether the atypical cells are truly neoplastic and whether the clinical distribution fits the proposed entity.";
