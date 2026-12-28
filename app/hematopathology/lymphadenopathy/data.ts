@@ -13,7 +13,6 @@ export type Entity = {
   causes: string[];
   histology: string[];
   ihc: string[];
-  figure?: { file: string; alt: string; caption: string };
 };
 
 export const patterns: Pattern[] = [
@@ -69,11 +68,6 @@ export const entities: Entity[] = [
       "Molecular: low-level t(14;18) can be found by PCR; not a significant problem with assays of 1 in 10⁴ sensitivity or less.",
       "Prominent monocytoid B cells: light-chain restriction in paraffin sections or Ig PCR separates lymphoma.",
     ],
-    figure: {
-      file: "follicular-hyperplasia.svg",
-      alt: "Cartoon of a reactive follicle with mantle zone, light zone, dark zone and tingible body macrophages",
-      caption: "Polarized reactive germinal center (cartoon, after Figs. 9-1 to 9-3).",
-    },
   },
   {
     id: "ra-lymphadenopathy",
@@ -121,6 +115,31 @@ export const entities: Entity[] = [
     ],
   },
   {
+    id: "hiv-lymphadenitis",
+    name: "HIV lymphadenitis",
+    pattern: "follicular",
+    clue: "Florid follicular hyperplasia with follicle lysis, monocytoid B cells and plasma cells early; follicular atrophy and vascular proliferation late.",
+    mimic: "Follicular lymphoma, Castleman disease, Kaposi sarcoma",
+    causes: [
+      "Lymphadenopathy is common in HIV infection and may be the presenting sign.",
+      "Three stages: follicular hyperplasia, follicular involution, lymphocyte depletion.",
+      "Early disease: follicular hyperplasia, follicular lysis, monocytoid B cells.",
+      "Late disease: follicular atrophy, vascular proliferation, plasma cell proliferation in the medullary cords."
+    ],
+    histology: [
+      "Florid follicular hyperplasia; follicles coalesce and show lysis.",
+      "Interfollicular plasma cells, monocytoid B cells and immunoblasts.",
+      "Warthin–Finkeldey giant cells may be present.",
+      "Late stage: depleted, atrophic follicles; numerous small mature vessels with no slit-like lumens."
+    ],
+    ihc: [
+      "Germinal centers behave as in ordinary follicular hyperplasia (BCL2−, CD10+, BCL6+).",
+      "Late vascular proliferation: endothelial cells lack atypia and mitoses; HHV8 negative.",
+      "Exclude Kaposi sarcoma (HHV8/LANA+) and bacillary angiomatosis (Warthin–Starry+) when vessels are prominent.",
+      "Look for opportunistic infection (mycobacteria, fungi, Toxoplasma) with special stains."
+    ],
+  },
+  {
     id: "hyaline-vascular-castleman",
     name: "Hyaline vascular Castleman disease (HVCD)",
     pattern: "follicular",
@@ -149,11 +168,6 @@ export const entities: Entity[] = [
       "Plasma cells polytypic; in multicentric plasma cell disease monotypic (usually λ) cells may occur.",
       "Mimics: mantle cell lymphoma is cyclin D1+ and CD5+; AITL shows CD10+/PD-1+ T cells outside germinal centers and EBER+ immunoblasts.",
     ],
-    figure: {
-      file: "castleman-hyaline-vascular.svg",
-      alt: "Cartoon of a Castleman follicle with onion-skin mantle and a vessel entering the regressed germinal center",
-      caption: "Onion-skin mantle and “lollipop” vessel (cartoon, after Fig. 9-8).",
-    },
   },
   {
     id: "ptgc",
@@ -179,11 +193,6 @@ export const entities: Entity[] = [
       "NLPHL has CD20+ LP (“popcorn”) cells rosetted by PD-1+ T cells, ragged “moth-eaten” nodules and epithelioid histiocytes inside nodules. PTGC lacks these.",
       "Submit the entire node when PTGC is florid, to exclude NLPHL.",
     ],
-    figure: {
-      file: "ptgc.svg",
-      alt: "Cartoon of progressive transformation of germinal centers: one large nodule of small lymphocytes next to reactive follicles",
-      caption: "Large PTGC nodule beside ordinary follicles (cartoon, after Fig. 9-9).",
-    },
   },
   {
     id: "mantle-zone-hyperplasia",
@@ -205,11 +214,6 @@ export const entities: Entity[] = [
       "CD5, CD43, cyclin D1 and Ig light chains help exclude mantle cell and marginal zone lymphoma.",
       "Rarely, gene rearrangement analysis is needed.",
     ],
-    figure: {
-      file: "mantle-zone-hyperplasia.svg",
-      alt: "Cartoon of mantle zone hyperplasia: follicles with thick mantle zones and tiny germinal centers",
-      caption: "Thick mantles, tiny germinal centers (cartoon, after Fig. 9-10).",
-    },
   },
 
   /* --------------------------------------------------------------------- sinus */
@@ -235,11 +239,35 @@ export const entities: Entity[] = [
       "Use markers for the suspected tumor (melanoma, carcinoma, mesothelioma, ALCL) as needed.",
       "Massive sinus histiocytosis (Rosai–Dorfman): large histiocytes with nucleoli and emperipolesis, strongly S-100+. Ordinary SH and HPS are S-100− or weak.",
     ],
-    figure: {
-      file: "sinus-histiocytosis.svg",
-      alt: "Cartoon of sinus histiocytosis: subcapsular and trabecular sinuses filled with bland histiocytes",
-      caption: "Sinuses packed with bland histiocytes (cartoon, after Fig. 9-11).",
-    },
+  },
+  {
+    id: "rosai-dorfman",
+    name: "Rosai–Dorfman disease (sinus histiocytosis with massive lymphadenopathy)",
+    pattern: "sinus",
+    clue: "Dilated sinuses packed with large pale histiocytes showing emperipolesis; thick fibrotic capsule; S100+, CD1a−.",
+    mimic: "Reactive sinus histiocytosis, Langerhans cell histiocytosis, hemophagocytic syndrome, metastatic carcinoma or melanoma",
+    causes: [
+      "Mostly young patients, slight male predominance; more frequent in people of African descent.",
+      "Painless, massive bilateral cervical lymphadenopathy (about 90% have cervical nodes); fever, leukocytosis, polyclonal gammopathy.",
+      "Extranodal disease in 25–40% (bone, soft tissue, skin, nasal cavity).",
+      "Usually self-limited; some patients have a protracted course; deaths (5–10%) relate to organ involvement or immune abnormalities.",
+      "Rare associations: ALPS, H syndrome, coexisting LCH."
+    ],
+    histology: [
+      "Early: marked sinus expansion with preserved architecture. Capsule often thick and fibrotic.",
+      "Sinuses contain lymphocytes, many plasma cells and large histiocytes.",
+      "Histiocytes: large; round nuclei with vesicular chromatin and one to several nucleoli; abundant pale or pink, sometimes foamy, cytoplasm.",
+      "Emperipolesis: intact lymphocytes, plasma cells or neutrophils inside cytoplasmic vacuoles.",
+      "Extranodal lesions look the same."
+    ],
+    ihc: [
+      "S100+, CD68+, CD163+; CD1a usually negative (may be focal), langerin negative.",
+      "CD21, CD23 and CD35 negative.",
+      "CD30 usually negative, but focal positivity can occur.",
+      "Many IgG4+ plasma cells may be present.",
+      "Polyclonal; no clonal Ig or TCR rearrangement.",
+      "DDX reactive sinus histiocytosis: smaller histiocytes, rare emperipolesis, S100−. DDX LCH: smaller cells, grooves, eosinophils, CD1a+/langerin+."
+    ],
   },
   {
     id: "histiocytic-specific-cause",
@@ -380,11 +408,6 @@ export const entities: Entity[] = [
       "Granulomas contain predominantly CD4+ T cells.",
       "Cultures and special stains (acid-fast, fungal) must exclude infection first.",
     ],
-    figure: {
-      file: "epithelioid-granuloma.svg",
-      alt: "Cartoon of a non-necrotizing epithelioid granuloma with a multinucleated giant cell",
-      caption: "Well-formed granuloma without necrosis (cartoon, after Fig. 9-17).",
-    },
   },
   {
     id: "necrotizing-granuloma",
@@ -433,11 +456,6 @@ export const entities: Entity[] = [
       "PCR on fixed tissue has detected the organism; culture rarely succeeds.",
       "Serology (acute and convalescent) helps confirm.",
     ],
-    figure: {
-      file: "suppurative-granuloma.svg",
-      alt: "Cartoon of a suppurative granuloma with central neutrophils and palisading histiocytes",
-      caption: "Suppurative granuloma (cartoon, after Fig. 9-18).",
-    },
   },
   {
     id: "kimura-disease",
@@ -534,11 +552,6 @@ export const entities: Entity[] = [
       "B cells are rare; no clonal B- or T-cell receptor gene rearrangement.",
       "Test for SLE serology whenever Kikuchi is diagnosed.",
     ],
-    figure: {
-      file: "kikuchi-necrosis.svg",
-      alt: "Cartoon of Kikuchi lymphadenitis: patch of necrosis with nuclear debris surrounded by histiocytes and immunoblasts",
-      caption: "Necrosis with nuclear debris and crescentic histiocytes (cartoon, after Fig. 9-22).",
-    },
   },
   {
     id: "kawasaki-disease",
@@ -704,6 +717,29 @@ export const entities: Entity[] = [
       "The bone marrow may also be involved.",
     ],
   },
+  {
+    id: "mac-lymphadenitis",
+    name: "Mycobacterium avium complex (MAC) lymphadenitis",
+    pattern: "diffuse",
+    clue: "Nodal architecture effaced by sheets of foamy histiocytes packed with acid-fast bacilli; few or no granulomas, no necrosis.",
+    mimic: "Whipple disease, Gaucher disease, tuberculosis, histiocytic neoplasms",
+    causes: [
+      "Mainly HIV-positive patients; usually disseminated.",
+      "MAC causes more than 95% of disseminated mycobacterial disease in AIDS; most cases have CD4 below 50/µL.",
+      "Fever, night sweats, weight loss, fatigue, diarrhea, abdominal pain and lymphadenopathy."
+    ],
+    histology: [
+      "Architecture effaced by sheets of histiocytes with abundant foamy cytoplasm and small nuclei.",
+      "No pleomorphism, mitoses or necrosis; reactive lymphocytes are decreased.",
+      "Usually no granulomas, necrosis, calcification or fibrosis; occasional acute suppurative inflammation.",
+      "Rare spindle cell variant (mycobacterial spindle cell pseudotumor) with fascicles or storiform pattern."
+    ],
+    ihc: [
+      "Touch imprints: negative images of mycobacteria in the cytoplasm and background.",
+      "AFB stain: abundant acid-fast bacilli within histiocytes. Whipple disease organisms are PAS+ but not acid-fast.",
+      "DDX tuberculosis: large granulomas with central caseation, epithelioid cells, Langhans giant cells; few AFB in the necrosis."
+    ],
+  },
 ];
 
 export const pearls = [
@@ -712,4 +748,618 @@ export const pearls = [
   "Use immunostains as a panel chosen from the H&E appearance.",
   "Judge atypical cells by “the company they keep”; Reed–Sternberg-like cells occur in reactive conditions, especially infectious mononucleosis.",
   "Limited clonal B- or T-cell populations can appear by PCR in reactive hyperplasia; interpret them with the clinical and histologic findings.",
+  "Reactive germinal centers are BCL2−, CD10+, BCL6+ with high Ki-67 and polarization; strong BCL2, monotony and loss of polarity favor follicular lymphoma.",
+  "Reactive mantle cells are CD5−/cyclin D1−; check cyclin D1 when mantles are thickened or atypical.",
+  "Thick lymph node capsule: think syphilis, Rosai–Dorfman disease and nodular sclerosis Hodgkin lymphoma.",
+  "Necrosis with no neutrophils suggests Kikuchi lymphadenitis; suppurative granulomas suggest cat scratch disease, LGV or Yersinia; sheets of foamy histiocytes in HIV suggest MAC.",
+  "Never diagnose large B-cell lymphoma in the tonsil of a young adult without considering infectious mononucleosis.",
+];
+
+export type Figure = { file: string; alt: string; caption: string; credit: string };
+
+export type NormalSection = {
+  id: string;
+  title: string;
+  glance: string;
+  points: string[];
+  figures: Figure[];
+};
+
+/** Normal lymph node (Pan lecture, Yale). */
+export const normalNode: NormalSection[] = [
+  {
+    "id": "normal-architecture",
+    "title": "Architecture, capsule and sinuses",
+    "glance": "Three compartments: B-cell cortex (follicles), T-cell paracortex, medulla (cords and sinuses); thin capsule.",
+    "points": [
+      "Three-dimensional, dynamic organ; usually under 1 cm, ovoid or bean-shaped, encapsulated; about 450 nodes in the body.",
+      "Cortex: lymphoid follicles (mostly B cells). Paracortex (T zone): moth-eaten look at low power, mixed cells, mostly T cells. Medulla: cords and sinuses.",
+      "Sinuses: subcapsular, cortical and medullary.",
+      "Capsule is normally thin and fibrous. Capsular, extracapsular and subcapsular spaces may contain benign inclusions: nodal nevi (no atypia), benign glandular inclusions (axillary nodes), endometriosis or endosalpingiosis (mesenteric nodes); also metastases.",
+      "A markedly thickened capsule is a diagnostic clue: syphilitic lymphadenitis, Rosai–Dorfman disease, nodular sclerosis classic Hodgkin lymphoma."
+    ],
+    "figures": [
+      {
+        "file": "nm-architecture.jpg",
+        "alt": "Labeled low-power view of a normal lymph node",
+        "caption": "Normal lymph node: capsule, cortex (follicles, B cells), paracortex (T cells) and medulla (cords and sinuses).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 4. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-zones.jpg",
+        "alt": "Secondary follicle and paracortex",
+        "caption": "Secondary follicle (mantle zone outside, germinal center inside) and paracortex (T zone) with its moth-eaten look at low power.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 4. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-sinuses.jpg",
+        "alt": "Subcapsular, cortical and medullary sinuses",
+        "caption": "Sinuses: A, subcapsular; B, cortical; C, medullary.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 5. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-capsule.jpg",
+        "alt": "Thin fibrous capsule of a normal lymph node",
+        "caption": "Thin, fibrous capsule of a normal node.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 6. Image from the lecturer’s own collection per the lecture disclosure."
+      }
+    ]
+  },
+  {
+    "id": "normal-follicles",
+    "title": "Lymphoid follicles and mantle zone",
+    "glance": "Primary follicle: small, IgD+, BCL2 moderate, CD10−/BCL6−. Secondary follicle: germinal center plus mantle zone.",
+    "points": [
+      "Primary follicle: well-defined aggregate of small mature B cells; IgD+, IgM+; BCL2 moderate; scant FDC network; CD10−, BCL6−. Much smaller than a transformed follicle.",
+      "Secondary follicle: mantle zone (outer, often thicker toward the capsule), light zone and dark zone.",
+      "Mantle zone: small, monotonous B cells with slightly irregular nuclei, condensed chromatin and minimal cytoplasm; CD19, CD20, CD79a, PAX5, IgD, IgM positive; BCL2 moderate; CD5 and cyclin D1 negative; no t(11;14).",
+      "Mantle cells with slight atypia (larger, more irregular nuclei, more cytoplasm) can be reactive; cyclin D1 IHC settles the question.",
+      "Neoplastic follicles are larger, more solid, mostly centrocytes, strongly BCL2+, CD10+/BCL6+, IgD−, CD21/CD23+, and usually lack mantles."
+    ],
+    "figures": [
+      {
+        "file": "nm-follicle.jpg",
+        "alt": "Secondary follicle with mantle zone, light zone and dark zone",
+        "caption": "Secondary follicle: mantle zone, light zone (centrocytes, macrophages, FDCs, T cells) and dark zone (centroblasts).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 10. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-primary.jpg",
+        "alt": "Primary follicle compared with a neoplastic follicle",
+        "caption": "Primary follicle (small; IgD+, BCL2 moderate, CD10−/BCL6−, scant FDC network) compared with a neoplastic follicle.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 10. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-mantle.jpg",
+        "alt": "Mantle zone and germinal center",
+        "caption": "Mantle zone (small, monotonous B cells) and germinal center at high power.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 11. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-mantle-ihc.jpg",
+        "alt": "BCL2 and IgD staining of a secondary follicle",
+        "caption": "BCL2 (negative in germinal center B cells; moderate in mantle cells and T cells) and IgD (positive in mantle cells).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 12. Image from the lecturer’s own collection per the lecture disclosure."
+      }
+    ]
+  },
+  {
+    "id": "normal-germinal",
+    "title": "Germinal center cells and immunophenotype",
+    "glance": "Polarized: dark zone centroblasts, light zone centrocytes, FDCs, T cells, tingible-body macrophages.",
+    "points": [
+      "Centroblasts (dark zone): medium to large, round nuclei, thick nuclear membrane, several peripheral nucleoli, thin basophilic cytoplasm.",
+      "Centrocytes (light zone, the major population): small to medium, irregular, convoluted or folded nuclei, fine chromatin, inconspicuous nucleoli.",
+      "Germinal center T cells: scattered, mostly light zone, CD4+ helper cells; CD57, CXCL13, PD1, BCL6 and CD10 positive; BCL2 moderate.",
+      "Follicular dendritic cells: mesenchymal origin, form the 3-D meshwork; CD21, CD23, CD35, clusterin, fascin, D2-40 positive; S100 negative.",
+      "Tingible-body macrophages: round or oval nucleus, open chromatin, abundant cytoplasm with nuclear debris.",
+      "Germinal center B cells: CD20+, PAX5+, BCL6+ (nuclear), CD10+ (membranous), BCL2−, Ki-67 high. Never use PAX5 as the only B-lineage marker.",
+      "Over- or loss of CD10 in germinal centers, strong BCL2, or scattered bright BCL2+ cells point to follicular lymphoma or in situ follicular neoplasia."
+    ],
+    "figures": [
+      {
+        "file": "nm-gc-cells.jpg",
+        "alt": "Centroblasts and immunoblasts",
+        "caption": "Centroblasts (germinal center, dark zone) compared with immunoblasts (mostly paracortex).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 19. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-gc-ihc.jpg",
+        "alt": "BCL6, CD10 and CD21/CD23 staining of a reactive germinal center",
+        "caption": "Germinal center immunophenotype: BCL6 (nuclear), CD10 (membranous) and CD21/CD23 (FDC meshwork).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout pp. 24 and 32. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-gc-t.jpg",
+        "alt": "CD3, PD1 and CD57 staining of a reactive follicle",
+        "caption": "T cells: CD3 (mostly paracortex), PD1 and CD57 (germinal center T cells).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout pp. 28 and 29. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-fdc-tbm.jpg",
+        "alt": "Follicular dendritic cell, tingible-body macrophage and endothelial cell in a germinal center",
+        "caption": "Germinal center, 60×: A, follicular dendritic cell; B, tingible-body macrophage; C, endothelial cell.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 31. Image from the lecturer’s own collection per the lecture disclosure."
+      }
+    ]
+  },
+  {
+    "id": "normal-paracortex",
+    "title": "Paracortex: T zone, HEVs and dendritic cells",
+    "glance": "Mostly small T cells; HEVs; scattered immunoblasts, histiocytes and dendritic-cell subsets.",
+    "points": [
+      "Cells: mostly T cells with scattered B cells; reactive monocytoid B cells; transformed lymphocytes and immunoblasts; plasma cells; macrophages; Langerhans cells; interdigitating, plasmacytoid and fibroblastic reticular cells; eosinophils and neutrophils.",
+      "High endothelial venules (HEV): plump endothelial cells with round or ovoid nuclei and a small central nucleolus; where lymphocytes enter and leave the node; proliferate in Castleman disease and AITL; may mimic glands on frozen sections.",
+      "Reactive paracortical changes: expansion by small and transformed lymphocytes, immunoblastic proliferation, monocytoid B cells, plasmacytosis, Langerhans and interdigitating cell increase, plasmacytoid dendritic cell nodules, HEV proliferation.",
+      "Reactive immunoblasts: large, round vesicular nuclei with a central basophilic nucleolus, mostly B-cell origin, variable CD30; can mimic Hodgkin or large B-cell lymphoma (EBV, drug reactions). Judge by the clinical setting and the company they keep.",
+      "Reactive monocytoid B cells: patchy, perivascular, centrocyte-like cells with clear cytoplasm, BCL2 negative; marginal zone lymphoma is expansile and BCL2+.",
+      "Plasmacytoid dendritic cells: CD123+, BDCA2+, CD4+, CD68 (punctate), CD56 negative when reactive.",
+      "Langerhans cells: CD1a+, S100+, langerin+. Interdigitating cells: S100+, CD1a−, langerin−. Fibroblastic reticular cells: cytokeratin 8/18, vimentin, SMA, desmin positive."
+    ],
+    "figures": [
+      {
+        "file": "nm-hev.jpg",
+        "alt": "Paracortex of a quiescent node with a high endothelial venule",
+        "caption": "Quiescent paracortex: small reactive T lymphocytes with a high endothelial venule (HEV).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 35. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-paracortex-reactive.jpg",
+        "alt": "Paracortical T-cell hyperplasia with CD20 and CD3",
+        "caption": "Reactive paracortical T-cell hyperplasia (CD20 and CD3).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 36. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-monocytoid.jpg",
+        "alt": "Reactive monocytoid B-cell hyperplasia with CD20, CD3 and BCL2",
+        "caption": "Reactive monocytoid B-cell hyperplasia (perivascular; BCL2 negative) with CD20, CD3 and BCL2.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout pp. 42 and 43. Image from the lecturer’s own collection per the lecture disclosure."
+      },
+      {
+        "file": "nm-langerhans.jpg",
+        "alt": "Paracortical expansion with Langerhans cells and CD1a, S100 staining",
+        "caption": "Paracortical expansion with many Langerhans cells (and admixed iDCs); CD1a and S100 stains.",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 49. Image from the lecturer’s own collection per the lecture disclosure."
+      }
+    ]
+  },
+  {
+    "id": "normal-medulla",
+    "title": "Medulla and sinus histiocytes",
+    "glance": "Medullary cords and sinuses; sinus histiocytes can form sheets that mimic metastasis.",
+    "points": [
+      "Sinus histiocytes: round, oval or spindle nuclei, open chromatin, small nucleolus, abundant pink cytoplasm with indistinct borders.",
+      "Occasional hemophagocytosis or emperipolesis is not pathologic; rare nuclear grooves can resemble Langerhans cells.",
+      "Solid sheets can mimic metastatic carcinoma or melanoma. Cytokeratin, melanoma markers, CD30 and ALK help exclude tumor.",
+      "Staging nodes: incidental lymphoma is found in about 1.2% of prostate and 1.6% of breast cancer staging nodes (SLL, FL, MCL, DLBCL)."
+    ],
+    "figures": [
+      {
+        "file": "nm-sinus-histiocytes.jpg",
+        "alt": "Sinus histiocytes in solid sheets and with nuclear grooves",
+        "caption": "Sinus histiocytes: solid sheet formation (left) and occasional nuclear grooves (right).",
+        "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 55. Image from the lecturer’s own collection per the lecture disclosure."
+      }
+    ]
+  }
+];
+
+export const normalIhc: [string, string][] = [
+  [
+    "Mantle zone B cells",
+    "CD20+, PAX5+, IgD+, IgM+, BCL2 moderate+; CD5−, cyclin D1−, CD10−, BCL6−"
+  ],
+  [
+    "Germinal center B cells",
+    "CD20+, PAX5+, BCL6+, CD10+, BCL2−, Ki-67 high"
+  ],
+  [
+    "Germinal center T cells",
+    "CD3+, CD4+, PD1+, CD57+, CXCL13+, BCL6+/CD10+ (subset)"
+  ],
+  [
+    "Follicular dendritic cells",
+    "CD21+, CD23+, CD35+, clusterin+, D2-40+; S100−"
+  ],
+  [
+    "Paracortical T cells",
+    "CD3+, CD2+, CD5+, CD7+; BCL2 moderate+"
+  ],
+  [
+    "Macrophages / histiocytes",
+    "CD68+, CD163+, CD14+; S100−, CD1a−"
+  ],
+  [
+    "Langerhans cells",
+    "CD1a+, S100+, langerin+"
+  ],
+  [
+    "Interdigitating dendritic cells",
+    "S100+, CD11c+; CD1a−, CD21−, langerin−"
+  ],
+  [
+    "Plasmacytoid dendritic cells",
+    "CD123+, BDCA2+, CD4+, CD68 (punctate)+; CD56−, S100−"
+  ],
+  [
+    "Fibroblastic reticular cells",
+    "Cytokeratin 8/18+, vimentin+, SMA+, desmin+"
+  ]
+];
+
+/** Figures per entity id, in display order. */
+export const entityFigures: Record<string, Figure[]> = {
+  "follicular-hyperplasia": [
+    {
+      "file": "fh-bcl2-bcl6.jpg",
+      "alt": "BCL2 and BCL6 in a normal reactive follicle",
+      "caption": "Normal reactive follicle: BCL2 (germinal center negative) and BCL6 (germinal center positive).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 4. Original image source not stated on the slide."
+    },
+    {
+      "file": "fh-fdc-cd10.jpg",
+      "alt": "CD21/CD23 and CD10 in a normal reactive follicle",
+      "caption": "Normal reactive follicle: CD21/CD23 (FDC meshwork) and CD10 (germinal center B cells).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 5. Original image source not stated on the slide."
+    },
+    {
+      "file": "fh-early-gc.jpg",
+      "alt": "Early reactive germinal center rich in centroblasts",
+      "caption": "Early reactive germinal centers may contain mostly or abundant centroblasts. This is not lymphoma.",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 20. Image from the lecturer’s own collection per the lecture disclosure."
+    },
+    {
+      "file": "fh-florid.jpg",
+      "alt": "Florid or geographic germinal centers",
+      "caption": "Florid/geographic proliferation of germinal centers (seen in HIV, CMV and other reactive conditions).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 21. Image from the lecturer’s own collection per the lecture disclosure."
+    },
+    {
+      "file": "fh-vs-fl.jpg",
+      "alt": "CD10 and Ki-67 in reactive germinal centers compared with follicular lymphoma",
+      "caption": "CD10 and Ki-67 in reactive germinal centers (left panels) compared with follicular lymphoma (right panels).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout pp. 25 and 27. Image from the lecturer’s own collection per the lecture disclosure."
+    }
+  ],
+  "hiv-lymphadenitis": [
+    {
+      "file": "hiv-fh.jpg",
+      "alt": "Florid follicular hyperplasia in a cervical lymph node",
+      "caption": "44-year-old man, cervical lymph node: florid follicular hyperplasia with coalescent follicles (lecture case, shown with the HIV lymphadenitis slides).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 6, 7. Original image source not stated on the slide."
+    }
+  ],
+  "hyaline-vascular-castleman": [
+    {
+      "file": "hvc-low.jpg",
+      "alt": "Hyaline vascular Castleman disease at low power",
+      "caption": "37-year-old woman, mediastinal mass: numerous small follicles (lecture case, low power).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 12. Original image source not stated on the slide."
+    },
+    {
+      "file": "hvc-onion.jpg",
+      "alt": "Onion-skin mantle and penetrating vessel",
+      "caption": "Regressed germinal center with onion-skin mantle and a penetrating vessel (“lollipop”); lecture case.",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 13. Original image source not stated on the slide."
+    }
+  ],
+  "mantle-zone-hyperplasia": [
+    {
+      "file": "mzh-nm.jpg",
+      "alt": "Mantle zone hyperplasia around reactive germinal centers",
+      "caption": "Mantle zone hyperplasia: thickened mantles around reactive germinal centers; small, monotonous cells without atypia (low and high power).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 13. Image from the lecturer’s own collection per the lecture disclosure."
+    },
+    {
+      "file": "mzh-cells.jpg",
+      "alt": "Reactive mantle cells",
+      "caption": "A follicle with reactive mantle cells and mantle cells in another case (lecture comparison).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 15. Image from the lecturer’s own collection per the lecture disclosure."
+    },
+    {
+      "file": "mzh-mcl.jpg",
+      "alt": "Mantle cell lymphoma with mantle zone growth pattern",
+      "caption": "Mimic: mantle cell lymphoma with a mantle zone growth pattern (bright BCL2 and cyclin D1).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 15. Image from the lecturer’s own collection per the lecture disclosure."
+    }
+  ],
+  "ptgc": [
+    {
+      "file": "ptgc-1.jpg",
+      "alt": "Progressive transformation of germinal centers, axillary lymph node",
+      "caption": "Axillary lymph node, 4×: large, sharply demarcated nodules among follicular hyperplasia (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 34, 35. Original image source not stated on the slide."
+    },
+    {
+      "file": "ptgc-2.jpg",
+      "alt": "Progressively transformed germinal center",
+      "caption": "Large nodule composed predominantly of small lymphocytes, sharply demarcated (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 36. Original image source not stated on the slide."
+    }
+  ],
+  "sinus-histiocytosis": [
+    {
+      "file": "sh-reactive.jpg",
+      "alt": "Reactive histiocytes compared with Langerhans cell histiocytosis and Rosai-Dorfman disease",
+      "caption": "Reactive sinus histiocytes (left) compared with Langerhans cell histiocytosis (middle) and Rosai-Dorfman disease (right).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 56. Image from the lecturer’s own collection per the lecture disclosure."
+    }
+  ],
+  "rosai-dorfman": [
+    {
+      "file": "rdd-low.jpg",
+      "alt": "Rosai-Dorfman disease with thick capsule",
+      "caption": "18-year-old man, cervical lymph node: thick fibrotic capsule and pale expanded sinuses at low power (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 17. Original image source not stated on the slide."
+    },
+    {
+      "file": "rdd-hp.jpg",
+      "alt": "Rosai-Dorfman disease histiocytes with emperipolesis",
+      "caption": "Rosai-Dorfman disease: dilated sinuses with large pale histiocytes containing intact lymphocytes and plasma cells (emperipolesis); lecture case.",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 18. Original image source not stated on the slide."
+    },
+    {
+      "file": "rdd-ihc.jpg",
+      "alt": "S100, CD68 and CD1a staining in Rosai-Dorfman disease",
+      "caption": "Rosai-Dorfman disease IHC: S100+, CD68+, CD1a− (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 19. Original image source not stated on the slide."
+    },
+    {
+      "file": "rdd-weiss.jpg",
+      "alt": "Rosai-Dorfman disease, dilated sinuses and emperipolesis",
+      "caption": "Rosai-Dorfman disease: dilated sinuses with histiocytes (left) and a histiocyte with engulfed lymphocytes, emperipolesis (right).",
+      "credit": "Lawrence M. Weiss, MD (NeoGenomics), “Histiocytic and Dendritic Proliferations” lecture, slide 21, 24. Original image source not stated on the slide."
+    },
+    {
+      "file": "rdd-s100.jpg",
+      "alt": "S-100 and CD30 staining in Rosai-Dorfman disease",
+      "caption": "Rosai-Dorfman disease: S-100 (two fields) and CD30 (focal positivity can occur).",
+      "credit": "Lawrence M. Weiss, MD (NeoGenomics), “Histiocytic and Dendritic Proliferations” lecture, slide 32, 33, 34. Original image source not stated on the slide."
+    }
+  ],
+  "hemophagocytic-syndrome": [
+    {
+      "file": "hps-weiss.jpg",
+      "alt": "Hemophagocytic histiocytes with erythrophagocytosis and sinusoidal infiltrate",
+      "caption": "Hemophagocytic lymphohistiocytosis: histiocytes with erythrophagocytosis (left) and a sinusoidal infiltrate of benign-appearing histiocytes (right).",
+      "credit": "Lawrence M. Weiss, MD (NeoGenomics), “Histiocytic and Dendritic Proliferations” lecture, slide 15, 16. Original image source not stated on the slide."
+    }
+  ],
+  "histiocytic-specific-cause": [
+    {
+      "file": "hcs-storage.jpg",
+      "alt": "Gaucher cells",
+      "caption": "Storage histiocytes from the Gaucher disease slide (“wrinkled tissue paper” cytoplasm).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 76. Original image source not stated on the slide."
+    },
+    {
+      "file": "hcs-np.jpg",
+      "alt": "Niemann-Pick cells",
+      "caption": "Foamy storage histiocytes from the Niemann-Pick disease slide (one panel is an electron micrograph).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 77. Original image source not stated on the slide."
+    }
+  ],
+  "paracortical-dermatopathic": [
+    {
+      "file": "derm-1.jpg",
+      "alt": "Dermatopathic lymphadenitis with melanin-laden macrophages",
+      "caption": "51-year-old man, axillary lymph node: expanded paracortex with pale nodules (left) and melanin-laden macrophages (right); lecture case.",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 38, 39. Original image source not stated on the slide."
+    }
+  ],
+  "cat-scratch-disease": [
+    {
+      "file": "csd-1.jpg",
+      "alt": "Cat scratch disease, axillary lymph node",
+      "caption": "44-year-old woman, axillary lymph node: necrotizing stellate granulomas with surrounding follicular hyperplasia (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 45. Original image source not stated on the slide."
+    },
+    {
+      "file": "csd-ws.jpg",
+      "alt": "Warthin-Starry stain showing bacilli",
+      "caption": "Warthin-Starry stain: clusters of small black bacilli (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 46. Original image source not stated on the slide."
+    },
+    {
+      "file": "lgv.jpg",
+      "alt": "Lymphogranuloma venereum lymphadenitis",
+      "caption": "Mimic: lymphogranuloma venereum. Stellate abscess with central necrosis and palisaded histiocytes (left); macrophages with intracytoplasmic vacuoles containing organisms (right).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 50. Original image source not stated on the slide. Slide credit: “Diagnostic Pathology: Lymph Nodes and Spleen with Extranodal Lymphomas,” L. Jeffrey Medeiros MD."
+    }
+  ],
+  "kimura-disease": [
+    {
+      "file": "kimura-1.jpg",
+      "alt": "Kimura disease, cervical lymph node",
+      "caption": "11-year-old boy, cervical lymph node: follicular hyperplasia with highly vascularized germinal centers, vascular proliferation and eosinophils (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 72. Original image source not stated on the slide."
+    }
+  ],
+  "toxoplasmic-lymphadenitis": [
+    {
+      "file": "toxo-1.jpg",
+      "alt": "Toxoplasmic lymphadenitis, cervical lymph node",
+      "caption": "34-year-old man, cervical lymph node: florid follicular hyperplasia with clusters of epithelioid histiocytes (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 30. Original image source not stated on the slide."
+    },
+    {
+      "file": "toxo-ihc.jpg",
+      "alt": "Immunostain for Toxoplasma gondii",
+      "caption": "Immunostain for Toxoplasma gondii (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 32. Original image source not stated on the slide."
+    }
+  ],
+  "kikuchi-lymphadenitis": [
+    {
+      "file": "kikuchi-1.jpg",
+      "alt": "Kikuchi-Fujimoto lymphadenitis",
+      "caption": "32-year-old woman, cervical lymph node: patchy paracortical necrosis with karyorrhectic debris and histiocytes, without neutrophils (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 41. Original image source not stated on the slide."
+    },
+    {
+      "file": "kikuchi-2.jpg",
+      "alt": "Histiocytes and karyorrhectic debris in Kikuchi lymphadenitis",
+      "caption": "High power: histiocytes with bland, irregular or crescentic nuclei and abundant karyorrhectic debris (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 42. Original image source not stated on the slide."
+    }
+  ],
+  "bacillary-angiomatosis": [
+    {
+      "file": "ba-1.jpg",
+      "alt": "Bacillary angiomatosis in a cervical lymph node",
+      "caption": "Cervical lymph node from an HIV patient: vascular nodules with plump endothelial cells and interstitial granular material (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 51, 52. Original image source not stated on the slide."
+    },
+    {
+      "file": "ba-ws.jpg",
+      "alt": "Warthin-Starry stain of bacillary angiomatosis",
+      "caption": "Left, H&E of a vascular nodule; right, Warthin-Starry stain showing bacterial aggregates in the eosinophilic granular material (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 53. Original image source not stated on the slide."
+    },
+    {
+      "file": "ks-1.jpg",
+      "alt": "Nodal Kaposi sarcoma with HHV8/LANA",
+      "caption": "Differential diagnosis, nodal Kaposi sarcoma (24-year-old HIV-positive man, inguinal node): H&E 10× and 40×, and HHV8/LANA immunostain.",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 56, 57, 58. Original image source not stated on the slide."
+    }
+  ],
+  "infectious-mononucleosis": [
+    {
+      "file": "im-1.jpg",
+      "alt": "Infectious mononucleosis in a tonsil",
+      "caption": "16-year-old, tonsil: architectural distortion with interfollicular expansion and numerous immunoblasts (lecture case; H&E 2×, 20×, 60×).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 25, 26, 27. Original image source not stated on the slide."
+    },
+    {
+      "file": "im-2.jpg",
+      "alt": "Infectious mononucleosis, interfollicular area with CD30 and EBV-LMP1",
+      "caption": "21-year-old man, cervical lymph node: interfollicular area (H&E), CD30 and EBV-LMP1 immunostains (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 21 to 24. Original image source not stated on the slide."
+    },
+    {
+      "file": "im-smear.jpg",
+      "alt": "Atypical lymphocytes in peripheral blood",
+      "caption": "Peripheral blood: mild lymphocytosis with atypical (reactive CD8+ T) lymphocytes.",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 28. Original image source not stated on the slide."
+    },
+    {
+      "file": "im-immunoblasts.jpg",
+      "alt": "Scattered paracortical immunoblasts",
+      "caption": "Scattered paracortical immunoblasts (compare with Hodgkin and large B-cell lymphoma).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Normal Lymph Node” lecture (09/16/2018), handout p. 37. Image from the lecturer’s own collection per the lecture disclosure."
+    }
+  ],
+  "mac-lymphadenitis": [
+    {
+      "file": "mac-1.jpg",
+      "alt": "Mycobacterium avium complex lymphadenitis",
+      "caption": "34-year-old HIV-positive man, inguinal lymph node: sheets of foamy histiocytes (H&E 2×, 10×, 40×; lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 65, 66, 67. Original image source not stated on the slide."
+    },
+    {
+      "file": "mac-afb.jpg",
+      "alt": "Touch imprint and acid-fast stain in MAC lymphadenitis",
+      "caption": "Touch imprint (negative images of mycobacteria in histiocytes) and AFB stain showing abundant acid-fast bacilli (lecture case).",
+      "credit": "Zenggang Pan, MD, PhD (Yale University School of Medicine), “Lymph Node/Lymphoid Pathology” lecture (updated 09/28/2018), slide 64, 68. Original image source not stated on the slide."
+    }
+  ]
+};
+
+/** Additional points from the lectures (Pan; Weiss), shown after the chapter-based outline. */
+export const entityExtras: Record<string, string[]> = {
+  "follicular-hyperplasia": [
+    "Florid or geographic germinal centers (large, irregular, serpiginous; mantles preserved or attenuated) occur in HIV, CMV and other infections and can be diagnostically challenging.",
+    "Early reactive germinal centers may consist mostly of centroblasts. This is not lymphoma.",
+    "Follicular lymphoma: neoplastic follicles are more solid, mostly centrocytes, with fewer macrophages, T cells and dendritic cells, no dark and light zones, usually no mantles, strong BCL2 and often weak or absent tingible-body macrophages.",
+    "About 10% of follicular lymphomas are BCL2-negative; this is due to BCL2 mutation (a different antibody may help) or absent t(14;18).",
+    "Scattered bright BCL2+ cells in an otherwise benign-looking germinal center suggest in situ follicular neoplasia."
+  ],
+  "hyaline-vascular-castleman": [
+    "Typical age about 30 years; mostly mediastinal, asymptomatic; excellent prognosis and curative resection. Associated with follicular dendritic cell sarcoma.",
+    "Localized plasma cell type: wide age range, M=F, mostly abdominal nodes; amyloidosis and renal insufficiency association; follicles hyperplastic, normal or atrophic; marked interfollicular plasmacytosis, sometimes with plasmacytoid immunoblasts.",
+    "Multicentric plasma cell type: median age 50s; often HIV and HHV8 related (all HIV+ cases HHV8+; 40% of HIV− cases); several node groups, splenomegaly; malaise, fevers, night sweats; pancytopenia, hypoalbuminemia, raised IL-6, hypergammaglobulinemia; about 15% have POEMS; prognosis usually poor."
+  ],
+  "mantle-zone-hyperplasia": [
+    "Nonspecific, or seen in Castleman disease, PTGC and lymphocyte-rich classic Hodgkin lymphoma. Mostly small mature cells like normal mantles; BCL2 moderately positive; CD5, cyclin D1 and SOX11 negative.",
+    "CD5 can be weakly positive in reactive mantle cells (up to 40% in Castleman disease with the SP19 antibody), usually dimmer than T cells.",
+    "Mantle cell lymphoma with a mantle zone pattern: preserved architecture, thickened mantles with irregular borders, CD5+, bright BCL2, cyclin D1+, t(11;14). Cyclin D1 is more sensitive and specific than CD5, BCL2 and SOX11.",
+    "In situ mantle cell neoplasia: extremely rare, incidental; scattered cyclin D1+ cells in the inner mantle layer."
+  ],
+  "ptgc": [
+    "Commonly young males; usually one asymptomatic cervical or axillary node.",
+    "Nodules at least twice the size of normal follicles, sharply demarcated, predominantly small lymphocytes, no L&H cells, usually on a background of follicular hyperplasia.",
+    "Sequence: follicular hyperplasia, blurring of the mantle/germinal center junction, follicular lysis, PTGC.",
+    "May precede, coexist with or follow NLPHL (risk after PTGC about 1–5%).",
+    "About one third of PTGC-like cases are IgG4-related lymphadenopathy (type IV): sustained, multifocal, with increased plasma cells in germinal centers.",
+    "Excision is often curative; local recurrence is possible."
+  ],
+  "sinus-histiocytosis": [
+    "Reactive histiocytes: abundant pale-pink cytoplasm, round nuclei, small nucleolus, S100−, CD1a−.",
+    "Langerhans cell histiocytosis: epithelioid, grooved nuclei, mitoses, necrosis, eosinophils, S100+, CD1a+.",
+    "Rosai–Dorfman disease: very large cells, ample cytoplasm, emperipolesis, prominent nucleoli, S100+, CD1a−.",
+    "Tumors that resemble reactive histiocytosis: carcinoma, melanoma, ALCL, ALK+ large B-cell lymphoma, LCH."
+  ],
+  "histiocytic-specific-cause": [
+    "Gaucher disease: glucocerebrosidase deficiency; glucocerebroside accumulates in macrophages of spleen, liver, marrow, nodes and lungs; “wrinkled tissue paper” cytoplasm; hepatosplenomegaly and pancytopenia.",
+    "Niemann–Pick disease: sphingomyelinase deficiency; foamy macrophages in spleen, liver, marrow, nodes, lungs and brain; EM shows “zebra bodies.”",
+    "Infection can also fill sinuses and nodal tissue with foamy histiocytes (Mycobacterium avium complex, Whipple disease)."
+  ],
+  "hemophagocytic-syndrome": [
+    "Hemophagocytic lymphohistiocytosis is diagnosed clinically: 5 of 8 criteria (fever, splenomegaly, cytopenias in two or more lines, hypertriglyceridemia or hypofibrinogenemia, high ferritin, high soluble CD25, low or absent NK activity, hemophagocytosis in marrow, spleen or nodes).",
+    "Genetic forms: familial HLH, Chediak–Higashi, Griscelli, X-linked lymphoproliferative syndrome. Acquired: infection (especially EBV), rheumatic disease and macrophage activation syndrome, malignancy.",
+    "Nodes: sinusoidal benign histiocytes with erythrophagocytosis and phagocytosis of platelets and debris; plasma cells may be abundant; germinal centers inconspicuous; late lymphocyte depletion. Look for lymphoma.",
+    "May resolve with treatment of the cause; death is due to the underlying disease or syndrome complications; rarely EBV-associated cases progress to EBV+ T-cell lymphoma."
+  ],
+  "paracortical-dermatopathic": [
+    "Associated with chronic skin irritation; architecture preserved, mottled paracortex with pale nodules.",
+    "Expanded Langerhans cells (CD1a+, S100+, langerin+, CD68+), interdigitating cells (S100+) and macrophages with melanin (CD68+, S100−), plus immunoblasts, eosinophils and plasma cells.",
+    "DDX mycosis fungoides: architectural effacement, atypical cells, clonal TRG. DDX LCH: sinusoidal or patchy rather than paracortical, with cytologic atypia."
+  ],
+  "cat-scratch-disease": [
+    "Cats (especially kittens), Bartonella henselae; axillary or cervical nodes; usually resolves over months.",
+    "Early: small granulomas. Late: large stellate necrotizing granulomas with neutrophils and palisaded histiocytes; follicular hyperplasia and monocytoid B-cell reaction. Warthin–Starry positive.",
+    "DDX Kikuchi lymphadenitis: no neutrophils, no bacteria, no well-formed granulomas.",
+    "Similar morphology: Yersinia enterocolitica mesenteric lymphadenitis (right lower quadrant pain mimicking appendicitis) and lymphogranuloma venereum (Chlamydia trachomatis L1–L3, inguinal nodes, stellate abscess, vacuolated macrophages with organisms)."
+  ],
+  "kimura-disease": [
+    "Young Asian males; head and neck nodes or soft tissue; eosinophilia and raised IgE; usually self-limited.",
+    "Triad: florid follicular hyperplasia, eosinophilic abscesses, mild hypervascularity. Germinal centers are vascularized with polykaryocytes, eosinophils and IgE-rich proteinaceous precipitate.",
+    "DDX angiolymphoid hyperplasia with eosinophilia (epithelioid hemangioma): middle-aged Caucasian women, deep subcutis, florid vascular proliferation with histiocytoid endothelial cells."
+  ],
+  "toxoplasmic-lymphadenitis": [
+    "Immunocompetent patients, usually a solitary posterior cervical node; self-limited, but severe in immunodeficiency.",
+    "Triad: florid follicular hyperplasia, interfollicular epithelioid histiocytes (singly or small clusters, may enter germinal centers), and sinusoidal or parasinusoidal monocytoid B cells. Usually no necrosis or well-formed granulomas."
+  ],
+  "kikuchi-lymphadenitis": [
+    "Young Asian women; unilateral cervical lymphadenopathy, fever, leukopenia, ANA negative; resolves within months; may be associated with SLE.",
+    "Geographic paracortical necrosis with fibrinoid and karyorrhectic debris and no neutrophils; mostly CD8+ T cells; histiocytes with bland, often C-shaped nuclei; plasmacytoid dendritic cells singly or in clusters; rare eosinophils or plasma cells.",
+    "DDX lupus lymphadenitis: follicular hyperplasia, extensive necrosis, hematoxylin bodies, plasma cells and neutrophils, ANA+."
+  ],
+  "infectious-mononucleosis": [
+    "Children and teenagers: fever, pharyngitis, tonsillar enlargement, splenomegaly; atypical lymphocytes in blood and heterophile antibody.",
+    "Partial effacement, often with necrosis; paracortical expansion by small and large lymphocytes, immunoblasts, plasma cells, histiocytes and eosinophils. Immunoblast sheets may mimic DLBCL or Reed–Sternberg cells.",
+    "Immunoblasts: CD30+, CD15−, CD45+. EBV is found in large and small cells (uniform in DLBCL or Hodgkin lymphoma).",
+    "DDX: classic Hodgkin lymphoma (fibrosis, eosinophils, RS cells with large nucleoli, CD15+), DLBCL (older age, uniform cells, CD30−), ALCL (large pleomorphic T cells).",
+    "Be very cautious before diagnosing large B-cell lymphoma in the tonsil of a young adult."
+  ],
+  "bacillary-angiomatosis": [
+    "Bartonella henselae (or B. quintana); immunocompromised, especially HIV+; mostly skin, less often nodes; excellent response to antibiotics.",
+    "Coalescent nodules of small vessels with plump endothelium and no significant atypia; granular eosinophilic material = bacterial aggregates; neutrophils with leukocytoclasis. Warthin–Starry+, HHV8−.",
+    "DDX nodal Kaposi sarcoma: early capsular involvement, then spread along trabeculae or wedge-shaped infiltration; spindle cells with slit-like spaces holding red cells; atypical endothelium, mitoses, PAS+ hyaline globules, hemosiderin; diffuse HHV8/LANA-1+; usually with skin disease.",
+    "Vascular proliferation in late HIV lymphadenitis keeps the architecture, has numerous small mature vessels without slit-like lumens or atypia, and is HHV8−."
+  ],
+  "vascular-transformation": [
+    "Also called nodal angiomatosis; incidental and benign."
+  ]
+};
+
+export const glanceRules: string[] = [
+  "Read the architecture first: follicular, sinus, interfollicular/paracortical or diffuse.",
+  "Normal compartments: B-cell follicles in the cortex, T cells in the paracortex, cords and sinuses in the medulla.",
+  "Reactive germinal center: polarized, tingible-body macrophages, BCL2−, CD10+/BCL6+, Ki-67 high. Follicular lymphoma: monotonous, bright BCL2.",
+  "Reactive mantle cells are CD5− and cyclin D1−; add cyclin D1 when mantles are thick or atypical.",
+  "Immunoblasts (infectious mononucleosis, drug reaction) can mimic Hodgkin or large B-cell lymphoma; judge by the company they keep.",
+  "Sheets of sinus histiocytes: exclude carcinoma and melanoma; large S100+ cells with emperipolesis suggest Rosai–Dorfman disease.",
+  "Thick capsule: syphilis, Rosai–Dorfman disease, nodular sclerosis Hodgkin lymphoma.",
+  "Necrosis: Kikuchi (no neutrophils) versus suppurative granulomas (cat scratch, LGV, Yersinia) versus mycobacteria."
 ];
