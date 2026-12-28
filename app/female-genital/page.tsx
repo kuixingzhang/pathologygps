@@ -1,4 +1,4 @@
-﻿import DirectoryPage from "@/components/DirectoryPage";
+import DirectoryPage from "@/components/DirectoryPage";
 
 export default function FemaleGenitalDirectoryPage() {
   return (
@@ -19,12 +19,8 @@ export default function FemaleGenitalDirectoryPage() {
               href: "/female-genital/uterine-cervix/epithelial-tumors",
             },
             {
-              title: "Uterine Ligament Tumors",
-              href: "/female-genital/uterine-ligaments-tumors",
-            },
-            {
-              title: "Mesenchymal Tumors",
-              href: "/female-genital/mesenchymal-tumors",
+              title: "Mesenchymal and Uterine Ligament Tumors",
+              href: "/female-genital/mesenchymal-ligament",
             },
           ],
         },
@@ -32,16 +28,12 @@ export default function FemaleGenitalDirectoryPage() {
           title: "Ovary and Fallopian Tube",
           items: [
             {
-              title: "Ovarian Epithelial Tumors",
-              href: "/female-genital/ovary/epithelial-tumors",
+              title: "Ovary and Fallopian Tube Epithelial Tumors",
+              href: "/female-genital/ovary-fallopian-tube/epithelial-tumors",
             },
             {
               title: "Ovarian Non-epithelial Tumors",
-              href: "/female-genital/ovary/non-epithelial-tumors",
-            },
-            {
-              title: "Fallopian Tube Epithelial Tumors",
-              href: "/female-genital/fallopian-tube/epithelial-tumors",
+              href: "/female-genital/ovary-fallopian-tube/non-epithelial-tumors",
             },
           ],
         },
@@ -50,7 +42,7 @@ export default function FemaleGenitalDirectoryPage() {
           items: [
             {
               title: "Vulva and Vaginal Tumors",
-              href: "/female-genital/vulva-vagina/tumors",
+              href: "/female-genital/vulva-vagina",
             },
             {
               title: "Gestational Trophoblastic Disease",
